@@ -36,6 +36,8 @@ public final class ClientPacketHandler implements BedrockPacketHandler
 		{
 			this.playerSession.mutex.lock();
 
+			LogManager.getLogger().debug("[Bedrock -> Bridge] {}", packet.getClass().getSimpleName());
+
 			PacketSignal packetSignal = BedrockPacketHandler.super.handlePacket(packet);
 			if (packetSignal != PacketSignal.HANDLED)
 			{

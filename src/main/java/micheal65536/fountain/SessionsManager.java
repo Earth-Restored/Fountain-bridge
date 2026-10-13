@@ -279,6 +279,7 @@ public class SessionsManager {
 
 		@Override
 		public PacketSignal handlePacket(BedrockPacket packet) {
+			LogManager.getLogger().debug("[Bedrock -> Bridge (login)] {}", packet.getClass().getSimpleName());
 			if (packet instanceof LoginPacket) {
 				SessionsManager.this.handleLogin(this, (LoginPacket) packet);
 			} else {

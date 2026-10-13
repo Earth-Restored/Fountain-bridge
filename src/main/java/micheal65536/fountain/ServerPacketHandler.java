@@ -78,6 +78,8 @@ public final class ServerPacketHandler extends SessionAdapter {
 		try {
 			this.playerSession.mutex.lock();
 
+			LogManager.getLogger().debug("[Java -> Bridge] {}", packet.getClass().getSimpleName());
+
 			if (packet instanceof ClientboundLoginPacket) {
 				this.playerSession.onJavaLogin((ClientboundLoginPacket) packet);
 			} else if (packet instanceof ClientboundCustomPayloadPacket

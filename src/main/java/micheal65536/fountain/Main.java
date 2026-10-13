@@ -81,7 +81,29 @@ public class Main
 	public static void main(String[] args)
 	{
 		System.setProperty("log4j.shutdownHookEnabled", "false");
-		Configurator.setRootLevel(Level.DEBUG);
+		String logLevelStr = "INFO";
+		for (int i = 0; i < args.length; i++) {
+			if ("-logLevel".equals(args[i]) && i + 1 < args.length) {
+				logLevelStr = args[i + 1];
+				break;
+			}
+		}
+		if (System.getProperty("fountain.logLevel") != null) {
+			logLevelStr = System.getProperty("fountain.logLevel");
+		} else if (System.getenv("FOUNTAIN_LOG_LEVEL") != null) {
+			logLevelStr = System.getenv("FOUNTAIN_LOG_LEVEL");
+		}
+		if ("WARNING".equalsIgnoreCase(logLevelStr)) {
+			logLevelStr = "WARN";
+		} else if ("CRITICAL".equalsIgnoreCase(logLevelStr)) {
+			logLevelStr = "FATAL";
+		} else if ("NONE".equalsIgnoreCase(logLevelStr)) {
+			logLevelStr = "OFF";
+		} else if ("INFORMATION".equalsIgnoreCase(logLevelStr)) {
+			logLevelStr = "INFO";
+		}
+		Level rootLevel = Level.toLevel(logLevelStr, Level.INFO);
+		Configurator.setRootLevel(rootLevel);
 		InternalLoggerFactory.setDefaultFactory(Log4J2LoggerFactory.INSTANCE);
 
 		for (Class<?> staticClassToInitialise : new Class[]{
@@ -149,6 +171,12 @@ public class Main
 				.option("useUUIDAsUsername")
 				.hasArg(false)
 				.desc("Use the player UUID as the username for the Java server")
+				.build());
+		options.addOption(Option.builder()
+				.option("logLevel")
+				.hasArg()
+				.argName("level")
+				.desc("Logging level (e.g. DEBUG, INFO, WARN, ERROR)")
 				.build());
 		CommandLine commandLine;
 		int port;

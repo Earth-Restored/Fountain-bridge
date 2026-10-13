@@ -886,10 +886,12 @@ public final class PlayerSession {
 	}
 
 	public void sendBedrockPacket(@NotNull BedrockPacket packet) {
+		LogManager.getLogger().debug("[Bridge -> Bedrock] {}", packet.getClass().getSimpleName());
 		this.bedrock.sendPacket(packet);
 	}
 
 	public void sendJavaPacket(@NotNull MinecraftPacket packet) {
+		LogManager.getLogger().debug("[Bridge -> Java] {}", packet.getClass().getSimpleName());
 		this.java.send(packet);
 	}
 }
