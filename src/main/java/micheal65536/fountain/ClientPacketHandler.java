@@ -20,40 +20,32 @@ import org.cloudburstmc.protocol.bedrock.packet.PlayerActionPacket;
 import org.cloudburstmc.protocol.common.PacketSignal;
 import org.jetbrains.annotations.NotNull;
 
-public final class ClientPacketHandler implements BedrockPacketHandler
-{
+public final class ClientPacketHandler implements BedrockPacketHandler {
 	private final PlayerSession playerSession;
 
-	public ClientPacketHandler(@NotNull PlayerSession playerSession)
-	{
+	public ClientPacketHandler(@NotNull PlayerSession playerSession) {
 		this.playerSession = playerSession;
 	}
 
 	@Override
-	public PacketSignal handlePacket(BedrockPacket packet)
-	{
-		try
-		{
+	public PacketSignal handlePacket(BedrockPacket packet) {
+		try {
 			this.playerSession.mutex.lock();
 
 			LogManager.getLogger().debug("[Bedrock -> Bridge] {}", packet.getClass().getSimpleName());
 
 			PacketSignal packetSignal = BedrockPacketHandler.super.handlePacket(packet);
-			if (packetSignal != PacketSignal.HANDLED)
-			{
+			if (packetSignal != PacketSignal.HANDLED) {
 				LogManager.getLogger().debug("Unhandled client packet {}", packet.getClass().getSimpleName());
 			}
 			return PacketSignal.HANDLED;
-		}
-		finally
-		{
+		} finally {
 			this.playerSession.mutex.unlock();
 		}
 	}
 
 	@Override
-	public PacketSignal handle(MovePlayerPacket packet)
-	{
+	public PacketSignal handle(MovePlayerPacket packet) {
 		Vector3f position = packet.getPosition();
 		Vector3f rotation = packet.getRotation();
 		float x = position.getX();
@@ -61,107 +53,86 @@ public final class ClientPacketHandler implements BedrockPacketHandler
 		float z = position.getZ();
 		float yaw = rotation.getY();
 		float pitch = rotation.getX();
-		if (Float.isNaN(x) || !Float.isFinite(x) || Float.isNaN(y) || !Float.isFinite(y) || Float.isNaN(z) || !Float.isFinite(z) || Float.isNaN(yaw) || !Float.isFinite(yaw) || Float.isNaN(pitch) || !Float.isFinite(pitch))    // client seems to sometimes send invalid values at the beginning of the AR session
+		if (Float.isNaN(x) || !Float.isFinite(x) || Float.isNaN(y) || !Float.isFinite(y) || Float.isNaN(z) || !Float.isFinite(z) || Float.isNaN(yaw) || !Float.isFinite(yaw) || Float.isNaN(pitch) || !Float.isFinite(pitch)) // client seems to sometimes send invalid values at the beginning of the AR session
 		{
 			LogManager.getLogger().warn("Ignoring client MovePlayerPacket with one or more NaN/Inf elements");
-		}
-		else
-		{
+		} else {
 			this.playerSession.sendJavaPacket(new ServerboundMovePlayerPosRotPacket(packet.isOnGround(), x, y - 1.62f, z, yaw, pitch));
 		}
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public PacketSignal handle(GenoaNetworkTransformPacket packet)
-	{
+	public PacketSignal handle(GenoaNetworkTransformPacket packet) {
 		// TODO: what does this do?
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public PacketSignal handle(InventoryTransactionPacket packet)
-	{
-		if (packet.getTransactionType() == InventoryTransactionType.ITEM_USE || packet.getTransactionType() == InventoryTransactionType.ITEM_USE_ON_ENTITY)
-		{
+	public PacketSignal handle(InventoryTransactionPacket packet) {
+		if (packet.getTransactionType() == InventoryTransactionType.ITEM_USE || packet.getTransactionType() == InventoryTransactionType.ITEM_USE_ON_ENTITY) {
 			this.playerSession.playerInteraction(packet);
 			return PacketSignal.HANDLED;
-		}
-		else
-		{
+		} else {
 			return PacketSignal.UNHANDLED;
 		}
 	}
 
 	@Override
-	public PacketSignal handle(PlayerActionPacket packet)
-	{
-		if (packet.getAction() == PlayerActionType.START_BREAK)
-		{
+	public PacketSignal handle(PlayerActionPacket packet) {
+		if (packet.getAction() == PlayerActionType.START_BREAK) {
 			// used for breaking blocks in some modes, other modes use InventoryTransactionPacket
 			this.playerSession.playerBreakBlock(packet.getBlockPosition(), packet.getFace());
 			return PacketSignal.HANDLED;
-		}
-		else
-		{
+		} else {
 			return PacketSignal.UNHANDLED;
 		}
 	}
 
 	@Override
-	public PacketSignal handle(GenoaItemPickupPacket packet)
-	{
+	public PacketSignal handle(GenoaItemPickupPacket packet) {
 		this.playerSession.playerItemPickup(packet.getItemId());
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public PacketSignal handle(MobEquipmentPacket packet)
-	{
+	public PacketSignal handle(MobEquipmentPacket packet) {
 		this.playerSession.updateSelectedHotbarItem(packet);
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public PacketSignal handle(GenoaOpenInventoryPacket packet)
-	{
+	public PacketSignal handle(GenoaOpenInventoryPacket packet) {
 		this.playerSession.onGenoaInventoryOpen();
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public PacketSignal handle(GenoaInventoryDataPacket packet)
-	{
+	public PacketSignal handle(GenoaInventoryDataPacket packet) {
 		this.playerSession.onGenoaInventoryChange(packet);
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public PacketSignal handle(AnimatePacket packet)
-	{
+	public PacketSignal handle(AnimatePacket packet) {
 		this.playerSession.clientPlayerAnimation(packet);
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public PacketSignal handle(GenoaDisconnectRequestPacket packet)
-	{
+	public PacketSignal handle(GenoaDisconnectRequestPacket packet) {
 		this.playerSession.onDisconnectRequest();
 		return PacketSignal.HANDLED;
 	}
 
 	@Override
-	public void onDisconnect(String reason)
-	{
-		try
-		{
+	public void onDisconnect(String reason) {
+		try {
 			this.playerSession.mutex.lock();
 
 			LogManager.getLogger().info("Client has disconnected: {}", reason);
 			this.playerSession.disconnect(false);
-		}
-		finally
-		{
+		} finally {
 			this.playerSession.mutex.unlock();
 		}
 	}

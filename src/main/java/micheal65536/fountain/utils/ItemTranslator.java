@@ -12,8 +12,7 @@ import micheal65536.fountain.registry.JavaItems;
 
 public final class ItemTranslator {
 	@NotNull
-	public static ItemData translateJavaToBedrock(@Nullable ItemStack itemStack,
-			@NotNull FabricRegistryManager fabricRegistryManager) {
+	public static ItemData translateJavaToBedrock(@Nullable ItemStack itemStack, @NotNull FabricRegistryManager fabricRegistryManager) {
 		ItemData.Builder builder = ItemData.builder();
 
 		if (itemStack == null) {
@@ -23,8 +22,7 @@ public final class ItemTranslator {
 		int javaId = itemStack.getId();
 		JavaItems.BedrockMapping bedrockMapping = JavaItems.getBedrockMapping(javaId, fabricRegistryManager);
 		if (bedrockMapping == null) {
-			LogManager.getLogger().warn("Attempt to translate item with no mapping {}",
-					JavaItems.getName(javaId, fabricRegistryManager));
+			LogManager.getLogger().warn("Attempt to translate item with no mapping {}", JavaItems.getName(javaId, fabricRegistryManager));
 			return builder.build();
 		}
 		builder.definition(Main.ITEM_DEFINITION_REGISTRY.getDefinition(bedrockMapping.id));

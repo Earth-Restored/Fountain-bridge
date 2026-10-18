@@ -31,8 +31,7 @@ public final class GenoaInventoryHelper {
 
 	private final PlayerConnectorPluginWrapper playerConnectorPluginWrapper;
 
-	public GenoaInventoryHelper(@NotNull FabricRegistryManager fabricRegistryManager,
-			@NotNull PlayerConnectorPluginWrapper playerConnectorPluginWrapper) {
+	public GenoaInventoryHelper(@NotNull FabricRegistryManager fabricRegistryManager, @NotNull PlayerConnectorPluginWrapper playerConnectorPluginWrapper) {
 		this.fabricRegistryManager = fabricRegistryManager;
 
 		this.playerConnectorPluginWrapper = playerConnectorPluginWrapper;
@@ -49,14 +48,11 @@ public final class GenoaInventoryHelper {
 		}
 
 		Inventory inventory = new Inventory();
-		for (micheal65536.fountain.connector.plugin.Inventory.StackableItem stackableItem : connectorPluginInventory
-				.getStackableItems()) {
+		for (micheal65536.fountain.connector.plugin.Inventory.StackableItem stackableItem : connectorPluginInventory.getStackableItems()) {
 			inventory.stackableItems.put(stackableItem.uuid, stackableItem.count);
 		}
-		for (micheal65536.fountain.connector.plugin.Inventory.NonStackableItem nonStackableItem : connectorPluginInventory
-				.getNonStackableItems()) {
-			inventory.nonStackableItems.computeIfAbsent(nonStackableItem.uuid, uuid -> new HashMap<>())
-					.put(nonStackableItem.instanceId, nonStackableItem.wear);
+		for (micheal65536.fountain.connector.plugin.Inventory.NonStackableItem nonStackableItem : connectorPluginInventory.getNonStackableItems()) {
+			inventory.nonStackableItems.computeIfAbsent(nonStackableItem.uuid, uuid -> new HashMap<>()).put(nonStackableItem.instanceId, nonStackableItem.wear);
 		}
 		micheal65536.fountain.connector.plugin.Inventory.HotbarItem[] hotbar = connectorPluginInventory.getHotbar();
 		for (int index = 0; index < 7; index++) {
@@ -65,8 +61,7 @@ public final class GenoaInventoryHelper {
 				inventory.hotbar[index] = null;
 			} else {
 				if (hotbarItem.instanceId != null) {
-					inventory.hotbar[index] = new Item(hotbarItem.uuid, hotbarItem.instanceId,
-							inventory.nonStackableItems.get(hotbarItem.uuid).get(hotbarItem.instanceId));
+					inventory.hotbar[index] = new Item(hotbarItem.uuid, hotbarItem.instanceId, inventory.nonStackableItems.get(hotbarItem.uuid).get(hotbarItem.instanceId));
 				} else {
 					inventory.hotbar[index] = new Item(hotbarItem.uuid, hotbarItem.count);
 				}
@@ -84,9 +79,7 @@ public final class GenoaInventoryHelper {
 				int count = element.getAsJsonObject().get("count").getAsInt();
 				if (count > 0) {
 					String uuid = element.getAsJsonObject().get("guid").getAsString();
-					String instanceId = element.getAsJsonObject().has("instance_data")
-							? element.getAsJsonObject().get("instance_data").getAsJsonObject().get("id").getAsString()
-							: null;
+					String instanceId = element.getAsJsonObject().has("instance_data") ? element.getAsJsonObject().get("instance_data").getAsJsonObject().get("id").getAsString() : null;
 					if (instanceId != null) {
 						hotbar[index] = new Item(uuid, instanceId, 0);
 					} else {
@@ -104,8 +97,7 @@ public final class GenoaInventoryHelper {
 
 	@NotNull
 	public String makeGenoaInventoryDataJSON(@NotNull Inventory inventory) {
-		try (StringWriter stringWriter = new StringWriter();
-				JsonWriter jsonWriter = new JsonWriter(stringWriter)) {
+		try (StringWriter stringWriter = new StringWriter(); JsonWriter jsonWriter = new JsonWriter(stringWriter)) {
 
 			jsonWriter.beginObject();
 
@@ -122,24 +114,17 @@ public final class GenoaInventoryHelper {
 				if (item != null && item.instanceId != null) {
 					jsonWriter.name("instance_data").beginObject();
 					jsonWriter.name("id").value(item.instanceId);
-					jsonWriter.name("health")
-							.value(((float) (itemInfo.maxWear - item.wear) / (float) itemInfo.maxWear) * 100.0f);
+					jsonWriter.name("health").value(((float) (itemInfo.maxWear - item.wear) / (float) itemInfo.maxWear) * 100.0f);
 					jsonWriter.endObject();
 				}
 
 				jsonWriter.name("category").beginObject();
-				jsonWriter.name("loc").value(
-						itemInfo != null ? itemInfo.category.loc : EarthItemCatalog.ItemInfo.Category.INVALID.loc);
-				jsonWriter.name("value").value(
-						itemInfo != null ? itemInfo.category.value
-								: EarthItemCatalog.ItemInfo.Category.INVALID.value);
+				jsonWriter.name("loc").value(itemInfo != null ? itemInfo.category.loc : EarthItemCatalog.ItemInfo.Category.INVALID.loc);
+				jsonWriter.name("value").value(itemInfo != null ? itemInfo.category.value : EarthItemCatalog.ItemInfo.Category.INVALID.value);
 				jsonWriter.endObject();
 				jsonWriter.name("rarity").beginObject();
-				jsonWriter.name("loc")
-						.value(itemInfo != null ? itemInfo.rarity.loc
-								: EarthItemCatalog.ItemInfo.Rarity.INVALID.loc);
-				jsonWriter.name("value").value(
-						itemInfo != null ? itemInfo.rarity.value : EarthItemCatalog.ItemInfo.Rarity.INVALID.value);
+				jsonWriter.name("loc").value(itemInfo != null ? itemInfo.rarity.loc : EarthItemCatalog.ItemInfo.Rarity.INVALID.loc);
+				jsonWriter.name("value").value(itemInfo != null ? itemInfo.rarity.value : EarthItemCatalog.ItemInfo.Rarity.INVALID.value);
 				jsonWriter.endObject();
 
 				jsonWriter.endObject();
@@ -166,8 +151,7 @@ public final class GenoaInventoryHelper {
 				EarthItemCatalog.ItemInfo itemInfo = EarthItemCatalog.getItemInfo(uuid);
 
 				if (itemInfo.stackable) {
-					int count = inventory.stackableItems.getOrDefault(uuid, 0)
-							- hotbarItemCounts.getOrDefault(uuid, 0);
+					int count = inventory.stackableItems.getOrDefault(uuid, 0) - hotbarItemCounts.getOrDefault(uuid, 0);
 					if (count < 0) {
 						throw new AssertionError();
 					}
@@ -189,8 +173,7 @@ public final class GenoaInventoryHelper {
 
 					jsonWriter.endObject();
 				} else {
-					HashMap<String, Integer> instances = inventory.nonStackableItems.getOrDefault(uuid,
-							new HashMap<>());
+					HashMap<String, Integer> instances = inventory.nonStackableItems.getOrDefault(uuid, new HashMap<>());
 					HashSet<String> instanceIds = new HashSet<>(instances.keySet());
 					instanceIds.removeAll(hotbarItemInstances);
 
@@ -209,8 +192,7 @@ public final class GenoaInventoryHelper {
 
 							jsonWriter.name("instance_data").beginObject();
 							jsonWriter.name("id").value(instanceId);
-							jsonWriter.name("health")
-									.value(((float) (itemInfo.maxWear - wear) / (float) itemInfo.maxWear) * 100.0f);
+							jsonWriter.name("health").value(((float) (itemInfo.maxWear - wear) / (float) itemInfo.maxWear) * 100.0f);
 							jsonWriter.endObject();
 
 							jsonWriter.name("category").beginObject();
@@ -261,9 +243,7 @@ public final class GenoaInventoryHelper {
 			try {
 				this.playerConnectorPluginWrapper.onPlayerInventoryAddItem(item.uuid, item.count);
 			} catch (ConnectorPlugin.ConnectorPluginException exception) {
-				LogManager.getLogger().error(
-						"Connector plugin threw exception when handling inventory item added {} {}", item.uuid,
-						item.count, exception);
+				LogManager.getLogger().error("Connector plugin threw exception when handling inventory item added {} {}", item.uuid, item.count, exception);
 			}
 		} else {
 			if (item.instanceId == null) {
@@ -274,9 +254,7 @@ public final class GenoaInventoryHelper {
 			try {
 				this.playerConnectorPluginWrapper.onPlayerInventoryAddItem(item.uuid, item.instanceId, item.wear);
 			} catch (ConnectorPlugin.ConnectorPluginException exception) {
-				LogManager.getLogger().error(
-						"Connector plugin threw exception when handling inventory item added {} {}", item.uuid,
-						item.instanceId, exception);
+				LogManager.getLogger().error("Connector plugin threw exception when handling inventory item added {} {}", item.uuid, item.instanceId, exception);
 			}
 		}
 	}
@@ -293,9 +271,7 @@ public final class GenoaInventoryHelper {
 			try {
 				return this.playerConnectorPluginWrapper.onPlayerInventoryRemoveItem(item.uuid, item.count);
 			} catch (ConnectorPlugin.ConnectorPluginException exception) {
-				LogManager.getLogger().error(
-						"Connector plugin threw exception when handling inventory item removed {} {}", item.uuid,
-						item.count, exception);
+				LogManager.getLogger().error("Connector plugin threw exception when handling inventory item removed {} {}", item.uuid, item.count, exception);
 				return 0;
 			}
 		} else {
@@ -305,12 +281,9 @@ public final class GenoaInventoryHelper {
 			}
 
 			try {
-				return this.playerConnectorPluginWrapper.onPlayerInventoryRemoveItem(item.uuid, item.instanceId) ? 1
-						: 0;
+				return this.playerConnectorPluginWrapper.onPlayerInventoryRemoveItem(item.uuid, item.instanceId) ? 1 : 0;
 			} catch (ConnectorPlugin.ConnectorPluginException exception) {
-				LogManager.getLogger().error(
-						"Connector plugin threw exception when handling inventory item removed {} {}", item.uuid,
-						item.instanceId, exception);
+				LogManager.getLogger().error("Connector plugin threw exception when handling inventory item removed {} {}", item.uuid, item.instanceId, exception);
 				return 0;
 			}
 		}
@@ -327,9 +300,7 @@ public final class GenoaInventoryHelper {
 		try {
 			this.playerConnectorPluginWrapper.onPlayerInventoryUpdateItemWear(item.uuid, item.instanceId, item.wear);
 		} catch (ConnectorPlugin.ConnectorPluginException exception) {
-			LogManager.getLogger().error(
-					"Connector plugin threw exception when handling inventory item wear updated {} {}", item.uuid,
-					item.instanceId, exception);
+			LogManager.getLogger().error("Connector plugin threw exception when handling inventory item wear updated {} {}", item.uuid, item.instanceId, exception);
 		}
 	}
 
@@ -338,13 +309,7 @@ public final class GenoaInventoryHelper {
 			throw new IllegalArgumentException();
 		}
 		try {
-			this.playerConnectorPluginWrapper.onPlayerInventorySetHotbar(Arrays.stream(hotbar)
-					.map(item -> item != null && item.count > 0 ? (item.instanceId != null
-							? new micheal65536.fountain.connector.plugin.Inventory.HotbarItem(item.uuid,
-									item.instanceId)
-							: new micheal65536.fountain.connector.plugin.Inventory.HotbarItem(item.uuid, item.count))
-							: null)
-					.toArray(micheal65536.fountain.connector.plugin.Inventory.HotbarItem[]::new));
+			this.playerConnectorPluginWrapper.onPlayerInventorySetHotbar(Arrays.stream(hotbar).map(item -> item != null && item.count > 0 ? (item.instanceId != null ? new micheal65536.fountain.connector.plugin.Inventory.HotbarItem(item.uuid, item.instanceId) : new micheal65536.fountain.connector.plugin.Inventory.HotbarItem(item.uuid, item.count)) : null).toArray(micheal65536.fountain.connector.plugin.Inventory.HotbarItem[]::new));
 		} catch (ConnectorPlugin.ConnectorPluginException exception) {
 			LogManager.getLogger().error("Connector plugin threw exception when handling hotbar change", exception);
 		}
@@ -359,8 +324,7 @@ public final class GenoaInventoryHelper {
 		int javaId = itemStack.getId();
 		JavaItems.BedrockMapping bedrockMapping = JavaItems.getBedrockMapping(javaId, this.fabricRegistryManager);
 		if (bedrockMapping == null) {
-			LogManager.getLogger().warn("Attempt to translate item with no mapping {}",
-					JavaItems.getName(javaId, this.fabricRegistryManager));
+			LogManager.getLogger().warn("Attempt to translate item with no mapping {}", JavaItems.getName(javaId, this.fabricRegistryManager));
 			return null;
 		}
 		String bedrockName = BedrockItems.getName(bedrockMapping.id);
@@ -376,17 +340,11 @@ public final class GenoaInventoryHelper {
 		} else {
 			DataComponents components = itemStack.getDataComponents();
 
-			NbtMap customData = components != null
-					? (NbtMap) components.get(DataComponentType.CUSTOM_DATA)
-					: null;
+			NbtMap customData = components != null ? (NbtMap) components.get(DataComponentType.CUSTOM_DATA) : null;
 
-			String instanceId = customData != null
-					? customData.getString("GenoaInstanceId", UUID.randomUUID().toString())
-					: UUID.randomUUID().toString();
+			String instanceId = customData != null ? customData.getString("GenoaInstanceId", UUID.randomUUID().toString()) : UUID.randomUUID().toString();
 
-			int wear = components != null
-					? (Integer) components.get(DataComponentType.DAMAGE)
-					: 0;
+			int wear = components != null ? (Integer) components.get(DataComponentType.DAMAGE) : 0;
 
 			return new Item(uuid, instanceId, wear);
 		}
@@ -444,11 +402,7 @@ public final class GenoaInventoryHelper {
 			DataComponents components = new DataComponents(new HashMap<>());
 
 			components.put(DataComponentType.DAMAGE, wear);
-			components.put(
-					DataComponentType.CUSTOM_DATA,
-					NbtMap.builder()
-							.putString("GenoaInstanceId", instanceId)
-							.build());
+			components.put(DataComponentType.CUSTOM_DATA, NbtMap.builder().putString("GenoaInstanceId", instanceId).build());
 
 			return new ItemStack(javaId, count, components);
 		} else {

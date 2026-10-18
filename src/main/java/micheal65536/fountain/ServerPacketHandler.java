@@ -82,18 +82,15 @@ public final class ServerPacketHandler extends SessionAdapter {
 
 			if (packet instanceof ClientboundLoginPacket) {
 				this.playerSession.onJavaLogin((ClientboundLoginPacket) packet);
-			} else if (packet instanceof ClientboundCustomPayloadPacket
-					&& ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("minecraft", "register"))) {
-				for (String channel : new String(((ClientboundCustomPayloadPacket) packet).getData(),
-						StandardCharsets.US_ASCII).split("\0")) {
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("minecraft", "register"))) {
+				for (String channel : new String(((ClientboundCustomPayloadPacket) packet).getData(), StandardCharsets.US_ASCII).split("\0")) {
 					this.playerSession.onJavaChannelRegister(channel);
 				}
 			} else if (packet instanceof ClientboundRegistryDataPacket registryPacket) {
 				if (registryPacket.getRegistry().asString().equals("minecraft:worldgen/biome")) {
 					this.playerSession.loadJavaBiomes(registryPacket.getEntries());
 				}
-			} else if (packet instanceof ClientboundCustomPayloadPacket
-					&& ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fabric", "registry/sync/direct"))) {
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fabric", "registry/sync/direct"))) {
 				this.playerSession.handleFabricRegistrySyncData(((ClientboundCustomPayloadPacket) packet).getData());
 			} else if (packet instanceof ClientboundDisconnectPacket) {
 				// empty
@@ -106,10 +103,8 @@ public final class ServerPacketHandler extends SessionAdapter {
 			else if (packet instanceof ClientboundSetTimePacket) {
 				this.playerSession.updateTime(((ClientboundSetTimePacket) packet).getTime());
 			} else if (packet instanceof ClientboundChangeDifficultyPacket) {
-				this.playerSession
-						.onJavaDifficultyChanged(((ClientboundChangeDifficultyPacket) packet).getDifficulty());
-			} else if (packet instanceof ClientboundGameEventPacket
-					&& ((ClientboundGameEventPacket) packet).getNotification() == GameEvent.CHANGE_GAMEMODE) {
+				this.playerSession.onJavaDifficultyChanged(((ClientboundChangeDifficultyPacket) packet).getDifficulty());
+			} else if (packet instanceof ClientboundGameEventPacket && ((ClientboundGameEventPacket) packet).getNotification() == GameEvent.CHANGE_GAMEMODE) {
 				this.playerSession.onJavaGameModeChanged((GameMode) ((ClientboundGameEventPacket) packet).getValue());
 			}
 
@@ -140,47 +135,29 @@ public final class ServerPacketHandler extends SessionAdapter {
 			}
 
 			else if (packet instanceof ClientboundPlayerPositionPacket) {
-				this.playerSession.sendJavaPacket(new ServerboundAcceptTeleportationPacket(
-						((ClientboundPlayerPositionPacket) packet).getTeleportId()));
+				this.playerSession.sendJavaPacket(new ServerboundAcceptTeleportationPacket(((ClientboundPlayerPositionPacket) packet).getTeleportId()));
 			} else if (packet instanceof ClientboundBlockChangedAckPacket) {
 				// empty
 			} else if (packet instanceof ClientboundContainerSetContentPacket) {
 				this.playerSession.onJavaContainerSetContent((ClientboundContainerSetContentPacket) packet);
 			} else if (packet instanceof ClientboundContainerSetSlotPacket) {
 				this.playerSession.onJavaContainerSetSlot((ClientboundContainerSetSlotPacket) packet);
-			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet)
-					.getChannel().equals(Key.key("fountain", "inventory_sync_response"))) {
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fountain", "inventory_sync_response"))) {
 				this.playerSession.onJavaInventorySyncResponse(((ClientboundCustomPayloadPacket) packet).getData());
-			} else if (packet instanceof ClientboundCustomPayloadPacket
-					&& ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fountain", "set_hotbar_response"))) {
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fountain", "set_hotbar_response"))) {
 				this.playerSession.onJavaSetHotbarResponse(((ClientboundCustomPayloadPacket) packet).getData());
 			} else if (packet instanceof ClientboundSetCarriedItemPacket) {
 				this.playerSession.onJavaSetCarriedItem(((ClientboundSetCarriedItemPacket) packet).getSlot());
-			} else if (packet instanceof ClientboundCustomPayloadPacket
-					&& ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fountain", "item_particle"))) {
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fountain", "item_particle"))) {
 				this.playerSession.onJavaItemPickupParticle(((ClientboundCustomPayloadPacket) packet).getData());
 			}
 
 			else if (packet instanceof ClientboundLevelEventPacket) {
-				this.playerSession.onJavaLevelEvent(((ClientboundLevelEventPacket) packet).getPosition(),
-						((ClientboundLevelEventPacket) packet).getEvent(),
-						((ClientboundLevelEventPacket) packet).getData());
+				this.playerSession.onJavaLevelEvent(((ClientboundLevelEventPacket) packet).getPosition(), ((ClientboundLevelEventPacket) packet).getEvent(), ((ClientboundLevelEventPacket) packet).getData());
 			} else if (packet instanceof ClientboundLevelParticlesPacket) {
-				this.playerSession.onJavaParticleEvent(((ClientboundLevelParticlesPacket) packet).getParticle(),
-						Vector3f.from(((ClientboundLevelParticlesPacket) packet).getX(),
-								((ClientboundLevelParticlesPacket) packet).getY(),
-								((ClientboundLevelParticlesPacket) packet).getZ()),
-						Vector4f.from(((ClientboundLevelParticlesPacket) packet).getOffsetX(),
-								((ClientboundLevelParticlesPacket) packet).getOffsetY(),
-								((ClientboundLevelParticlesPacket) packet).getOffsetZ(),
-								((ClientboundLevelParticlesPacket) packet).getVelocityOffset()),
-						((ClientboundLevelParticlesPacket) packet).getAmount(),
-						((ClientboundLevelParticlesPacket) packet).isLongDistance());
+				this.playerSession.onJavaParticleEvent(((ClientboundLevelParticlesPacket) packet).getParticle(), Vector3f.from(((ClientboundLevelParticlesPacket) packet).getX(), ((ClientboundLevelParticlesPacket) packet).getY(), ((ClientboundLevelParticlesPacket) packet).getZ()), Vector4f.from(((ClientboundLevelParticlesPacket) packet).getOffsetX(), ((ClientboundLevelParticlesPacket) packet).getOffsetY(), ((ClientboundLevelParticlesPacket) packet).getOffsetZ(), ((ClientboundLevelParticlesPacket) packet).getVelocityOffset()), ((ClientboundLevelParticlesPacket) packet).getAmount(), ((ClientboundLevelParticlesPacket) packet).isLongDistance());
 			} else if (packet instanceof ClientboundSoundPacket) {
-				this.playerSession.onJavaSoundEvent(((ClientboundSoundPacket) packet).getSound(),
-						Vector3f.from(((ClientboundSoundPacket) packet).getX(),
-								((ClientboundSoundPacket) packet).getY(), ((ClientboundSoundPacket) packet).getZ()),
-						((ClientboundSoundPacket) packet).getPitch(), ((ClientboundSoundPacket) packet).getVolume());
+				this.playerSession.onJavaSoundEvent(((ClientboundSoundPacket) packet).getSound(), Vector3f.from(((ClientboundSoundPacket) packet).getX(), ((ClientboundSoundPacket) packet).getY(), ((ClientboundSoundPacket) packet).getZ()), ((ClientboundSoundPacket) packet).getPitch(), ((ClientboundSoundPacket) packet).getVolume());
 			}
 
 			else if (packet instanceof ClientboundAddEntityCustomPacket) {
@@ -189,78 +166,54 @@ public final class ServerPacketHandler extends SessionAdapter {
 				for (int entityInstanceId : ((ClientboundRemoveEntitiesPacket) packet).getEntityIds()) {
 					this.playerSession.onJavaEntityRemove(entityInstanceId);
 				}
-			} else if (packet instanceof ClientboundMoveEntityPosPacket
-					|| packet instanceof ClientboundMoveEntityRotPacket
-					|| packet instanceof ClientboundMoveEntityPosRotPacket
-					|| packet instanceof ClientboundTeleportEntityPacket) {
+			} else if (packet instanceof ClientboundMoveEntityPosPacket || packet instanceof ClientboundMoveEntityRotPacket || packet instanceof ClientboundMoveEntityPosRotPacket || packet instanceof ClientboundTeleportEntityPacket) {
 				int entityId;
 				Vector3f pos;
 				Vector2f rot;
 				boolean onGround;
 				if (packet instanceof ClientboundMoveEntityPosPacket) {
 					entityId = ((ClientboundMoveEntityPosPacket) packet).getEntityId();
-					pos = Vector3f.from(((ClientboundMoveEntityPosPacket) packet).getMoveX(),
-							((ClientboundMoveEntityPosPacket) packet).getMoveY(),
-							((ClientboundMoveEntityPosPacket) packet).getMoveZ());
+					pos = Vector3f.from(((ClientboundMoveEntityPosPacket) packet).getMoveX(), ((ClientboundMoveEntityPosPacket) packet).getMoveY(), ((ClientboundMoveEntityPosPacket) packet).getMoveZ());
 					rot = null;
 					onGround = ((ClientboundMoveEntityPosPacket) packet).isOnGround();
 				} else if (packet instanceof ClientboundMoveEntityRotPacket) {
 					entityId = ((ClientboundMoveEntityRotPacket) packet).getEntityId();
 					pos = null;
-					rot = Vector2f.from(((ClientboundMoveEntityRotPacket) packet).getPitch(),
-							((ClientboundMoveEntityRotPacket) packet).getYaw());
+					rot = Vector2f.from(((ClientboundMoveEntityRotPacket) packet).getPitch(), ((ClientboundMoveEntityRotPacket) packet).getYaw());
 					onGround = ((ClientboundMoveEntityRotPacket) packet).isOnGround();
 				} else if (packet instanceof ClientboundMoveEntityPosRotPacket) {
 					entityId = ((ClientboundMoveEntityPosRotPacket) packet).getEntityId();
-					pos = Vector3f.from(((ClientboundMoveEntityPosRotPacket) packet).getMoveX(),
-							((ClientboundMoveEntityPosRotPacket) packet).getMoveY(),
-							((ClientboundMoveEntityPosRotPacket) packet).getMoveZ());
-					rot = Vector2f.from(((ClientboundMoveEntityPosRotPacket) packet).getPitch(),
-							((ClientboundMoveEntityPosRotPacket) packet).getYaw());
+					pos = Vector3f.from(((ClientboundMoveEntityPosRotPacket) packet).getMoveX(), ((ClientboundMoveEntityPosRotPacket) packet).getMoveY(), ((ClientboundMoveEntityPosRotPacket) packet).getMoveZ());
+					rot = Vector2f.from(((ClientboundMoveEntityPosRotPacket) packet).getPitch(), ((ClientboundMoveEntityPosRotPacket) packet).getYaw());
 					onGround = ((ClientboundMoveEntityPosRotPacket) packet).isOnGround();
 				} else if (packet instanceof ClientboundTeleportEntityPacket) {
 					entityId = ((ClientboundTeleportEntityPacket) packet).getEntityId();
-					pos = Vector3f.from(((ClientboundTeleportEntityPacket) packet).getX(),
-							((ClientboundTeleportEntityPacket) packet).getY(),
-							((ClientboundTeleportEntityPacket) packet).getZ());
-					rot = Vector2f.from(((ClientboundTeleportEntityPacket) packet).getPitch(),
-							((ClientboundTeleportEntityPacket) packet).getYaw());
+					pos = Vector3f.from(((ClientboundTeleportEntityPacket) packet).getX(), ((ClientboundTeleportEntityPacket) packet).getY(), ((ClientboundTeleportEntityPacket) packet).getZ());
+					rot = Vector2f.from(((ClientboundTeleportEntityPacket) packet).getPitch(), ((ClientboundTeleportEntityPacket) packet).getYaw());
 					onGround = ((ClientboundTeleportEntityPacket) packet).isOnGround();
 				} else {
 					assert false;
 					return;
 				}
-				this.playerSession.onJavaEntityMove(entityId, pos, rot, onGround,
-						!(packet instanceof ClientboundTeleportEntityPacket));
+				this.playerSession.onJavaEntityMove(entityId, pos, rot, onGround, !(packet instanceof ClientboundTeleportEntityPacket));
 			} else if (packet instanceof ClientboundSetEntityMotionPacket) {
-				this.playerSession.onJavaEntitySetVelocity(((ClientboundSetEntityMotionPacket) packet).getEntityId(),
-						Vector3f.from(((ClientboundSetEntityMotionPacket) packet).getMotionX(),
-								((ClientboundSetEntityMotionPacket) packet).getMotionY(),
-								((ClientboundSetEntityMotionPacket) packet).getMotionZ()));
+				this.playerSession.onJavaEntitySetVelocity(((ClientboundSetEntityMotionPacket) packet).getEntityId(), Vector3f.from(((ClientboundSetEntityMotionPacket) packet).getMotionX(), ((ClientboundSetEntityMotionPacket) packet).getMotionY(), ((ClientboundSetEntityMotionPacket) packet).getMotionZ()));
 			} else if (packet instanceof ClientboundRotateHeadPacket) {
-				this.playerSession.onJavaEntityRotateHead(((ClientboundRotateHeadPacket) packet).getEntityId(),
-						((ClientboundRotateHeadPacket) packet).getHeadYaw());
+				this.playerSession.onJavaEntityRotateHead(((ClientboundRotateHeadPacket) packet).getEntityId(), ((ClientboundRotateHeadPacket) packet).getHeadYaw());
 			} else if (packet instanceof ClientboundSetEntityDataPacket) {
-				this.playerSession.onJavaEntityUpdateData(((ClientboundSetEntityDataPacket) packet).getEntityId(),
-						((ClientboundSetEntityDataPacket) packet).getMetadata());
+				this.playerSession.onJavaEntityUpdateData(((ClientboundSetEntityDataPacket) packet).getEntityId(), ((ClientboundSetEntityDataPacket) packet).getMetadata());
 			} else if (packet instanceof ClientboundUpdateAttributesPacket) {
-				this.playerSession.onJavaEntityUpdateAttributes(
-						((ClientboundUpdateAttributesPacket) packet).getEntityId(),
-						((ClientboundUpdateAttributesPacket) packet).getAttributes());
+				this.playerSession.onJavaEntityUpdateAttributes(((ClientboundUpdateAttributesPacket) packet).getEntityId(), ((ClientboundUpdateAttributesPacket) packet).getAttributes());
 			} else if (packet instanceof ClientboundSetEquipmentPacket) {
-				this.playerSession.onJavaEntitySetEquipment(((ClientboundSetEquipmentPacket) packet).getEntityId(),
-						((ClientboundSetEquipmentPacket) packet).getEquipment());
+				this.playerSession.onJavaEntitySetEquipment(((ClientboundSetEquipmentPacket) packet).getEntityId(), ((ClientboundSetEquipmentPacket) packet).getEquipment());
 			} else if (packet instanceof ClientboundEntityEventPacket) {
-				this.playerSession.onJavaEntityEvent(((ClientboundEntityEventPacket) packet).getEntityId(),
-						((ClientboundEntityEventPacket) packet).getEvent());
+				this.playerSession.onJavaEntityEvent(((ClientboundEntityEventPacket) packet).getEntityId(), ((ClientboundEntityEventPacket) packet).getEvent());
 			} else if (packet instanceof ClientboundAnimatePacket) {
-				this.playerSession.onJavaEntityAnimation(((ClientboundAnimatePacket) packet).getEntityId(),
-						((ClientboundAnimatePacket) packet).getAnimation());
+				this.playerSession.onJavaEntityAnimation(((ClientboundAnimatePacket) packet).getEntityId(), ((ClientboundAnimatePacket) packet).getAnimation());
 			} else if (packet instanceof ClientboundDamageEventPacket) {
 				this.playerSession.onJavaEntityHurt(((ClientboundDamageEventPacket) packet).getEntityId());
 			} else if (packet instanceof ClientboundSetPassengersPacket) {
-				this.playerSession.onJavaEntitySetPassengers(((ClientboundSetPassengersPacket) packet).getEntityId(),
-						((ClientboundSetPassengersPacket) packet).getPassengerIds());
+				this.playerSession.onJavaEntitySetPassengers(((ClientboundSetPassengersPacket) packet).getEntityId(), ((ClientboundSetPassengersPacket) packet).getPassengerIds());
 			} else if (packet instanceof ClientboundTakeItemEntityPacket) {
 				this.playerSession.onJavaEntityTaken((ClientboundTakeItemEntityPacket) packet);
 			}
@@ -282,8 +235,7 @@ public final class ServerPacketHandler extends SessionAdapter {
 		try {
 			this.playerSession.mutex.lock();
 
-			LogManager.getLogger().info("Server has disconnected: {}",
-					event != null ? PlainTextComponentSerializer.plainText().serialize(event.getReason()) : "null");
+			LogManager.getLogger().info("Server has disconnected: {}", event != null ? PlainTextComponentSerializer.plainText().serialize(event.getReason()) : "null");
 			this.playerSession.disconnect(true);
 		} finally {
 			this.playerSession.mutex.unlock();

@@ -4,20 +4,17 @@ import org.geysermc.mcprotocollib.protocol.data.game.entity.metadata.EntityMetad
 import org.geysermc.mcprotocollib.protocol.data.game.entity.metadata.MetadataType;
 import org.jetbrains.annotations.NotNull;
 
-public class MinecartJavaEntityInstance<T extends MinecartBedrockEntityInstance> extends BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T>
-{
+public class MinecartJavaEntityInstance<T extends MinecartBedrockEntityInstance> extends BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T> {
 	@NotNull
 	private final String bedrockEntityIdentifier;
 
-	public MinecartJavaEntityInstance(@NotNull String bedrockEntityIdentifier, @NotNull T bedrockEntityInstance)
-	{
+	public MinecartJavaEntityInstance(@NotNull String bedrockEntityIdentifier, @NotNull T bedrockEntityInstance) {
 		super(bedrockEntityIdentifier, bedrockEntityInstance);
 		this.bedrockEntityIdentifier = bedrockEntityIdentifier;
 	}
 
 	@Override
-	protected void onAdded()
-	{
+	protected void onAdded() {
 		this.bedrockEntityInstance.setPos(this.getPos().add(0.0f, 0.35f, 0.0f));
 		this.bedrockEntityInstance.setVelocity(this.getVelocity());
 		this.bedrockEntityInstance.setOnGround(this.getOnGround());
@@ -34,8 +31,7 @@ public class MinecartJavaEntityInstance<T extends MinecartBedrockEntityInstance>
 	}
 
 	@Override
-	protected void onPositionChanged()
-	{
+	protected void onPositionChanged() {
 		this.bedrockEntityInstance.setPos(this.getPos().add(0.0f, 0.35f, 0.0f));
 		this.bedrockEntityInstance.setOnGround(this.getOnGround());
 		this.bedrockEntityInstance.setYaw(this.getYaw());
@@ -44,15 +40,12 @@ public class MinecartJavaEntityInstance<T extends MinecartBedrockEntityInstance>
 	}
 
 	@Override
-	protected void onMetadataFieldChanged(@NotNull EntityMetadata<?, ? extends MetadataType<?>> metadata)
-	{
+	protected void onMetadataFieldChanged(@NotNull EntityMetadata<?, ? extends MetadataType<?>> metadata) {
 		super.onMetadataFieldChanged(metadata);
-		getMetadataField(metadata, 8, MetadataType.INT, value ->
-		{
+		getMetadataField(metadata, 8, MetadataType.INT, value -> {
 			this.bedrockEntityInstance.hurtTicks = value;
 		});
-		getMetadataField(metadata, 9, MetadataType.INT, value ->
-		{
+		getMetadataField(metadata, 9, MetadataType.INT, value -> {
 			this.bedrockEntityInstance.hurtDirection = value;
 		});
 		// TODO: block

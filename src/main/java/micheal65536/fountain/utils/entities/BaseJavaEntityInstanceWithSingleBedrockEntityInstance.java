@@ -11,30 +11,25 @@ import org.jetbrains.annotations.NotNull;
 
 import micheal65536.fountain.utils.EntityManager;
 
-public class BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T extends BaseBedrockEntityInstance> extends EntityManager.JavaEntityInstance
-{
+public class BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T extends BaseBedrockEntityInstance> extends EntityManager.JavaEntityInstance {
 	@NotNull
 	private final String bedrockEntityIdentifier;
 	@NotNull
 	protected final T bedrockEntityInstance;
 
-	public BaseJavaEntityInstanceWithSingleBedrockEntityInstance(@NotNull String bedrockEntityIdentifier, @NotNull T bedrockEntityInstance)
-	{
+	public BaseJavaEntityInstanceWithSingleBedrockEntityInstance(@NotNull String bedrockEntityIdentifier, @NotNull T bedrockEntityInstance) {
 		this.bedrockEntityIdentifier = bedrockEntityIdentifier;
 		this.bedrockEntityInstance = bedrockEntityInstance;
-		this.bedrockEntityInstance.setAttackCallback(bedrockEntityInstance1 ->
-		{
+		this.bedrockEntityInstance.setAttackCallback(bedrockEntityInstance1 -> {
 			this.sendAttack();
 		});
-		this.bedrockEntityInstance.setInteractCallback(bedrockEntityInstance1 ->
-		{
+		this.bedrockEntityInstance.setInteractCallback(bedrockEntityInstance1 -> {
 			this.sendInteract();
 		});
 	}
 
 	@Override
-	protected void onAdded()
-	{
+	protected void onAdded() {
 		this.bedrockEntityInstance.setPos(this.getPos());
 		this.bedrockEntityInstance.setVelocity(this.getVelocity());
 		this.bedrockEntityInstance.setOnGround(this.getOnGround());
@@ -51,14 +46,12 @@ public class BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T extends Bas
 	}
 
 	@Override
-	protected void onRemoved()
-	{
+	protected void onRemoved() {
 		this.bedrockEntityInstance.remove();
 	}
 
 	@Override
-	protected void onPositionChanged()
-	{
+	protected void onPositionChanged() {
 		this.bedrockEntityInstance.setPos(this.getPos());
 		this.bedrockEntityInstance.setOnGround(this.getOnGround());
 		this.bedrockEntityInstance.setYaw(this.getYaw());
@@ -67,22 +60,19 @@ public class BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T extends Bas
 	}
 
 	@Override
-	protected void onVelocityChanged()
-	{
+	protected void onVelocityChanged() {
 		this.bedrockEntityInstance.setVelocity(this.getVelocity());
 		this.bedrockEntityInstance.sendVelocity();
 	}
 
 	@Override
-	protected void onHeadYawChanged()
-	{
+	protected void onHeadYawChanged() {
 		this.bedrockEntityInstance.setHeadYaw(this.getHeadYaw());
 		this.bedrockEntityInstance.sendHeadYaw();
 	}
 
 	@Override
-	protected void onEquipmentChanged()
-	{
+	protected void onEquipmentChanged() {
 		this.bedrockEntityInstance.setHandMain(this.getHandMain());
 		this.bedrockEntityInstance.setHandSecondary(this.getHandSecondary());
 		this.bedrockEntityInstance.setArmorHead(this.getArmorHead());
@@ -93,61 +83,47 @@ public class BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T extends Bas
 	}
 
 	@Override
-	protected void onMetadataFieldChanged(@NotNull EntityMetadata<?, ? extends MetadataType<?>> metadata)
-	{
-		getMetadataField(metadata, 0, MetadataType.BYTE, value ->
-		{
+	protected void onMetadataFieldChanged(@NotNull EntityMetadata<?, ? extends MetadataType<?>> metadata) {
+		getMetadataField(metadata, 0, MetadataType.BYTE, value -> {
 			this.bedrockEntityInstance.burning = (value & 0x01) != 0;
 			this.bedrockEntityInstance.gliding = (value & 0x80) != 0;
 		});
-		getMetadataField(metadata, 1, MetadataType.INT, value ->
-		{
+		getMetadataField(metadata, 1, MetadataType.INT, value -> {
 			this.bedrockEntityInstance.air = value;
 		});
-		getMetadataField(metadata, 2, MetadataType.OPTIONAL_CHAT, value ->
-		{
-			if (value.isPresent())
-			{
+		getMetadataField(metadata, 2, MetadataType.OPTIONAL_CHAT, value -> {
+			if (value.isPresent()) {
 				Component component = value.get();
 				this.bedrockEntityInstance.nametag = PlainTextComponentSerializer.plainText().serialize(component);
-			}
-			else
-			{
+			} else {
 				this.bedrockEntityInstance.nametag = null;
 			}
 		});
-		getMetadataField(metadata, 3, MetadataType.BOOLEAN, value ->
-		{
+		getMetadataField(metadata, 3, MetadataType.BOOLEAN, value -> {
 			this.bedrockEntityInstance.nametagVisible = value;
 		});
-		getMetadataField(metadata, 5, MetadataType.BOOLEAN, value ->
-		{
+		getMetadataField(metadata, 5, MetadataType.BOOLEAN, value -> {
 			this.bedrockEntityInstance.gravity = value;
 		});
-		getMetadataField(metadata, 6, MetadataType.POSE, value ->
-		{
+		getMetadataField(metadata, 6, MetadataType.POSE, value -> {
 			this.bedrockEntityInstance.sleeping = value == Pose.SLEEPING;
 			this.bedrockEntityInstance.swimming = value == Pose.SWIMMING;
 		});
 	}
 
 	@Override
-	protected void afterMetadataBatchChange()
-	{
+	protected void afterMetadataBatchChange() {
 		this.bedrockEntityInstance.sendData();
 	}
 
 	@Override
-	protected void afterAttributeBatchChange()
-	{
+	protected void afterAttributeBatchChange() {
 		this.bedrockEntityInstance.sendData();
 	}
 
 	@Override
-	protected void onMounted(@NotNull EntityManager.JavaEntityInstance mount)
-	{
-		if (mount instanceof BaseJavaEntityInstanceWithSingleBedrockEntityInstance<?>)
-		{
+	protected void onMounted(@NotNull EntityManager.JavaEntityInstance mount) {
+		if (mount instanceof BaseJavaEntityInstanceWithSingleBedrockEntityInstance<?>) {
 			SetEntityLinkPacket setEntityLinkPacket = new SetEntityLinkPacket();
 			setEntityLinkPacket.setEntityLink(new EntityLinkData(((BaseJavaEntityInstanceWithSingleBedrockEntityInstance<?>) mount).bedrockEntityInstance.getInstanceId(), this.bedrockEntityInstance.getInstanceId(), EntityLinkData.Type.RIDER, false, false));
 			this.sendBedrockPacket(setEntityLinkPacket);
@@ -155,10 +131,8 @@ public class BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T extends Bas
 	}
 
 	@Override
-	protected void onUnmounted(@NotNull EntityManager.JavaEntityInstance mount)
-	{
-		if (mount instanceof BaseJavaEntityInstanceWithSingleBedrockEntityInstance<?>)
-		{
+	protected void onUnmounted(@NotNull EntityManager.JavaEntityInstance mount) {
+		if (mount instanceof BaseJavaEntityInstanceWithSingleBedrockEntityInstance<?>) {
 			SetEntityLinkPacket setEntityLinkPacket = new SetEntityLinkPacket();
 			setEntityLinkPacket.setEntityLink(new EntityLinkData(((BaseJavaEntityInstanceWithSingleBedrockEntityInstance<?>) mount).bedrockEntityInstance.getInstanceId(), this.bedrockEntityInstance.getInstanceId(), EntityLinkData.Type.REMOVE, false, false));
 			this.sendBedrockPacket(setEntityLinkPacket);

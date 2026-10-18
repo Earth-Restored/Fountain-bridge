@@ -12,8 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-public class BaseBedrockEntityInstance extends EntityManager.BedrockEntityInstance
-{
+public class BaseBedrockEntityInstance extends EntityManager.BedrockEntityInstance {
 	public boolean burning = false;
 	public int air = 300;
 	public int maxAir = 300;
@@ -30,43 +29,35 @@ public class BaseBedrockEntityInstance extends EntityManager.BedrockEntityInstan
 	private Consumer<EntityManager.BedrockEntityInstance> attackCallback;
 	private Consumer<EntityManager.BedrockEntityInstance> interactCallback;
 
-	public BaseBedrockEntityInstance()
-	{
+	public BaseBedrockEntityInstance() {
 		this.attackCallback = null;
 		this.interactCallback = null;
 	}
 
-	public void setAttackCallback(@Nullable Consumer<EntityManager.BedrockEntityInstance> attackCallback)
-	{
+	public void setAttackCallback(@Nullable Consumer<EntityManager.BedrockEntityInstance> attackCallback) {
 		this.attackCallback = attackCallback;
 	}
 
-	public void setInteractCallback(@Nullable Consumer<EntityManager.BedrockEntityInstance> interactCallback)
-	{
+	public void setInteractCallback(@Nullable Consumer<EntityManager.BedrockEntityInstance> interactCallback) {
 		this.interactCallback = interactCallback;
 	}
 
 	@Override
-	public void onAttack()
-	{
-		if (this.attackCallback != null)
-		{
+	public void onAttack() {
+		if (this.attackCallback != null) {
 			this.attackCallback.accept(this);
 		}
 	}
 
 	@Override
-	public void onInteract()
-	{
-		if (this.interactCallback != null)
-		{
+	public void onInteract() {
+		if (this.interactCallback != null) {
 			this.interactCallback.accept(this);
 		}
 	}
 
 	@Override
-	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData)
-	{
+	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData) {
 		super.getEntityData(entityData);
 		putEntityData(entityData, EntityDataTypes.AIR_SUPPLY, (short) this.air);
 		putEntityData(entityData, EntityDataTypes.AIR_SUPPLY_MAX, (short) this.maxAir);
@@ -75,33 +66,26 @@ public class BaseBedrockEntityInstance extends EntityManager.BedrockEntityInstan
 	}
 
 	@Override
-	protected void getEntityFlags(@NotNull Set<EntityFlag> entityFlags)
-	{
+	protected void getEntityFlags(@NotNull Set<EntityFlag> entityFlags) {
 		super.getEntityFlags(entityFlags);
 		entityFlags.add(EntityFlag.HAS_COLLISION);
 		entityFlags.add(EntityFlag.SILENT);
-		if (this.burning)
-		{
+		if (this.burning) {
 			entityFlags.add(EntityFlag.ON_FIRE);
 		}
-		if (this.gravity)
-		{
+		if (this.gravity) {
 			entityFlags.add(EntityFlag.HAS_GRAVITY);
 		}
-		if (this.sleeping)
-		{
+		if (this.sleeping) {
 			entityFlags.add(EntityFlag.SLEEPING);
 		}
-		if (this.swimming)
-		{
+		if (this.swimming) {
 			entityFlags.add(EntityFlag.SWIMMING);
 		}
-		if (this.gliding)
-		{
+		if (this.gliding) {
 			entityFlags.add(EntityFlag.GLIDING);
 		}
-		if (this.nametagVisible)
-		{
+		if (this.nametagVisible) {
 			entityFlags.add(EntityFlag.ALWAYS_SHOW_NAME);
 		}
 	}

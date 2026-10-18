@@ -44,42 +44,34 @@ import java.net.URLClassLoader;
 import java.util.HashMap;
 import java.util.function.IntFunction;
 
-public class Main
-{
-	public static final DefinitionRegistry<BlockDefinition> BLOCK_DEFINITION_REGISTRY = new CachingDefinitionRegistry<>(runtimeId -> new BlockDefinition()
-	{
+public class Main {
+	public static final DefinitionRegistry<BlockDefinition> BLOCK_DEFINITION_REGISTRY = new CachingDefinitionRegistry<>(runtimeId -> new BlockDefinition() {
 		@Override
-		public int getRuntimeId()
-		{
+		public int getRuntimeId() {
 			return runtimeId;
 		}
 	});
-	public static final DefinitionRegistry<ItemDefinition> ITEM_DEFINITION_REGISTRY = new CachingDefinitionRegistry<>(runtimeId -> new ItemDefinition()
-	{
+	public static final DefinitionRegistry<ItemDefinition> ITEM_DEFINITION_REGISTRY = new CachingDefinitionRegistry<>(runtimeId -> new ItemDefinition() {
 		// TODO
 
 		@Override
-		public boolean isComponentBased()
-		{
+		public boolean isComponentBased() {
 			return false;
 		}
 
 		@Override
-		public String getIdentifier()
-		{
+		public String getIdentifier() {
 			String name = BedrockItems.getName(runtimeId);
 			return name != null ? name : "unknown";
 		}
 
 		@Override
-		public int getRuntimeId()
-		{
+		public int getRuntimeId() {
 			return runtimeId;
 		}
 	});
 
-	public static void main(String[] args)
-	{
+	public static void main(String[] args) {
 		System.setProperty("log4j.shutdownHookEnabled", "false");
 		String logLevelStr = "INFO";
 		for (int i = 0; i < args.length; i++) {
@@ -106,78 +98,25 @@ public class Main
 		Configurator.setRootLevel(rootLevel);
 		InternalLoggerFactory.setDefaultFactory(Log4J2LoggerFactory.INSTANCE);
 
-		for (Class<?> staticClassToInitialise : new Class[]{
-				BedrockBlocks.class,
-				JavaBlocks.class,
-				BedrockItems.class,
-				JavaItems.class,
-				EarthItemCatalog.class,
-				BedrockBiomes.class,
-				EarthEntitiesRegistry.class,
+		for (Class<?> staticClassToInitialise : new Class[] { BedrockBlocks.class, JavaBlocks.class, BedrockItems.class, JavaItems.class, EarthItemCatalog.class, BedrockBiomes.class, EarthEntitiesRegistry.class,
 
-				DirectSounds.class
-		})
-		{
-			try
-			{
+				DirectSounds.class }) {
+			try {
 				staticClassToInitialise.getConstructor().newInstance();
-			}
-			catch (ReflectiveOperationException exception)
-			{
+			} catch (ReflectiveOperationException exception) {
 				throw new AssertionError(exception);
 			}
 		}
 
 		Options options = new Options();
-		options.addOption(Option.builder()
-				.option("port")
-				.hasArg()
-				.argName("port")
-				.type(Number.class)
-				.desc("Port to listen on, defaults to 19132")
-				.build());
-		options.addOption(Option.builder()
-				.option("serverAddress")
-				.hasArg()
-				.argName("address")
-				.desc("Server address to connect to, defaults to 127.0.0.1")
-				.build());
-		options.addOption(Option.builder()
-				.option("serverPort")
-				.hasArg()
-				.argName("port")
-				.type(Number.class)
-				.desc("Server port to connect to, defaults to 25565")
-				.build());
-		options.addOption(Option.builder()
-				.option("connectorPluginJar")
-				.hasArg()
-				.argName("jar")
-				.desc("JAR file containing the connector plugin")
-				.build());
-		options.addOption(Option.builder()
-				.option("connectorPluginClass")
-				.hasArg()
-				.argName("name")
-				.desc("Class name of the connector plugin")
-				.build());
-		options.addOption(Option.builder()
-				.option("connectorPluginArg")
-				.hasArg()
-				.argName("arg")
-				.desc("Argument for the connector plugin")
-				.build());
-		options.addOption(Option.builder()
-				.option("useUUIDAsUsername")
-				.hasArg(false)
-				.desc("Use the player UUID as the username for the Java server")
-				.build());
-		options.addOption(Option.builder()
-				.option("logLevel")
-				.hasArg()
-				.argName("level")
-				.desc("Logging level (e.g. DEBUG, INFO, WARN, ERROR)")
-				.build());
+		options.addOption(Option.builder().option("port").hasArg().argName("port").type(Number.class).desc("Port to listen on, defaults to 19132").build());
+		options.addOption(Option.builder().option("serverAddress").hasArg().argName("address").desc("Server address to connect to, defaults to 127.0.0.1").build());
+		options.addOption(Option.builder().option("serverPort").hasArg().argName("port").type(Number.class).desc("Server port to connect to, defaults to 25565").build());
+		options.addOption(Option.builder().option("connectorPluginJar").hasArg().argName("jar").desc("JAR file containing the connector plugin").build());
+		options.addOption(Option.builder().option("connectorPluginClass").hasArg().argName("name").desc("Class name of the connector plugin").build());
+		options.addOption(Option.builder().option("connectorPluginArg").hasArg().argName("arg").desc("Argument for the connector plugin").build());
+		options.addOption(Option.builder().option("useUUIDAsUsername").hasArg(false).desc("Use the player UUID as the username for the Java server").build());
+		options.addOption(Option.builder().option("logLevel").hasArg().argName("level").desc("Logging level (e.g. DEBUG, INFO, WARN, ERROR)").build());
 		CommandLine commandLine;
 		int port;
 		String serverAddress;
@@ -186,8 +125,7 @@ public class Main
 		String connectorPluginClassName;
 		String connectorPluginArg;
 		boolean useUUIDAsUsername;
-		try
-		{
+		try {
 			commandLine = new DefaultParser().parse(options, args);
 			port = commandLine.hasOption("port") ? (int) (long) commandLine.getParsedOptionValue("port") : 19132;
 			serverAddress = commandLine.hasOption("serverAddress") ? commandLine.getOptionValue("serverAddress") : "127.0.0.1";
@@ -196,9 +134,7 @@ public class Main
 			connectorPluginClassName = commandLine.getOptionValue("connectorPluginClass", DefaultConnectorPlugin.class.getCanonicalName());
 			connectorPluginArg = commandLine.getOptionValue("connectorPluginArg", "");
 			useUUIDAsUsername = commandLine.hasOption("useUUIDAsUsername");
-		}
-		catch (ParseException exception)
-		{
+		} catch (ParseException exception) {
 			LogManager.getLogger().fatal(exception);
 			System.exit(1);
 			return;
@@ -206,64 +142,43 @@ public class Main
 
 		ConnectorPlugin connectorPlugin = loadConnectorPlugin(connectorPluginJarFilename, connectorPluginClassName, connectorPluginArg);
 		SessionsManager sessionsManager = new SessionsManager(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername);
-		Runtime.getRuntime().addShutdownHook(new Thread(() ->
-		{
+		Runtime.getRuntime().addShutdownHook(new Thread(() -> {
 			sessionsManager.shutdown();
 
-			if (!(connectorPlugin instanceof DefaultConnectorPlugin))
-			{
+			if (!(connectorPlugin instanceof DefaultConnectorPlugin)) {
 				LogManager.getLogger().info("Shutting down connector plugin");
 			}
-			try
-			{
+			try {
 				connectorPlugin.shutdown();
-			}
-			catch (ConnectorPlugin.ConnectorPluginException exception)
-			{
+			} catch (ConnectorPlugin.ConnectorPluginException exception) {
 				LogManager.getLogger().warn("Connector plugin threw exception while shutting down", exception);
 			}
 		}));
-		new ServerBootstrap()
-				.channelFactory(RakChannelFactory.server(NioDatagramChannel.class))
-				.group(new NioEventLoopGroup())
-				.childHandler(new BedrockServerInitializer()
-				{
-					@Override
-					protected void initSession(BedrockServerSession session)
-					{
-						sessionsManager.newClientConnection(session);
-					}
-				})
-				.bind(new InetSocketAddress("0.0.0.0", port))
-				.syncUninterruptibly();
+		new ServerBootstrap().channelFactory(RakChannelFactory.server(NioDatagramChannel.class)).group(new NioEventLoopGroup()).childHandler(new BedrockServerInitializer() {
+			@Override
+			protected void initSession(BedrockServerSession session) {
+				sessionsManager.newClientConnection(session);
+			}
+		}).bind(new InetSocketAddress("0.0.0.0", port)).syncUninterruptibly();
 	}
 
 	@NotNull
-	private static ConnectorPlugin loadConnectorPlugin(@Nullable String jarFilename, @NotNull String className, @NotNull String arg)
-	{
+	private static ConnectorPlugin loadConnectorPlugin(@Nullable String jarFilename, @NotNull String className, @NotNull String arg) {
 		ClassLoader classLoader;
-		if (jarFilename != null)
-		{
-			try
-			{
-				classLoader = new URLClassLoader(new URL[]{new File(jarFilename).toURI().toURL()}, Main.class.getClassLoader());
-			}
-			catch (MalformedURLException exception)
-			{
+		if (jarFilename != null) {
+			try {
+				classLoader = new URLClassLoader(new URL[] { new File(jarFilename).toURI().toURL() }, Main.class.getClassLoader());
+			} catch (MalformedURLException exception) {
 				throw new AssertionError(exception);
 			}
-		}
-		else
-		{
+		} else {
 			classLoader = Main.class.getClassLoader();
 		}
 
 		ConnectorPlugin connectorPlugin;
-		try
-		{
+		try {
 			Class<?> aClass = classLoader.loadClass(className);
-			if (!ConnectorPlugin.class.isAssignableFrom(aClass))
-			{
+			if (!ConnectorPlugin.class.isAssignableFrom(aClass)) {
 				LogManager.getLogger().fatal("Connector plugin class does not implement connector plugin interface");
 				System.exit(1);
 			}
@@ -271,61 +186,47 @@ public class Main
 
 			Constructor<ConnectorPlugin> connectorPluginConstructor = connectorPluginClass.getDeclaredConstructor();
 			connectorPlugin = connectorPluginConstructor.newInstance();
-		}
-		catch (NoClassDefFoundError | ClassNotFoundException exception)
-		{
+		} catch (NoClassDefFoundError | ClassNotFoundException exception) {
 			LogManager.getLogger().fatal("Connector plugin class was not found or could not be loaded", exception);
 			System.exit(1);
 			throw new AssertionError();
-		}
-		catch (NoSuchMethodException exception)
-		{
+		} catch (NoSuchMethodException exception) {
 			LogManager.getLogger().fatal("Connector plugin class does not provide a suitable constructor");
 			System.exit(1);
 			throw new AssertionError();
-		}
-		catch (ReflectiveOperationException exception)
-		{
+		} catch (ReflectiveOperationException exception) {
 			LogManager.getLogger().fatal("Could not create connector plugin instance", exception);
 			System.exit(1);
 			throw new AssertionError();
 		}
 
-		try
-		{
+		try {
 			connectorPlugin.init(arg, new ConnectorPluginLogger(LogManager.getLogger("Connector plugin")));
-		}
-		catch (ConnectorPlugin.ConnectorPluginException exception)
-		{
+		} catch (ConnectorPlugin.ConnectorPluginException exception) {
 			LogManager.getLogger().error("Connector plugin failed to initialise", exception);
 			System.exit(1);
 			throw new AssertionError();
 		}
-		if (!(connectorPlugin instanceof DefaultConnectorPlugin))
-		{
+		if (!(connectorPlugin instanceof DefaultConnectorPlugin)) {
 			LogManager.getLogger().info("Connector plugin is initialised");
 		}
 
 		return connectorPlugin;
 	}
 
-	private static final class CachingDefinitionRegistry<T extends Definition> implements DefinitionRegistry<T>
-	{
+	private static final class CachingDefinitionRegistry<T extends Definition> implements DefinitionRegistry<T> {
 		private final HashMap<Integer, T> cache = new HashMap<>();
 
 		private final IntFunction<T> definitionCreator;
 
-		public CachingDefinitionRegistry(IntFunction<T> definitionCreator)
-		{
+		public CachingDefinitionRegistry(IntFunction<T> definitionCreator) {
 			this.definitionCreator = definitionCreator;
 		}
 
 		@Override
-		public T getDefinition(int runtimeId)
-		{
+		public T getDefinition(int runtimeId) {
 			T definition = this.cache.getOrDefault(runtimeId, null);
-			if (definition == null)
-			{
+			if (definition == null) {
 				definition = this.definitionCreator.apply(runtimeId);
 				this.cache.put(runtimeId, definition);
 			}
@@ -333,8 +234,7 @@ public class Main
 		}
 
 		@Override
-		public boolean isRegistered(T definition)
-		{
+		public boolean isRegistered(T definition) {
 			// TODO
 			return true;
 		}

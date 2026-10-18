@@ -10,28 +10,23 @@ import micheal65536.fountain.Main;
 import java.util.Map;
 import java.util.Set;
 
-public class FallingBlockBedrockEntityInstance extends BaseBedrockEntityInstance
-{
+public class FallingBlockBedrockEntityInstance extends BaseBedrockEntityInstance {
 	public final int blockId;
 
-	public FallingBlockBedrockEntityInstance(int blockId)
-	{
+	public FallingBlockBedrockEntityInstance(int blockId) {
 		this.blockId = blockId;
 	}
 
 	@Override
-	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData)
-	{
+	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData) {
 		super.getEntityData(entityData);
 		putEntityData(entityData, EntityDataTypes.BLOCK, Main.BLOCK_DEFINITION_REGISTRY.getDefinition(this.blockId));
 	}
 
 	@Override
-	protected void getEntityFlags(@NotNull Set<EntityFlag> entityFlags)
-	{
+	protected void getEntityFlags(@NotNull Set<EntityFlag> entityFlags) {
 		super.getEntityFlags(entityFlags);
-		if (!this.gravity)
-		{
+		if (!this.gravity) {
 			entityFlags.add(EntityFlag.NO_AI);
 		}
 	}

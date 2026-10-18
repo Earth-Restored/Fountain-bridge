@@ -23,8 +23,7 @@ public class ClientboundRemoveMobEffectCustomPacket extends ClientboundRemoveMob
 		}
 	}
 
-	public static ClientboundRemoveMobEffectCustomPacket read(ByteBuf in, MinecraftCodecHelper helper)
-			throws IOException {
+	public static ClientboundRemoveMobEffectCustomPacket read(ByteBuf in, MinecraftCodecHelper helper) throws IOException {
 		ByteBuf byteBuf = in.duplicate();
 		helper.readVarInt(byteBuf);
 		int effectId = helper.readVarInt(byteBuf);
@@ -41,20 +40,19 @@ public class ClientboundRemoveMobEffectCustomPacket extends ClientboundRemoveMob
 			} catch (Exception exception) {
 				throw new AssertionError(exception);
 			}
-			return new ClientboundRemoveMobEffectCustomPacket(effectId, false, in,
-					new MinecraftCodecHelper(levelEvents, soundNames) {
-						private int varIntCounter = 0;
+			return new ClientboundRemoveMobEffectCustomPacket(effectId, false, in, new MinecraftCodecHelper(levelEvents, soundNames) {
+				private int varIntCounter = 0;
 
-						@Override
-						public int readVarInt(ByteBuf buf) {
-							if (this.varIntCounter++ == 1) {
-								super.readVarInt(buf);
-								return 0;
-							} else {
-								return super.readVarInt(buf);
-							}
-						}
-					});
+				@Override
+				public int readVarInt(ByteBuf buf) {
+					if (this.varIntCounter++ == 1) {
+						super.readVarInt(buf);
+						return 0;
+					} else {
+						return super.readVarInt(buf);
+					}
+				}
+			});
 		} else {
 			return new ClientboundRemoveMobEffectCustomPacket(effectId, true, in, helper);
 		}
@@ -63,15 +61,13 @@ public class ClientboundRemoveMobEffectCustomPacket extends ClientboundRemoveMob
 	public final int effectId;
 	private final boolean hasVanillaEffect;
 
-	private ClientboundRemoveMobEffectCustomPacket(int effectId, boolean hasVanillaEffect, ByteBuf in,
-			MinecraftCodecHelper helper) throws IOException {
+	private ClientboundRemoveMobEffectCustomPacket(int effectId, boolean hasVanillaEffect, ByteBuf in, MinecraftCodecHelper helper) throws IOException {
 		super(in, helper);
 		this.effectId = effectId;
 		this.hasVanillaEffect = hasVanillaEffect;
 	}
 
-	@Override
-	@Nullable
+	@Override @Nullable
 	public Effect getEffect() {
 		return this.hasVanillaEffect ? super.getEffect() : null;
 	}

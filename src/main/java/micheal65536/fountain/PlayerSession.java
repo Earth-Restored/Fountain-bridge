@@ -132,17 +132,14 @@ public final class PlayerSession {
 
 	final ReentrantLock mutex = new ReentrantLock(true);
 
-	public PlayerSession(@NotNull BedrockSession bedrockSession, @NotNull TcpClientSession javaSession,
-			@NotNull PlayerConnectorPluginWrapper playerConnectorPluginWrapper,
-			@NotNull Consumer<PlayerSession> disconnectCallback) {
+	public PlayerSession(@NotNull BedrockSession bedrockSession, @NotNull TcpClientSession javaSession, @NotNull PlayerConnectorPluginWrapper playerConnectorPluginWrapper, @NotNull Consumer<PlayerSession> disconnectCallback) {
 		this.bedrock = bedrockSession;
 		this.java = javaSession;
 		this.playerConnectorPluginWrapper = playerConnectorPluginWrapper;
 		this.disconnectCallback = disconnectCallback;
 
 		this.fabricRegistryManager = new FabricRegistryManager(this, (MinecraftCodecHelper) this.java.getCodecHelper());
-		this.inventoryManager = new InventoryManager(this, this.fabricRegistryManager,
-				(MinecraftCodecHelper) this.java.getCodecHelper(), this.playerConnectorPluginWrapper);
+		this.inventoryManager = new InventoryManager(this, this.fabricRegistryManager, (MinecraftCodecHelper) this.java.getCodecHelper(), this.playerConnectorPluginWrapper);
 		this.chunkManager = new ChunkManager(MAX_NONEMPTY_CHUNK_RADIUS, this, this.fabricRegistryManager);
 		this.entityManager = new EntityManager(this);
 		this.effectManager = new EffectManager(this);
@@ -185,8 +182,7 @@ public final class PlayerSession {
 
 		DisconnectResponse disconnectResponse;
 		try {
-			disconnectResponse = this.playerConnectorPluginWrapper
-					.onPlayerDisconnected(this.javaPlayerEntityInstance.getHealth());
+			disconnectResponse = this.playerConnectorPluginWrapper.onPlayerDisconnected(this.javaPlayerEntityInstance.getHealth());
 		} catch (ConnectorPlugin.ConnectorPluginException exception) {
 			LogManager.getLogger().error("Connector plugin threw exception when handling player disconnect", exception);
 			disconnectResponse = null;
@@ -220,8 +216,7 @@ public final class PlayerSession {
 
 	public void onJavaLogin(@NotNull ClientboundLoginPacket clientboundLoginPacket) {
 		int javaPlayerEntityId = clientboundLoginPacket.getEntityId();
-		this.javaPlayerEntityInstance = this.entityManager.registerLocalPlayerEntity(javaPlayerEntityId,
-				this::handlePlayerDead);
+		this.javaPlayerEntityInstance = this.entityManager.registerLocalPlayerEntity(javaPlayerEntityId, this::handlePlayerDead);
 
 		PlayStatusPacket playStatusPacket = new PlayStatusPacket();
 		playStatusPacket.setStatus(PlayStatusPacket.Status.LOGIN_SUCCESS);
@@ -232,15 +227,13 @@ public final class PlayerSession {
 		// false));
 		startGamePacket.setUniqueEntityId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
 		startGamePacket.setRuntimeEntityId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
-		startGamePacket.setPlayerGameType(
-				GameType.valueOf(clientboundLoginPacket.getCommonPlayerSpawnInfo().getGameMode().name()));
+		startGamePacket.setPlayerGameType(GameType.valueOf(clientboundLoginPacket.getCommonPlayerSpawnInfo().getGameMode().name()));
 		startGamePacket.setPlayerPosition(Vector3f.from(0.0f, 69.0f, 0.0f));
 		startGamePacket.setRotation(Vector2f.from(1.0f, 1.0f));
 		startGamePacket.setSeed(0);
 		startGamePacket.setDimensionId(0);
 		startGamePacket.setGeneratorId(1);
-		startGamePacket.setLevelGameType(
-				GameType.valueOf(clientboundLoginPacket.getCommonPlayerSpawnInfo().getGameMode().name()));
+		startGamePacket.setLevelGameType(GameType.valueOf(clientboundLoginPacket.getCommonPlayerSpawnInfo().getGameMode().name()));
 		startGamePacket.setDifficulty(1);
 		startGamePacket.setDefaultSpawn(Vector3i.ZERO);
 		startGamePacket.setAchievementsDisabled(true);
@@ -280,22 +273,11 @@ public final class PlayerSession {
 
 		GenoaGameplaySettingsPacket genoaGameplaySettingsPacket = new GenoaGameplaySettingsPacket();
 		genoaGameplaySettingsPacket.setMultiplePlayersOnline(false);
-		genoaGameplaySettingsPacket
-				.setOwnerRuntimeId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
+		genoaGameplaySettingsPacket.setOwnerRuntimeId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
 		this.sendBedrockPacket(genoaGameplaySettingsPacket);
 
 		AvailableEntityIdentifiersPacket availableEntityIdentifiersPacket = new AvailableEntityIdentifiersPacket();
-		availableEntityIdentifiersPacket.setIdentifiers(NbtMap.builder()
-				.putList("idlist", NbtType.COMPOUND,
-						Arrays.stream(EarthEntitiesRegistry.getEntities()).map(entityInfo -> NbtMap.builder()
-								.putInt("rid", entityInfo.rid)
-								.putString("id", entityInfo.id)
-								.putString("bid", entityInfo.bid)
-								.putBoolean("summonable", entityInfo.summonable)
-								.putBoolean("hasspawnegg", entityInfo.hasSpawnEgg)
-								.putBoolean("experimental", false)
-								.build()).toList())
-				.build());
+		availableEntityIdentifiersPacket.setIdentifiers(NbtMap.builder().putList("idlist", NbtType.COMPOUND, Arrays.stream(EarthEntitiesRegistry.getEntities()).map(entityInfo -> NbtMap.builder().putInt("rid", entityInfo.rid).putString("id", entityInfo.id).putString("bid", entityInfo.bid).putBoolean("summonable", entityInfo.summonable).putBoolean("hasspawnegg", entityInfo.hasSpawnEgg).putBoolean("experimental", false).build()).toList()).build());
 		this.sendBedrockPacket(availableEntityIdentifiersPacket);
 
 		playStatusPacket = new PlayStatusPacket();
@@ -321,23 +303,19 @@ public final class PlayerSession {
 			}
 		}
 
-		ServerboundClientInformationPacket serverboundClientInformationPacket = new ServerboundClientInformationPacket(
-				"en_GB", HARDCODED_CHUNK_RADIUS, ChatVisibility.FULL, true, Arrays.asList(SkinPart.values()),
-				HandPreference.RIGHT_HAND, false, true);
+		ServerboundClientInformationPacket serverboundClientInformationPacket = new ServerboundClientInformationPacket("en_GB", HARDCODED_CHUNK_RADIUS, ChatVisibility.FULL, true, Arrays.asList(SkinPart.values()), HandPreference.RIGHT_HAND, false, true);
 		this.sendJavaPacket(serverboundClientInformationPacket);
 
 		ByteBuf byteBuf = ByteBufAllocator.DEFAULT.buffer();
 		byteBuf.writeBoolean(true);
 		byte[] data = new byte[byteBuf.readableBytes()];
 		byteBuf.readBytes(data);
-		ServerboundCustomPayloadPacket serverboundCustomPayloadPacket = new ServerboundCustomPayloadPacket(
-				Key.key("fountain", "earth_mode"), data);
+		ServerboundCustomPayloadPacket serverboundCustomPayloadPacket = new ServerboundCustomPayloadPacket(Key.key("fountain", "earth_mode"), data);
 		this.sendJavaPacket(serverboundCustomPayloadPacket);
 
 		this.inventoryManager.initialiseServerInventory();
 
-		ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(
-				this.bedrockSelectedHotbarSlot);
+		ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(this.bedrockSelectedHotbarSlot);
 		this.sendJavaPacket(serverboundSetCarriedItemPacket);
 	}
 
@@ -391,8 +369,7 @@ public final class PlayerSession {
 	}
 
 	public void onJavaLevelChunk(@NotNull ClientboundLevelChunkWithLightPacket clientboundLevelChunkWithLightPacket) {
-		this.chunkManager.onJavaLevelChunk(clientboundLevelChunkWithLightPacket, this.javaBiomes,
-				(MinecraftCodecHelper) this.java.getCodecHelper());
+		this.chunkManager.onJavaLevelChunk(clientboundLevelChunkWithLightPacket, this.javaBiomes, (MinecraftCodecHelper) this.java.getCodecHelper());
 	}
 
 	public void onJavaBlockUpdate(@NotNull BlockChangeEntry blockChangeEntry) {
@@ -410,11 +387,9 @@ public final class PlayerSession {
 	public void onJavaEntityAdd(@NotNull ClientboundAddEntityCustomPacket clientboundAddEntityPacket) {
 		EntityManager.JavaEntityInstance entityInstance;
 		if (clientboundAddEntityPacket.getType() != null) {
-			entityInstance = EntityTranslator.createEntityInstance(clientboundAddEntityPacket.getType(),
-					clientboundAddEntityPacket.getData(), this.fabricRegistryManager);
+			entityInstance = EntityTranslator.createEntityInstance(clientboundAddEntityPacket.getType(), clientboundAddEntityPacket.getData(), this.fabricRegistryManager);
 			if (entityInstance == null) {
-				LogManager.getLogger().warn("Ignoring Java entity with type {}",
-						clientboundAddEntityPacket.getType().name());
+				LogManager.getLogger().warn("Ignoring Java entity with type {}", clientboundAddEntityPacket.getType().name());
 				return;
 			}
 		} else {
@@ -423,23 +398,14 @@ public final class PlayerSession {
 				LogManager.getLogger().warn("Add entity packet with unknown type ID");
 				return;
 			}
-			entityInstance = EntityTranslator.createEntityInstance(name, clientboundAddEntityPacket.getData(),
-					this.fabricRegistryManager);
+			entityInstance = EntityTranslator.createEntityInstance(name, clientboundAddEntityPacket.getData(), this.fabricRegistryManager);
 			if (entityInstance == null) {
 				LogManager.getLogger().warn("Ignoring Java entity with type {}", name);
 				return;
 			}
 		}
 
-		entityInstance.setInitialPosition(
-				Vector3f.from(clientboundAddEntityPacket.getX(), clientboundAddEntityPacket.getY(),
-						clientboundAddEntityPacket.getZ()),
-				Vector3f.from(clientboundAddEntityPacket.getMotionX(), clientboundAddEntityPacket.getMotionY(),
-						clientboundAddEntityPacket.getMotionZ()),
-				true,
-				clientboundAddEntityPacket.getYaw(),
-				clientboundAddEntityPacket.getPitch(),
-				clientboundAddEntityPacket.getHeadYaw());
+		entityInstance.setInitialPosition(Vector3f.from(clientboundAddEntityPacket.getX(), clientboundAddEntityPacket.getY(), clientboundAddEntityPacket.getZ()), Vector3f.from(clientboundAddEntityPacket.getMotionX(), clientboundAddEntityPacket.getMotionY(), clientboundAddEntityPacket.getMotionZ()), true, clientboundAddEntityPacket.getYaw(), clientboundAddEntityPacket.getPitch(), clientboundAddEntityPacket.getHeadYaw());
 		this.entityManager.registerJavaEntity(clientboundAddEntityPacket.getEntityId(), entityInstance);
 	}
 
@@ -454,8 +420,7 @@ public final class PlayerSession {
 		}
 	}
 
-	public void onJavaEntityMove(int javaEntityInstanceId, @Nullable Vector3f pos, @Nullable Vector2f rot,
-			boolean onGround, boolean relative) {
+	public void onJavaEntityMove(int javaEntityInstanceId, @Nullable Vector3f pos, @Nullable Vector2f rot, boolean onGround, boolean relative) {
 		if (javaEntityInstanceId == this.javaPlayerEntityInstance.getInstanceId()) {
 			LogManager.getLogger().debug("Ignoring entity move for local player entity");
 			return;
@@ -519,17 +484,16 @@ public final class PlayerSession {
 			ItemData armorLegs = entityInstance.getArmorLegs();
 			ItemData armorFeet = entityInstance.getArmorFeet();
 			for (Equipment equipment : equipments) {
-				ItemData itemData = ItemTranslator.translateJavaToBedrock(equipment.getItem(),
-						this.fabricRegistryManager);
+				ItemData itemData = ItemTranslator.translateJavaToBedrock(equipment.getItem(), this.fabricRegistryManager);
 				switch (equipment.getSlot()) {
-					case MAIN_HAND -> handMain = itemData;
-					case OFF_HAND -> handSecondary = itemData;
-					case HELMET -> armorHead = itemData;
-					case CHESTPLATE -> armorChest = itemData;
-					case LEGGINGS -> armorLegs = itemData;
-					case BOOTS -> armorFeet = itemData;
-					case BODY -> {
-					}
+				case MAIN_HAND -> handMain = itemData;
+				case OFF_HAND -> handSecondary = itemData;
+				case HELMET -> armorHead = itemData;
+				case CHESTPLATE -> armorChest = itemData;
+				case LEGGINGS -> armorLegs = itemData;
+				case BOOTS -> armorFeet = itemData;
+				case BODY -> {
+				}
 				}
 			}
 			entityInstance.setEquipment(handMain, handSecondary, armorHead, armorChest, armorLegs, armorFeet);
@@ -561,8 +525,7 @@ public final class PlayerSession {
 		EntityManager.JavaEntityInstance entityInstance = this.entityManager.getJavaEntity(javaEntityInstanceId);
 		if (entityInstance != null) {
 			if (!entityInstance.handleEvent(entityEvent)) {
-				LogManager.getLogger().debug("Entity event with type {} ignored by entity ID {}", entityEvent.name(),
-						javaEntityInstanceId);
+				LogManager.getLogger().debug("Entity event with type {} ignored by entity ID {}", entityEvent.name(), javaEntityInstanceId);
 			}
 		}
 	}
@@ -575,8 +538,7 @@ public final class PlayerSession {
 		EntityManager.JavaEntityInstance entityInstance = this.entityManager.getJavaEntity(javaEntityInstanceId);
 		if (entityInstance != null) {
 			if (!entityInstance.handleAnimation(animation)) {
-				LogManager.getLogger().debug("Entity animation with type {} ignored by entity ID {}", animation.name(),
-						javaEntityInstanceId);
+				LogManager.getLogger().debug("Entity animation with type {} ignored by entity ID {}", animation.name(), javaEntityInstanceId);
 			}
 		}
 	}
@@ -587,15 +549,14 @@ public final class PlayerSession {
 			return;
 		}
 
-		EntityManager.JavaEntityInstance[] passengerEntityInstances = Arrays.stream(passengerJavaEntityInstanceIds)
-				.mapToObj(entityId -> {
-					if (entityId == this.javaPlayerEntityInstance.getInstanceId()) {
-						LogManager.getLogger().debug("Ignoring entity set passengers for local player entity");
-						return null;
-					} else {
-						return this.entityManager.getJavaEntity(entityId);
-					}
-				}).filter(entityInstance -> entityInstance != null).toArray(EntityManager.JavaEntityInstance[]::new);
+		EntityManager.JavaEntityInstance[] passengerEntityInstances = Arrays.stream(passengerJavaEntityInstanceIds).mapToObj(entityId -> {
+			if (entityId == this.javaPlayerEntityInstance.getInstanceId()) {
+				LogManager.getLogger().debug("Ignoring entity set passengers for local player entity");
+				return null;
+			} else {
+				return this.entityManager.getJavaEntity(entityId);
+			}
+		}).filter(entityInstance -> entityInstance != null).toArray(EntityManager.JavaEntityInstance[]::new);
 
 		EntityManager.JavaEntityInstance entityInstance = this.entityManager.getJavaEntity(parentJavaEntityInstanceId);
 		if (entityInstance != null) {
@@ -606,8 +567,7 @@ public final class PlayerSession {
 	public void onJavaEntityTaken(@NotNull ClientboundTakeItemEntityPacket clientboundTakeItemEntityPacket) {
 		int collectorJavaEntityId = clientboundTakeItemEntityPacket.getCollectorEntityId();
 		int collectedJavaEntityId = clientboundTakeItemEntityPacket.getCollectedEntityId();
-		EntityManager.JavaEntityInstance collectedJavaEntityInstance = this.entityManager
-				.getJavaEntity(collectedJavaEntityId);
+		EntityManager.JavaEntityInstance collectedJavaEntityInstance = this.entityManager.getJavaEntity(collectedJavaEntityId);
 		if (collectedJavaEntityInstance == null) {
 			LogManager.getLogger().warn("Server sent entity taken for entity that does not exist");
 			return;
@@ -621,25 +581,20 @@ public final class PlayerSession {
 		{
 			ItemData item = ((ItemJavaEntityInstance) collectedJavaEntityInstance).getItem();
 			if (item != null) {
-				this.sendItemParticle(item.getDefinition().getRuntimeId(), item.getDamage(),
-						collectedJavaEntityInstance.getPos(),
-						this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
+				this.sendItemParticle(item.getDefinition().getRuntimeId(), item.getDamage(), collectedJavaEntityInstance.getPos(), this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
 			}
 		} else {
 			LogManager.getLogger().debug("Ignoring entity taken by non-player entity");
 		}
 	}
 
-	public void onJavaLevelEvent(@NotNull Vector3i position, @NotNull LevelEvent event,
-			@NotNull LevelEventData eventData) {
+	public void onJavaLevelEvent(@NotNull Vector3i position, @NotNull LevelEvent event, @NotNull LevelEventData eventData) {
 		if (!this.effectManager.handleLevelEvent(position, event, eventData)) {
-			LogManager.getLogger().debug("Unhandled level event {}",
-					event instanceof LevelEventType ? ((LevelEventType) event).name() : event.getId());
+			LogManager.getLogger().debug("Unhandled level event {}", event instanceof LevelEventType ? ((LevelEventType) event).name() : event.getId());
 		}
 	}
 
-	public void onJavaParticleEvent(@NotNull Particle particle, @NotNull Vector3f position, @NotNull Vector4f offset,
-			int amount, boolean longDistance) {
+	public void onJavaParticleEvent(@NotNull Particle particle, @NotNull Vector3f position, @NotNull Vector4f offset, int amount, boolean longDistance) {
 		if (!this.effectManager.handleParticleEvent(particle, position, offset, amount, longDistance)) {
 			LogManager.getLogger().debug("Unhandled particle event {}", particle.getType().name());
 		}
@@ -676,8 +631,7 @@ public final class PlayerSession {
 		}
 
 		if (respawn) {
-			ServerboundClientCommandPacket serverboundClientCommandPacket = new ServerboundClientCommandPacket(
-					ClientCommand.RESPAWN);
+			ServerboundClientCommandPacket serverboundClientCommandPacket = new ServerboundClientCommandPacket(ClientCommand.RESPAWN);
 			this.sendJavaPacket(serverboundClientCommandPacket);
 
 			// TODO: immediately move the player back to the last client-sent position
@@ -691,10 +645,7 @@ public final class PlayerSession {
 		if (packet.getTransactionType() == InventoryTransactionType.ITEM_USE) {
 			if (packet.getActionType() == 0) // place/use item on block
 			{
-				ServerboundUseItemOnPacket serverboundUseItemOnPacket = new ServerboundUseItemOnPacket(
-						packet.getBlockPosition(), Direction.VALUES[packet.getBlockFace()], Hand.MAIN_HAND,
-						packet.getClickPosition().getX(), packet.getClickPosition().getY(),
-						packet.getClickPosition().getZ(), false, 0);
+				ServerboundUseItemOnPacket serverboundUseItemOnPacket = new ServerboundUseItemOnPacket(packet.getBlockPosition(), Direction.VALUES[packet.getBlockFace()], Hand.MAIN_HAND, packet.getClickPosition().getX(), packet.getClickPosition().getY(), packet.getClickPosition().getZ(), false, 0);
 				this.sendJavaPacket(serverboundUseItemOnPacket);
 			} else if (packet.getActionType() == 1) // use item
 			{
@@ -702,17 +653,13 @@ public final class PlayerSession {
 				this.sendJavaPacket(serverboundUseItemPacket);
 			} else if (packet.getActionType() == 2) // dig
 			{
-				ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(
-						PlayerAction.START_DIGGING, packet.getBlockPosition(), Direction.VALUES[packet.getBlockFace()],
-						0);
+				ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(PlayerAction.START_DIGGING, packet.getBlockPosition(), Direction.VALUES[packet.getBlockFace()], 0);
 				this.sendJavaPacket(serverboundPlayerActionPacket);
 			}
 		} else if (packet.getTransactionType() == InventoryTransactionType.ITEM_USE_ON_ENTITY) {
-			EntityManager.BedrockEntityInstance entityInstance = this.entityManager
-					.getBedrockEntity(packet.getRuntimeEntityId());
+			EntityManager.BedrockEntityInstance entityInstance = this.entityManager.getBedrockEntity(packet.getRuntimeEntityId());
 			if (entityInstance == null) {
-				LogManager.getLogger().warn("Client tried to interact with entity ID {} that does not exist",
-						packet.getRuntimeEntityId());
+				LogManager.getLogger().warn("Client tried to interact with entity ID {} that does not exist", packet.getRuntimeEntityId());
 				return;
 			}
 			if (packet.getActionType() == 0) // use item
@@ -726,41 +673,33 @@ public final class PlayerSession {
 	}
 
 	public void playerBreakBlock(@NotNull Vector3i position, int face) {
-		ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(
-				PlayerAction.START_DIGGING, position, Direction.VALUES[face], 0);
+		ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(PlayerAction.START_DIGGING, position, Direction.VALUES[face], 0);
 		this.sendJavaPacket(serverboundPlayerActionPacket);
 	}
 
 	public void playerItemPickup(long itemEntityId) {
 		EntityManager.BedrockEntityInstance bedrockEntityInstance = this.entityManager.getBedrockEntity(itemEntityId);
-		if (bedrockEntityInstance == null
-				|| !(bedrockEntityInstance instanceof ItemJavaEntityInstance.ItemBedrockEntityInstance)) {
-			LogManager.getLogger().warn(
-					"Client sent item pickup with entity ID {} that does not exist or is not an item entity",
-					itemEntityId);
+		if (bedrockEntityInstance == null || !(bedrockEntityInstance instanceof ItemJavaEntityInstance.ItemBedrockEntityInstance)) {
+			LogManager.getLogger().warn("Client sent item pickup with entity ID {} that does not exist or is not an item entity", itemEntityId);
 			return;
 		}
-		ItemJavaEntityInstance javaEntityInstance = ((ItemJavaEntityInstance.ItemBedrockEntityInstance) bedrockEntityInstance)
-				.getJavaEntityInstance();
+		ItemJavaEntityInstance javaEntityInstance = ((ItemJavaEntityInstance.ItemBedrockEntityInstance) bedrockEntityInstance).getJavaEntityInstance();
 		javaEntityInstance.sendPickup();
 	}
 
 	public void updateSelectedHotbarItem(@NotNull MobEquipmentPacket mobEquipmentPacket) {
-		if (mobEquipmentPacket.getRuntimeEntityId() != this.javaPlayerEntityInstance.bedrockEntityInstance
-				.getInstanceId()) {
+		if (mobEquipmentPacket.getRuntimeEntityId() != this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId()) {
 			LogManager.getLogger().warn("Unrecognised client MobEquipmentPacket (entity ID does not match player)");
 			return;
 		} else if (!(mobEquipmentPacket.getContainerId() == 0 || mobEquipmentPacket.getContainerId() == 125)) {
-			LogManager.getLogger().warn("Unrecognised MobEquipmentPacket (unrecognised container ID {})",
-					mobEquipmentPacket.getContainerId());
+			LogManager.getLogger().warn("Unrecognised MobEquipmentPacket (unrecognised container ID {})", mobEquipmentPacket.getContainerId());
 			return;
 		}
 
 		if (mobEquipmentPacket.getContainerId() == 0) {
 			this.bedrockSelectedHotbarSlot = mobEquipmentPacket.getHotbarSlot();
 
-			ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(
-					this.bedrockSelectedHotbarSlot);
+			ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(this.bedrockSelectedHotbarSlot);
 			this.sendJavaPacket(serverboundSetCarriedItemPacket);
 
 			this.inventoryManager.sendClientHotbar(); // required because otherwise the client sometimes displays an old
@@ -779,8 +718,7 @@ public final class PlayerSession {
 				this.bedrockSelectedHotbarSlot = 8;
 			}
 
-			ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(
-					this.bedrockSelectedHotbarSlot);
+			ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(this.bedrockSelectedHotbarSlot);
 			this.sendJavaPacket(serverboundSetCarriedItemPacket);
 		}
 	}
@@ -803,13 +741,11 @@ public final class PlayerSession {
 			int javaId = itemStack.getId();
 			JavaItems.BedrockMapping bedrockMapping = JavaItems.getBedrockMapping(javaId, this.fabricRegistryManager);
 			if (bedrockMapping == null) {
-				LogManager.getLogger().warn("Item pickup particle for item with no mapping {}",
-						JavaItems.getName(javaId, this.fabricRegistryManager));
+				LogManager.getLogger().warn("Item pickup particle for item with no mapping {}", JavaItems.getName(javaId, this.fabricRegistryManager));
 				return;
 			}
 
-			this.sendItemParticle(bedrockMapping.id, bedrockMapping.aux, pos.toFloat(),
-					this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
+			this.sendItemParticle(bedrockMapping.id, bedrockMapping.aux, pos.toFloat(), this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
 		} catch (NullPointerException exception) {
 			LogManager.getLogger().warn("Server sent bad item pickup particle data", exception);
 		}
@@ -817,17 +753,14 @@ public final class PlayerSession {
 
 	public void onJavaSetCarriedItem(int slot) {
 		if (slot != this.bedrockSelectedHotbarSlot) {
-			LogManager.getLogger().warn("Server set selected hotbar slot to {}, client has requested {}", slot,
-					this.bedrockSelectedHotbarSlot);
+			LogManager.getLogger().warn("Server set selected hotbar slot to {}, client has requested {}", slot, this.bedrockSelectedHotbarSlot);
 
-			ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(
-					this.bedrockSelectedHotbarSlot);
+			ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(this.bedrockSelectedHotbarSlot);
 			this.sendJavaPacket(serverboundSetCarriedItemPacket);
 		}
 	}
 
-	public void onJavaContainerSetContent(
-			@NotNull ClientboundContainerSetContentPacket clientboundContainerSetContentPacket) {
+	public void onJavaContainerSetContent(@NotNull ClientboundContainerSetContentPacket clientboundContainerSetContentPacket) {
 		if (clientboundContainerSetContentPacket.getContainerId() == 0) {
 			this.inventoryManager.syncInventoryFromServer();
 		}
@@ -875,8 +808,7 @@ public final class PlayerSession {
 		this.inventoryManager.onSetHotbarResponse(success);
 	}
 
-	public void sendItemParticle(int bedrockItemId, int bedrockItemDataValue, @NotNull Vector3f fromPosition,
-			long pickedUpByRuntimeEntityId) {
+	public void sendItemParticle(int bedrockItemId, int bedrockItemDataValue, @NotNull Vector3f fromPosition, long pickedUpByRuntimeEntityId) {
 		GenoaItemParticlePacket genoaItemParticlePacket = new GenoaItemParticlePacket();
 		genoaItemParticlePacket.setRuntimeEntityId(pickedUpByRuntimeEntityId);
 		genoaItemParticlePacket.setItemId(bedrockItemId);

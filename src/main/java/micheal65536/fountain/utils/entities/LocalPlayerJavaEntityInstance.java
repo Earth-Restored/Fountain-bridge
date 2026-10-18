@@ -11,8 +11,7 @@ import micheal65536.fountain.utils.EntityManager;
 
 import java.util.LinkedList;
 
-public final class LocalPlayerJavaEntityInstance extends EntityManager.JavaEntityInstance
-{
+public final class LocalPlayerJavaEntityInstance extends EntityManager.JavaEntityInstance {
 	private float health = 20.0f;
 	private float maxHealth = 20.0f;
 
@@ -21,84 +20,66 @@ public final class LocalPlayerJavaEntityInstance extends EntityManager.JavaEntit
 	private boolean dead = false;
 	private final PlayerDeadCallback playerDeadCallback;
 
-	public LocalPlayerJavaEntityInstance(@NotNull LocalPlayerJavaEntityInstance.PlayerDeadCallback playerDeadCallback)
-	{
+	public LocalPlayerJavaEntityInstance(@NotNull LocalPlayerJavaEntityInstance.PlayerDeadCallback playerDeadCallback) {
 		this.playerDeadCallback = playerDeadCallback;
 	}
 
-	public float getHealth()
-	{
+	public float getHealth() {
 		return this.health;
 	}
 
-	public float getMaxHealth()
-	{
+	public float getMaxHealth() {
 		return this.maxHealth;
 	}
 
 	@Override
-	protected void onMetadataFieldChanged(@NotNull EntityMetadata<?, ? extends MetadataType<?>> metadata)
-	{
+	protected void onMetadataFieldChanged(@NotNull EntityMetadata<?, ? extends MetadataType<?>> metadata) {
 		super.onMetadataFieldChanged(metadata);
-		getMetadataField(metadata, 9, MetadataType.FLOAT, value ->
-		{
+		getMetadataField(metadata, 9, MetadataType.FLOAT, value -> {
 			this.health = value;
 		});
 	}
 
 	@Override
-	protected void onAttributeChanged(@NotNull Attribute attribute)
-	{
+	protected void onAttributeChanged(@NotNull Attribute attribute) {
 		super.onAttributeChanged(attribute);
-		if (attribute.getType() instanceof AttributeType.Builtin)
-		{
-			switch ((AttributeType.Builtin) attribute.getType())
-			{
-				case GENERIC_MAX_HEALTH ->
-				{
-					this.maxHealth = (float) getAttributeValueWithModifiers(attribute);
-				}
+		if (attribute.getType() instanceof AttributeType.Builtin) {
+			switch ((AttributeType.Builtin) attribute.getType()) {
+			case GENERIC_MAX_HEALTH -> {
+				this.maxHealth = (float) getAttributeValueWithModifiers(attribute);
+			}
 			}
 		}
 	}
 
 	@Override
-	protected void afterMetadataBatchChange()
-	{
+	protected void afterMetadataBatchChange() {
 		this.bedrockEntityInstance.sendData();
 
-		if (this.health == 0.0f)
-		{
-			if (!this.dead)
-			{
+		if (this.health == 0.0f) {
+			if (!this.dead) {
 				this.dead = true;
 				this.playerDeadCallback.onPlayerDead();
 			}
-		}
-		else
-		{
+		} else {
 			this.dead = false;
 		}
 	}
 
 	@Override
-	protected void afterAttributeBatchChange()
-	{
+	protected void afterAttributeBatchChange() {
 		this.bedrockEntityInstance.sendData();
 	}
 
-	private final class LocalPlayerBedrockEntityInstance extends EntityManager.BedrockEntityInstance
-	{
+	private final class LocalPlayerBedrockEntityInstance extends EntityManager.BedrockEntityInstance {
 		@Override
-		protected void getEntityAttributes(@NotNull LinkedList<AttributeData> entityAttributes)
-		{
+		protected void getEntityAttributes(@NotNull LinkedList<AttributeData> entityAttributes) {
 			super.getEntityAttributes(entityAttributes);
 			entityAttributes.add(new AttributeData("minecraft:health", 0.0f, LocalPlayerJavaEntityInstance.this.maxHealth, LocalPlayerJavaEntityInstance.this.health > 0.0f && LocalPlayerJavaEntityInstance.this.health < 1.0f ? 1.0f : LocalPlayerJavaEntityInstance.this.health));
 		}
 	}
 
-	public interface PlayerDeadCallback
-	{
+	public interface PlayerDeadCallback {
 		void onPlayerDead();
 	}
 }

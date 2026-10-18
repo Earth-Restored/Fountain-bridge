@@ -73,14 +73,12 @@ public class EntityManager {
 	}
 
 	@NotNull
-	public LocalPlayerJavaEntityInstance registerLocalPlayerEntity(int javaEntityInstanceId,
-			@NotNull LocalPlayerJavaEntityInstance.PlayerDeadCallback playerDeadCallback) {
+	public LocalPlayerJavaEntityInstance registerLocalPlayerEntity(int javaEntityInstanceId, @NotNull LocalPlayerJavaEntityInstance.PlayerDeadCallback playerDeadCallback) {
 		if (this.javaEntities.containsKey(javaEntityInstanceId)) {
 			LogManager.getLogger().warn("Duplicate Java entity instance ID {}", javaEntityInstanceId);
 		}
 
-		LocalPlayerJavaEntityInstance localPlayerJavaEntityInstance = new LocalPlayerJavaEntityInstance(
-				playerDeadCallback);
+		LocalPlayerJavaEntityInstance localPlayerJavaEntityInstance = new LocalPlayerJavaEntityInstance(playerDeadCallback);
 		((JavaEntityInstance) localPlayerJavaEntityInstance).entityManager = this;
 		((JavaEntityInstance) localPlayerJavaEntityInstance).instanceId = javaEntityInstanceId;
 		this.javaEntities.put(javaEntityInstanceId, localPlayerJavaEntityInstance);
@@ -250,9 +248,7 @@ public class EntityManager {
 			this.onHeadYawChanged();
 		}
 
-		public final void setEquipment(@NotNull ItemData handMain, @NotNull ItemData handSecondary,
-				@NotNull ItemData armorHead, @NotNull ItemData armorChest, @NotNull ItemData armorLegs,
-				@NotNull ItemData armorFeet) {
+		public final void setEquipment(@NotNull ItemData handMain, @NotNull ItemData handSecondary, @NotNull ItemData armorHead, @NotNull ItemData armorChest, @NotNull ItemData armorLegs, @NotNull ItemData armorFeet) {
 			this.handMain = handMain;
 			this.handSecondary = handSecondary;
 			this.armorHead = armorHead;
@@ -397,8 +393,7 @@ public class EntityManager {
 			return false;
 		}
 
-		public final void setInitialPosition(@NotNull Vector3f pos, @NotNull Vector3f velocity, boolean onGround,
-				float yaw, float pitch, float headYaw) {
+		public final void setInitialPosition(@NotNull Vector3f pos, @NotNull Vector3f velocity, boolean onGround, float yaw, float pitch, float headYaw) {
 			this.pos = pos;
 			this.velocity = velocity;
 			this.onGround = onGround;
@@ -464,24 +459,20 @@ public class EntityManager {
 		}
 
 		protected final void sendAttack() {
-			ServerboundInteractPacket serverboundInteractPacket = new ServerboundInteractPacket(this.instanceId,
-					InteractAction.ATTACK, Hand.MAIN_HAND, false);
+			ServerboundInteractPacket serverboundInteractPacket = new ServerboundInteractPacket(this.instanceId, InteractAction.ATTACK, Hand.MAIN_HAND, false);
 			this.sendJavaPacket(serverboundInteractPacket);
 		}
 
 		protected final void sendInteract() {
-			ServerboundInteractPacket serverboundInteractPacket = new ServerboundInteractPacket(this.instanceId,
-					InteractAction.INTERACT, Hand.MAIN_HAND, false);
+			ServerboundInteractPacket serverboundInteractPacket = new ServerboundInteractPacket(this.instanceId, InteractAction.INTERACT, Hand.MAIN_HAND, false);
 			this.sendJavaPacket(serverboundInteractPacket);
 		}
 
-		protected final void addBedrockEntity(@NotNull String identifier,
-				@NotNull BedrockEntityInstance bedrockEntityInstance) {
+		protected final void addBedrockEntity(@NotNull String identifier, @NotNull BedrockEntityInstance bedrockEntityInstance) {
 			this.requireEntityManager().addBedrockEntity(identifier, bedrockEntityInstance);
 		}
 
-		protected final void addBedrockItemEntity(@NotNull BedrockEntityInstance bedrockEntityInstance,
-				@NotNull ItemData item) {
+		protected final void addBedrockItemEntity(@NotNull BedrockEntityInstance bedrockEntityInstance, @NotNull ItemData item) {
 			this.requireEntityManager().addBedrockItemEntity(bedrockEntityInstance, item);
 		}
 
@@ -502,13 +493,10 @@ public class EntityManager {
 		}
 
 		@SuppressWarnings("unchecked")
-		protected static <V, T extends MetadataType<V>> boolean getMetadataField(@NotNull EntityMetadata<?, ?> metadata,
-				int metadataId, @NotNull T targetType, @NotNull Consumer<V> consumer) {
+		protected static <V, T extends MetadataType<V>> boolean getMetadataField(@NotNull EntityMetadata<?, ?> metadata, int metadataId, @NotNull T targetType, @NotNull Consumer<V> consumer) {
 			if (metadata.getId() == metadataId) {
 				if (metadata.getType() != targetType) {
-					LogManager.getLogger().warn(
-							"Server sent bad entity metadata (ID {} of type {} did not match expected type {})",
-							metadataId, metadata.getType(), targetType);
+					LogManager.getLogger().warn("Server sent bad entity metadata (ID {} of type {} did not match expected type {})", metadataId, metadata.getType(), targetType);
 					return false;
 				}
 				consumer.accept((V) metadata.getValue());
@@ -536,8 +524,7 @@ public class EntityManager {
 				}
 			}
 			if (attribute.getType() instanceof AttributeType.Builtin) {
-				value = Math.min(Math.max(value, ((AttributeType.Builtin) attribute.getType()).getMin()),
-						((AttributeType.Builtin) attribute.getType()).getMax());
+				value = Math.min(Math.max(value, ((AttributeType.Builtin) attribute.getType()).getMin()), ((AttributeType.Builtin) attribute.getType()).getMax());
 			}
 			return value;
 		}
@@ -805,8 +792,7 @@ public class EntityManager {
 		}
 
 		@SuppressWarnings("unchecked")
-		protected static <T> void putEntityData(@NotNull Map<EntityDataType<?>, ?> entityData,
-				@NotNull EntityDataType<T> entityDataType, T value) {
+		protected static <T> void putEntityData(@NotNull Map<EntityDataType<?>, ?> entityData, @NotNull EntityDataType<T> entityDataType, T value) {
 			((Map<EntityDataType<?>, Object>) entityData).put(entityDataType, value);
 		}
 	}

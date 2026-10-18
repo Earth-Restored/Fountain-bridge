@@ -6,25 +6,21 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public class RabbitBedrockEntityInstance extends AgeableBedrockEntityInstance
-{
+public class RabbitBedrockEntityInstance extends AgeableBedrockEntityInstance {
 	private boolean jumping = false;
 
-	public RabbitBedrockEntityInstance()
-	{
+	public RabbitBedrockEntityInstance() {
 		super(0.55f, 0.35f);
 	}
 
-	public final void sendJump()
-	{
+	public final void sendJump() {
 		this.jumping = true;
 		this.sendData();
 		this.jumping = false;
 	}
 
 	@Override
-	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData)
-	{
+	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData) {
 		super.getEntityData(entityData);
 		putEntityData(entityData, EntityDataTypes.JUMP_DURATION, this.jumping ? (byte) 3 : (byte) 0);
 	}

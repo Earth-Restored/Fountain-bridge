@@ -65,8 +65,7 @@ public class SessionsManager {
 	private final HashSet<ActiveSession> activeSessions = new HashSet<>();
 	private final HashSet<ClosedSessionBedrockPacketHandler> closedSessions = new HashSet<>();
 
-	public SessionsManager(@NotNull String serverAddress, int serverPort, @NotNull ConnectorPlugin connectorPlugin,
-			boolean useUUIDAsUsername) {
+	public SessionsManager(@NotNull String serverAddress, int serverPort, @NotNull ConnectorPlugin connectorPlugin, boolean useUUIDAsUsername) {
 		this.serverAddress = serverAddress;
 		this.serverPort = serverPort;
 		this.connectorPlugin = connectorPlugin;
@@ -95,8 +94,7 @@ public class SessionsManager {
 		this.lock.unlock();
 	}
 
-	private void handleLogin(@NotNull LoginBedrockPacketHandler loginBedrockPacketHandler,
-			@NotNull LoginPacket loginPacket) {
+	private void handleLogin(@NotNull LoginBedrockPacketHandler loginBedrockPacketHandler, @NotNull LoginPacket loginPacket) {
 		this.lock.lock();
 
 		LoginUtils.LoginInfo loginInfo = LoginUtils.getLoginInfo(loginPacket);
@@ -107,8 +105,7 @@ public class SessionsManager {
 			return;
 		}
 		if (this.activeSessions.stream().anyMatch(activeSession -> activeSession.uuid.equals(loginInfo.uuid))) {
-			LogManager.getLogger().warn("Multiple player logins with the same UUID {} {}", loginInfo.username,
-					loginInfo.uuid);
+			LogManager.getLogger().warn("Multiple player logins with the same UUID {} {}", loginInfo.username, loginInfo.uuid);
 			this.disconnectPending(loginBedrockPacketHandler);
 			this.lock.unlock();
 			return;
@@ -116,15 +113,13 @@ public class SessionsManager {
 		try {
 			boolean accepted = this.connectorPlugin.onPlayerConnected(new PlayerLoginInfo(loginInfo.uuid));
 			if (!accepted) {
-				LogManager.getLogger().warn("Connector plugin rejected player login for {} {}", loginInfo.username,
-						loginInfo.uuid);
+				LogManager.getLogger().warn("Connector plugin rejected player login for {} {}", loginInfo.username, loginInfo.uuid);
 				this.disconnectPending(loginBedrockPacketHandler);
 				this.lock.unlock();
 				return;
 			}
 		} catch (ConnectorPlugin.ConnectorPluginException exception) {
-			LogManager.getLogger().warn("Connector plugin threw exception when handling player login for {} {}",
-					loginInfo.username, loginInfo.uuid, exception);
+			LogManager.getLogger().warn("Connector plugin threw exception when handling player login for {} {}", loginInfo.username, loginInfo.uuid, exception);
 			this.disconnectPending(loginBedrockPacketHandler);
 			this.lock.unlock();
 			return;
@@ -132,15 +127,11 @@ public class SessionsManager {
 		this.pendingSessions.remove(loginBedrockPacketHandler);
 		LogManager.getLogger().info("Player logged in {} {}", loginInfo.username, loginInfo.uuid);
 
-		MinecraftProtocol javaProtocol = new MinecraftProtocol(MINECRAFT_CODEC_WITH_CUSTOM_ENTITY_SUPPORT,
-				this.useUUIDAsUsername ? loginInfo.uuid : loginInfo.username);
+		MinecraftProtocol javaProtocol = new MinecraftProtocol(MINECRAFT_CODEC_WITH_CUSTOM_ENTITY_SUPPORT, this.useUUIDAsUsername ? loginInfo.uuid : loginInfo.username);
 		TcpClientSession tcpClientSession = new TcpClientSession(this.serverAddress, this.serverPort, javaProtocol);
 
-		PlayerSession playerSession = new PlayerSession(loginBedrockPacketHandler.bedrockServerSession,
-				tcpClientSession, new PlayerConnectorPluginWrapper(this.connectorPlugin, loginInfo.uuid),
-				this::onSessionClosed);
-		this.activeSessions
-				.add(new ActiveSession(loginInfo.uuid, playerSession, loginBedrockPacketHandler.bedrockServerSession));
+		PlayerSession playerSession = new PlayerSession(loginBedrockPacketHandler.bedrockServerSession, tcpClientSession, new PlayerConnectorPluginWrapper(this.connectorPlugin, loginInfo.uuid), this::onSessionClosed);
+		this.activeSessions.add(new ActiveSession(loginInfo.uuid, playerSession, loginBedrockPacketHandler.bedrockServerSession));
 
 		playerSession.mutex.lock();
 		loginBedrockPacketHandler.bedrockServerSession.setPacketHandler(new ClientPacketHandler(playerSession));
@@ -153,13 +144,11 @@ public class SessionsManager {
 
 	private void onSessionClosed(PlayerSession playerSession) {
 		this.lock.lock();
-		ActiveSession activeSession = this.activeSessions.stream()
-				.filter(activeSession1 -> activeSession1.playerSession == playerSession).findAny().orElse(null);
+		ActiveSession activeSession = this.activeSessions.stream().filter(activeSession1 -> activeSession1.playerSession == playerSession).findAny().orElse(null);
 		if (activeSession != null) {
 			this.activeSessions.remove(activeSession);
 
-			ClosedSessionBedrockPacketHandler closedSessionBedrockPacketHandler = new ClosedSessionBedrockPacketHandler(
-					activeSession.bedrockServerSession);
+			ClosedSessionBedrockPacketHandler closedSessionBedrockPacketHandler = new ClosedSessionBedrockPacketHandler(activeSession.bedrockServerSession);
 			this.closedSessions.add(closedSessionBedrockPacketHandler);
 			activeSession.bedrockServerSession.setPacketHandler(closedSessionBedrockPacketHandler);
 
@@ -220,8 +209,7 @@ public class SessionsManager {
 
 		this.lock.lock();
 		if (!this.closedSessions.isEmpty()) {
-			LogManager.getLogger().info("Waiting 20 seconds for {} remaining closed sessions to disconnect",
-					this.closedSessions.size());
+			LogManager.getLogger().info("Waiting 20 seconds for {} remaining closed sessions to disconnect", this.closedSessions.size());
 			long waitStartTime = System.nanoTime();
 			while (!this.closedSessions.isEmpty() && System.nanoTime() < waitStartTime + 20 * 1000000000l) {
 				this.lock.unlock();
@@ -235,14 +223,12 @@ public class SessionsManager {
 				this.lock.lock();
 			}
 
-			ClosedSessionBedrockPacketHandler[] closedSessions = this.closedSessions
-					.toArray(new ClosedSessionBedrockPacketHandler[0]);
+			ClosedSessionBedrockPacketHandler[] closedSessions = this.closedSessions.toArray(new ClosedSessionBedrockPacketHandler[0]);
 			this.closedSessions.clear();
 			this.lock.unlock();
 
 			if (closedSessions.length > 0) {
-				LogManager.getLogger().info("Forcibly disconnecting {} remaining closed sessions",
-						closedSessions.length);
+				LogManager.getLogger().info("Forcibly disconnecting {} remaining closed sessions", closedSessions.length);
 				for (ClosedSessionBedrockPacketHandler closedSessionBedrockPacketHandler : closedSessions) {
 					closedSessionBedrockPacketHandler.bedrockServerSession.disconnect("", true);
 				}
@@ -325,36 +311,29 @@ public class SessionsManager {
 			// subclasses that allow for non-vanilla IDs/content
 			Field stateProtocolsField = PacketCodec.Builder.class.getDeclaredField("stateProtocols");
 			stateProtocolsField.setAccessible(true);
-			EnumMap<ProtocolState, PacketStateCodec> stateProtocols = (EnumMap<ProtocolState, PacketStateCodec>) stateProtocolsField
-					.get(packetCodecBuilder);
+			EnumMap<ProtocolState, PacketStateCodec> stateProtocols = (EnumMap<ProtocolState, PacketStateCodec>) stateProtocolsField.get(packetCodecBuilder);
 			PacketStateCodec packetStateCodec = stateProtocols.get(ProtocolState.GAME);
 			Field clientboundField = PacketProtocol.class.getDeclaredField("clientbound");
 			Field clientboundIdsField = PacketProtocol.class.getDeclaredField("clientboundIds");
 			clientboundField.setAccessible(true);
 			clientboundIdsField.setAccessible(true);
-			Int2ObjectMap<PacketDefinition<? extends Packet, ?>> clientbound = (Int2ObjectMap<PacketDefinition<? extends Packet, ?>>) clientboundField
-					.get(packetStateCodec);
-			Map<Class<? extends Packet>, Integer> clientboundIds = (Map<Class<? extends Packet>, Integer>) clientboundIdsField
-					.get(packetStateCodec);
+			Int2ObjectMap<PacketDefinition<? extends Packet, ?>> clientbound = (Int2ObjectMap<PacketDefinition<? extends Packet, ?>>) clientboundField.get(packetStateCodec);
+			Map<Class<? extends Packet>, Integer> clientboundIds = (Map<Class<? extends Packet>, Integer>) clientboundIdsField.get(packetStateCodec);
 
 			int id = clientboundIds.get(ClientboundAddEntityPacket.class);
-			clientbound.put(id, new PacketDefinition<>(id, ClientboundAddEntityCustomPacket.class,
-					new MinecraftPacketSerializer<>(ClientboundAddEntityCustomPacket::readUnchecked)));
+			clientbound.put(id, new PacketDefinition<>(id, ClientboundAddEntityCustomPacket.class, new MinecraftPacketSerializer<>(ClientboundAddEntityCustomPacket::readUnchecked)));
 			clientboundIds.put(ClientboundAddEntityCustomPacket.class, id);
 
 			id = clientboundIds.get(ClientboundUpdateMobEffectPacket.class);
-			clientbound.put(id, new PacketDefinition<>(id, ClientboundUpdateMobEffectCustomPacket.class,
-					new MinecraftPacketSerializer<>(ClientboundUpdateMobEffectCustomPacket::readUnchecked)));
+			clientbound.put(id, new PacketDefinition<>(id, ClientboundUpdateMobEffectCustomPacket.class, new MinecraftPacketSerializer<>(ClientboundUpdateMobEffectCustomPacket::readUnchecked)));
 			clientboundIds.put(ClientboundUpdateMobEffectCustomPacket.class, id);
 
 			id = clientboundIds.get(ClientboundRemoveMobEffectPacket.class);
-			clientbound.put(id, new PacketDefinition<>(id, ClientboundRemoveMobEffectCustomPacket.class,
-					new MinecraftPacketSerializer<>(ClientboundRemoveMobEffectCustomPacket::readUnchecked)));
+			clientbound.put(id, new PacketDefinition<>(id, ClientboundRemoveMobEffectCustomPacket.class, new MinecraftPacketSerializer<>(ClientboundRemoveMobEffectCustomPacket::readUnchecked)));
 			clientboundIds.put(ClientboundRemoveMobEffectCustomPacket.class, id);
 
 			id = clientboundIds.get(ClientboundPlayerInfoUpdatePacket.class);
-			clientbound.put(id, new PacketDefinition<>(id, ClientboundPlayerInfoUpdatePacket.class,
-					new MinecraftPacketSerializer<>(SessionsManager::readClientboundPlayerInfoUpdatePacketUnchecked)));
+			clientbound.put(id, new PacketDefinition<>(id, ClientboundPlayerInfoUpdatePacket.class, new MinecraftPacketSerializer<>(SessionsManager::readClientboundPlayerInfoUpdatePacketUnchecked)));
 			clientboundIds.put(ClientboundPlayerInfoUpdatePacket.class, id);
 
 			return packetCodecBuilder.build();
@@ -363,8 +342,7 @@ public class SessionsManager {
 		}
 	}
 
-	private static ClientboundPlayerInfoUpdatePacket readClientboundPlayerInfoUpdatePacketUnchecked(ByteBuf in,
-			MinecraftCodecHelper helper) {
+	private static ClientboundPlayerInfoUpdatePacket readClientboundPlayerInfoUpdatePacketUnchecked(ByteBuf in, MinecraftCodecHelper helper) {
 		try {
 			return readClientboundPlayerInfoUpdatePacket(in, helper);
 		} catch (IOException e) {
@@ -372,8 +350,7 @@ public class SessionsManager {
 		}
 	}
 
-	private static ClientboundPlayerInfoUpdatePacket readClientboundPlayerInfoUpdatePacket(ByteBuf in,
-			MinecraftCodecHelper helper) throws IOException {
+	private static ClientboundPlayerInfoUpdatePacket readClientboundPlayerInfoUpdatePacket(ByteBuf in, MinecraftCodecHelper helper) throws IOException {
 		EnumSet<PlayerListEntryAction> actions = helper.readEnumSet(in, PlayerListEntryAction.VALUES);
 		PlayerListEntry[] entries = new PlayerListEntry[helper.readVarInt(in)];
 
@@ -382,35 +359,34 @@ public class SessionsManager {
 
 			for (PlayerListEntryAction action : actions) {
 				switch (action) {
-					case ADD_PLAYER -> {
-						GameProfile profile = new GameProfile(entry.getProfileId(), helper.readString(in, 36));
-						int propertyCount = helper.readVarInt(in);
-						List<GameProfile.Property> properties = new ArrayList<>();
-						for (int propertyIndex = 0; propertyIndex < propertyCount; propertyIndex++) {
-							properties.add(helper.readProperty(in));
-						}
-						profile.setProperties(properties);
-						entry.setProfile(profile);
+				case ADD_PLAYER -> {
+					GameProfile profile = new GameProfile(entry.getProfileId(), helper.readString(in, 36));
+					int propertyCount = helper.readVarInt(in);
+					List<GameProfile.Property> properties = new ArrayList<>();
+					for (int propertyIndex = 0; propertyIndex < propertyCount; propertyIndex++) {
+						properties.add(helper.readProperty(in));
 					}
-					case INITIALIZE_CHAT -> {
-						if (in.readBoolean()) {
-							entry.setSessionId(helper.readUUID(in));
-							entry.setExpiresAt(in.readLong());
-							byte[] keySignature = helper.readByteArray(in);
-							try {
-								KeyFactory keyFactory = KeyFactory.getInstance("RSA");
-								entry.setPublicKey(
-										keyFactory.generatePublic(new X509EncodedKeySpec(helper.readByteArray(in))));
-							} catch (GeneralSecurityException exception) {
-								throw new IOException("Could not decode public key.", exception);
-							}
-							entry.setKeySignature(keySignature);
+					profile.setProperties(properties);
+					entry.setProfile(profile);
+				}
+				case INITIALIZE_CHAT -> {
+					if (in.readBoolean()) {
+						entry.setSessionId(helper.readUUID(in));
+						entry.setExpiresAt(in.readLong());
+						byte[] keySignature = helper.readByteArray(in);
+						try {
+							KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+							entry.setPublicKey(keyFactory.generatePublic(new X509EncodedKeySpec(helper.readByteArray(in))));
+						} catch (GeneralSecurityException exception) {
+							throw new IOException("Could not decode public key.", exception);
 						}
+						entry.setKeySignature(keySignature);
 					}
-					case UPDATE_GAME_MODE -> entry.setGameMode(GameMode.byId(helper.readVarInt(in)));
-					case UPDATE_LISTED -> entry.setListed(in.readBoolean());
-					case UPDATE_LATENCY -> entry.setLatency(helper.readVarInt(in));
-					case UPDATE_DISPLAY_NAME -> entry.setDisplayName(helper.readNullable(in, helper::readComponent));
+				}
+				case UPDATE_GAME_MODE -> entry.setGameMode(GameMode.byId(helper.readVarInt(in)));
+				case UPDATE_LISTED -> entry.setListed(in.readBoolean());
+				case UPDATE_LATENCY -> entry.setLatency(helper.readVarInt(in));
+				case UPDATE_DISPLAY_NAME -> entry.setDisplayName(helper.readNullable(in, helper::readComponent));
 				}
 			}
 

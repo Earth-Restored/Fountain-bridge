@@ -6,13 +6,11 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public class ParrotBedrockEntityInstance extends AgeableBedrockEntityInstance
-{
+public class ParrotBedrockEntityInstance extends AgeableBedrockEntityInstance {
 	public int variant = 0;
 
 	@Override
-	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData)
-	{
+	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData) {
 		super.getEntityData(entityData);
 		putEntityData(entityData, EntityDataTypes.VARIANT, this.variant);
 	}

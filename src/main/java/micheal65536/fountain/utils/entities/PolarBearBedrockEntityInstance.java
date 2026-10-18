@@ -5,16 +5,13 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
 
-public class PolarBearBedrockEntityInstance extends AgeableBedrockEntityInstance
-{
+public class PolarBearBedrockEntityInstance extends AgeableBedrockEntityInstance {
 	public boolean attacking = false;
 
 	@Override
-	protected void getEntityFlags(@NotNull Set<EntityFlag> entityFlags)
-	{
+	protected void getEntityFlags(@NotNull Set<EntityFlag> entityFlags) {
 		super.getEntityFlags(entityFlags);
-		if (this.attacking)
-		{
+		if (this.attacking) {
 			entityFlags.add(EntityFlag.STANDING);
 		}
 	}

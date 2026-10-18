@@ -22,52 +22,41 @@ import micheal65536.fountain.mappings.DirectSounds;
 import micheal65536.fountain.registry.JavaBlocks;
 
 // this groups level events, particle events, and sound events together and dispatches each event in the appropriate way for Bedrock
-public class EffectManager
-{
+public class EffectManager {
 	private final PlayerSession playerSession;
 
-	public EffectManager(@NotNull PlayerSession playerSession)
-	{
+	public EffectManager(@NotNull PlayerSession playerSession) {
 		this.playerSession = playerSession;
 	}
 
-	public boolean handleLevelEvent(@NotNull Vector3i position, @NotNull org.geysermc.mcprotocollib.protocol.data.game.level.event.LevelEvent event, @NotNull LevelEventData eventData)
-	{
-		if (!(event instanceof org.geysermc.mcprotocollib.protocol.data.game.level.event.LevelEventType))
-		{
+	public boolean handleLevelEvent(@NotNull Vector3i position, @NotNull org.geysermc.mcprotocollib.protocol.data.game.level.event.LevelEvent event, @NotNull LevelEventData eventData) {
+		if (!(event instanceof org.geysermc.mcprotocollib.protocol.data.game.level.event.LevelEventType)) {
 			return false;
 		}
 
-		switch ((org.geysermc.mcprotocollib.protocol.data.game.level.event.LevelEventType) event)
-		{
-			case BREAK_BLOCK ->
-			{
-				int javaId = ((BreakBlockEventData) eventData).getBlockState();
-				JavaBlocks.BedrockMapping bedrockMapping = JavaBlocks.getBedrockMapping(javaId);
-				if (bedrockMapping == null)
-				{
-					LogManager.getLogger().warn("Break block level event for block with no mapping {}", JavaBlocks.getName(javaId));
-					return true;
-				}
-				this.sendLevelEvent(LevelEvent.PARTICLE_DESTROY_BLOCK, bedrockMapping.id, position.toFloat());
+		switch ((org.geysermc.mcprotocollib.protocol.data.game.level.event.LevelEventType) event) {
+		case BREAK_BLOCK -> {
+			int javaId = ((BreakBlockEventData) eventData).getBlockState();
+			JavaBlocks.BedrockMapping bedrockMapping = JavaBlocks.getBedrockMapping(javaId);
+			if (bedrockMapping == null) {
+				LogManager.getLogger().warn("Break block level event for block with no mapping {}", JavaBlocks.getName(javaId));
 				return true;
 			}
-			default ->
-			{
-				return false;
-			}
+			this.sendLevelEvent(LevelEvent.PARTICLE_DESTROY_BLOCK, bedrockMapping.id, position.toFloat());
+			return true;
+		}
+		default -> {
+			return false;
+		}
 		}
 	}
 
-	public boolean handleParticleEvent(@NotNull Particle particle, @NotNull Vector3f position, @NotNull Vector4f offset, int amount, boolean longDistance)
-	{
+	public boolean handleParticleEvent(@NotNull Particle particle, @NotNull Vector3f position, @NotNull Vector4f offset, int amount, boolean longDistance) {
 		return false;
 	}
 
-	public boolean handleSoundEvent(@NotNull Sound sound, @NotNull Vector3f position, float pitch, float volume)
-	{
-		if (!(sound instanceof BuiltinSound))
-		{
+	public boolean handleSoundEvent(@NotNull Sound sound, @NotNull Vector3f position, float pitch, float volume) {
+		if (!(sound instanceof BuiltinSound)) {
 			return false;
 		}
 
@@ -76,24 +65,18 @@ public class EffectManager
 		// TODO: do specific handling here
 
 		String bedrockName = DirectSounds.getDirectSoundMapping(javaName);
-		if (bedrockName == null)
-		{
+		if (bedrockName == null) {
 			LogManager.getLogger().warn("No direct sound mapping for {}", javaName);
 			return true;
-		}
-		else if (bedrockName.equals("_ignore"))
-		{
+		} else if (bedrockName.equals("_ignore")) {
 			return true;
-		}
-		else
-		{
+		} else {
 			this.sendPlaySound(bedrockName, position, pitch, volume);
 			return true;
 		}
 	}
 
-	private void sendLevelEvent(@NotNull LevelEventType levelEventType, int data, @NotNull Vector3f position)
-	{
+	private void sendLevelEvent(@NotNull LevelEventType levelEventType, int data, @NotNull Vector3f position) {
 		LevelEventPacket levelEventPacket = new LevelEventPacket();
 		levelEventPacket.setType(levelEventType);
 		levelEventPacket.setData(data);
@@ -101,8 +84,7 @@ public class EffectManager
 		this.playerSession.sendBedrockPacket(levelEventPacket);
 	}
 
-	private void sendPlaySound(@NotNull String sound, @NotNull Vector3f position, float pitch, float volume)
-	{
+	private void sendPlaySound(@NotNull String sound, @NotNull Vector3f position, float pitch, float volume) {
 		PlaySoundPacket playSoundPacket = new PlaySoundPacket();
 		playSoundPacket.setSound(sound);
 		playSoundPacket.setPosition(position);
@@ -111,8 +93,7 @@ public class EffectManager
 		this.playerSession.sendBedrockPacket(playSoundPacket);
 	}
 
-	private void sendSoundEvent(@NotNull SoundEvent soundEvent, @NotNull String identifier, int extraData, @NotNull Vector3f position)
-	{
+	private void sendSoundEvent(@NotNull SoundEvent soundEvent, @NotNull String identifier, int extraData, @NotNull Vector3f position) {
 		LevelSoundEventPacket levelSoundEventPacket = new LevelSoundEventPacket();
 		levelSoundEventPacket.setSound(soundEvent);
 		levelSoundEventPacket.setIdentifier(identifier);
