@@ -99,6 +99,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Consumer;
 
@@ -129,6 +130,11 @@ public final class PlayerSession {
 	private final PlayerConnectorPluginWrapper playerConnectorPluginWrapper;
 	private final Consumer<PlayerSession> disconnectCallback;
 	private boolean disconnected = false;
+	private boolean disconnecting = false;
+
+	public boolean isDisconnecting() {
+		return this.disconnecting || this.disconnected;
+	}
 
 	final ReentrantLock mutex = new ReentrantLock(true);
 
@@ -182,21 +188,24 @@ public final class PlayerSession {
 
 		DisconnectResponse disconnectResponse;
 		try {
-			disconnectResponse = this.playerConnectorPluginWrapper.onPlayerDisconnected(this.javaPlayerEntityInstance.getHealth());
+			disconnectResponse = this.playerConnectorPluginWrapper.onPlayerDisconnected(this.javaPlayerEntityInstance != null ? this.javaPlayerEntityInstance.getHealth() : 0.0f);
 		} catch (ConnectorPlugin.ConnectorPluginException exception) {
 			LogManager.getLogger().error("Connector plugin threw exception when handling player disconnect", exception);
 			disconnectResponse = null;
 		}
 
-		if (this.bedrock.isConnected()) {
-			// TODO: determine correct flow for disconnect start/disconnect ID packets?
-			// TODO: include data
-
+		if (this.bedrock.isConnected() && !this.disconnecting) {
 			GenoaDisconnectStartPacket genoaDisconnectStartPacket = new GenoaDisconnectStartPacket();
-			this.sendBedrockPacket(genoaDisconnectStartPacket);
+			genoaDisconnectStartPacket.setDisconnectReason((byte) (fromServer ? 0 : 3));
+			this.sendBedrockPacketImmediately(genoaDisconnectStartPacket);
 
 			GenoaDisconnectIdPacket genoaDisconnectIdPacket = new GenoaDisconnectIdPacket();
-			this.sendBedrockPacket(genoaDisconnectIdPacket);
+			if (this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.bedrockEntityInstance != null) {
+				genoaDisconnectIdPacket.setPlayerRuntimeId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
+			}
+			genoaDisconnectIdPacket.setSInt1(6);
+			genoaDisconnectIdPacket.setHasDied(this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.getHealth() <= 0.0f);
+			this.sendBedrockPacketImmediately(genoaDisconnectIdPacket);
 		}
 
 		this.java.disconnect("");
@@ -205,12 +214,71 @@ public final class PlayerSession {
 	}
 
 	public void onDisconnectRequest() {
-		LogManager.getLogger().info("Client disconnect request");
+		try {
+			this.mutex.lock();
 
-		this.disconnect(false);
+			LogManager.getLogger().info("Client disconnect request");
+			if (this.disconnecting || this.disconnected) {
+				return;
+			}
+			this.disconnecting = true;
+
+			this.sendDisconnectHandshake((byte) 3, false);
+		} finally {
+			this.mutex.unlock();
+		}
+	}
+
+	private void sendDisconnectHandshake(byte reason, boolean hasDied) {
+		if (!this.bedrock.isConnected()) {
+			return;
+		}
+
+		GenoaDisconnectStartPacket genoaDisconnectStartPacket = new GenoaDisconnectStartPacket();
+		genoaDisconnectStartPacket.setDisconnectReason(reason);
+		this.sendBedrockPacketImmediately(genoaDisconnectStartPacket);
+
+		try {
+			this.bedrock.getPeer().getChannel().eventLoop().schedule(() -> {
+				try {
+					this.mutex.lock();
+					if (this.disconnected || !this.bedrock.isConnected()) {
+						return;
+					}
+
+					GenoaDisconnectIdPacket genoaDisconnectIdPacket = new GenoaDisconnectIdPacket();
+					if (this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.bedrockEntityInstance != null) {
+						genoaDisconnectIdPacket.setPlayerRuntimeId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
+					}
+					genoaDisconnectIdPacket.setSInt1(6);
+					genoaDisconnectIdPacket.setHasDied(hasDied);
+					this.sendBedrockPacketImmediately(genoaDisconnectIdPacket);
+
+					this.bedrock.getPeer().getChannel().eventLoop().schedule(() -> {
+						try {
+							this.mutex.lock();
+							if (!this.disconnected) {
+								LogManager.getLogger().warn("Client did not disconnect within timeout after GenoaDisconnectIdPacket; forcing disconnect");
+								this.disconnect(false);
+							}
+						} finally {
+							this.mutex.unlock();
+						}
+					}, 10, TimeUnit.SECONDS);
+				} finally {
+					this.mutex.unlock();
+				}
+			}, 5, TimeUnit.SECONDS);
+		} catch (Exception exception) {
+			LogManager.getLogger().warn("Failed to schedule disconnect packet on event loop", exception);
+			this.disconnect(false);
+		}
 	}
 
 	private void tick() {
+		if (this.disconnecting || this.disconnected) {
+			return;
+		}
 		this.chunkManager.tick();
 	}
 
@@ -818,8 +886,16 @@ public final class PlayerSession {
 	}
 
 	public void sendBedrockPacket(@NotNull BedrockPacket packet) {
+		if (this.disconnecting || this.disconnected) {
+			return;
+		}
 		LogManager.getLogger().debug("[Bridge -> Bedrock] {}", packet.getClass().getSimpleName());
 		this.bedrock.sendPacket(packet);
+	}
+
+	public void sendBedrockPacketImmediately(@NotNull BedrockPacket packet) {
+		LogManager.getLogger().debug("[Bridge -> Bedrock] {} (immediately)", packet.getClass().getSimpleName());
+		this.bedrock.sendPacketImmediately(packet);
 	}
 
 	public void sendJavaPacket(@NotNull MinecraftPacket packet) {

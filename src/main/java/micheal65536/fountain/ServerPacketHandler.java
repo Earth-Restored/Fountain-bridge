@@ -78,6 +78,13 @@ public final class ServerPacketHandler extends SessionAdapter {
 		try {
 			this.playerSession.mutex.lock();
 
+			if (this.playerSession.isDisconnecting()) {
+				if (packet instanceof ClientboundPingPacket) {
+					this.playerSession.sendJavaPacket(new ServerboundPongPacket(((ClientboundPingPacket) packet).getId()));
+				}
+				return;
+			}
+
 			LogManager.getLogger().debug("[Java -> Bridge] {}", packet.getClass().getSimpleName());
 
 			if (packet instanceof ClientboundLoginPacket) {

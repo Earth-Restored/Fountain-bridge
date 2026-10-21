@@ -148,9 +148,11 @@ public class SessionsManager {
 		if (activeSession != null) {
 			this.activeSessions.remove(activeSession);
 
-			ClosedSessionBedrockPacketHandler closedSessionBedrockPacketHandler = new ClosedSessionBedrockPacketHandler(activeSession.bedrockServerSession);
-			this.closedSessions.add(closedSessionBedrockPacketHandler);
-			activeSession.bedrockServerSession.setPacketHandler(closedSessionBedrockPacketHandler);
+			if (activeSession.bedrockServerSession.isConnected()) {
+				ClosedSessionBedrockPacketHandler closedSessionBedrockPacketHandler = new ClosedSessionBedrockPacketHandler(activeSession.bedrockServerSession);
+				this.closedSessions.add(closedSessionBedrockPacketHandler);
+				activeSession.bedrockServerSession.setPacketHandler(closedSessionBedrockPacketHandler);
+			}
 
 			LogManager.getLogger().info("Session has been closed {}", activeSession.uuid);
 		}
