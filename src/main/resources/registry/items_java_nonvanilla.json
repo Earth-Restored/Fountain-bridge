@@ -1,9 +1,46 @@
 [
   {
+    "name": "fountain:buttercup",
+    "bedrock": {
+      "name": "minecraft:buttercup"
+    }
+  },
+  {
+    "name": "fountain:fancy_feather",
+    "bedrock": {
+      "name": "minecraft:fancy_feather"
+    }
+  },
+  {
+    "name": "fountain:horn",
+    "bedrock": {
+      "name": "minecraft:horn"
+    }
+  },
+  {
+    "name": "fountain:mud_bucket",
+    "bedrock": {
+      "name": "minecraft:bucket",
+      "aux": 5000
+    }
+  },
+  {
     "name": "fountain:persona_mob_spawn_egg",
     "bedrock": {
       "name": "minecraft:spawn_egg",
       "aux": 250
+    }
+  },
+  {
+    "name": "fountain:pink_daisy",
+    "bedrock": {
+      "name": "minecraft:flower_pink_daisy"
+    }
+  },
+  {
+    "name": "fountain:rainbow_bed",
+    "bedrock": {
+      "name": "minecraft:rainbow_bed"
     }
   },
   {
