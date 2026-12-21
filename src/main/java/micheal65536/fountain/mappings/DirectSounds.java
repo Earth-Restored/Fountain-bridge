@@ -48,7 +48,7 @@ public class DirectSounds {
 					map.putIfAbsent(javaPath + javaName, null);
 				} else {
 					String bedrockName = element.getAsString();
-					map.putIfAbsent(javaPath + javaName, bedrockName.contains(".") || bedrockName.equals("_ignore") ? bedrockName : (bedrockPath + bedrockName));
+					map.putIfAbsent(javaPath + javaName, bedrockName.contains(".") || bedrockName.equals("_ignore") || bedrockName.startsWith("SFX_") ? bedrockName : (bedrockPath + bedrockName));
 				}
 			}
 		});

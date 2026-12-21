@@ -13,6 +13,10 @@ public class RabbitBedrockEntityInstance extends AgeableBedrockEntityInstance {
 		super(0.55f, 0.35f);
 	}
 
+	public RabbitBedrockEntityInstance(float adultScale, float babyScale) {
+		super(adultScale, babyScale);
+	}
+
 	public final void sendJump() {
 		this.jumping = true;
 		this.sendData();

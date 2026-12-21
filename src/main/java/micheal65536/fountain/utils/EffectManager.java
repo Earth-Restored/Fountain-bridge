@@ -4,6 +4,7 @@ import org.geysermc.mcprotocollib.protocol.data.game.level.event.BreakBlockEvent
 import org.geysermc.mcprotocollib.protocol.data.game.level.event.LevelEventData;
 import org.geysermc.mcprotocollib.protocol.data.game.level.particle.Particle;
 import org.geysermc.mcprotocollib.protocol.data.game.level.sound.BuiltinSound;
+import org.geysermc.mcprotocollib.protocol.data.game.level.sound.CustomSound;
 import org.geysermc.mcprotocollib.protocol.data.game.level.sound.Sound;
 import org.apache.logging.log4j.LogManager;
 import org.cloudburstmc.math.vector.Vector3f;
@@ -56,11 +57,14 @@ public class EffectManager {
 	}
 
 	public boolean handleSoundEvent(@NotNull Sound sound, @NotNull Vector3f position, float pitch, float volume) {
-		if (!(sound instanceof BuiltinSound)) {
+		if (!(sound instanceof BuiltinSound) && !(sound instanceof CustomSound)) {
 			return false;
 		}
 
 		String javaName = sound.getName();
+		if (javaName.startsWith("fountain:")) {
+			javaName = javaName.substring("fountain:".length());
+		}
 
 		// TODO: do specific handling here
 

@@ -4,6 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.cloudburstmc.math.vector.Vector2f;
 import org.cloudburstmc.math.vector.Vector3f;
 import org.cloudburstmc.protocol.bedrock.data.AttributeData;
+import org.cloudburstmc.protocol.bedrock.data.GenoaMolangVariable;
 import org.cloudburstmc.protocol.bedrock.data.entity.EntityDataType;
 import org.cloudburstmc.protocol.bedrock.data.entity.EntityEventType;
 import org.cloudburstmc.protocol.bedrock.data.entity.EntityFlag;
@@ -13,6 +14,7 @@ import org.cloudburstmc.protocol.bedrock.packet.AddItemEntityPacket;
 import org.cloudburstmc.protocol.bedrock.packet.AnimatePacket;
 import org.cloudburstmc.protocol.bedrock.packet.BedrockPacket;
 import org.cloudburstmc.protocol.bedrock.packet.EntityEventPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaSetActorMolangVariablesPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MobArmorEquipmentPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MobEquipmentPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MoveEntityAbsolutePacket;
@@ -43,6 +45,7 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -773,6 +776,13 @@ public class EntityManager {
 			animatePacket.setRuntimeEntityId(this.instanceId);
 			animatePacket.setAction(action);
 			this.sendBedrockPacket(animatePacket);
+		}
+
+		public final void sendMolangVariables(@NotNull List<GenoaMolangVariable> variables) {
+			GenoaSetActorMolangVariablesPacket packet = new GenoaSetActorMolangVariablesPacket();
+			packet.setUniqueEntityId(this.instanceId);
+			packet.getVariables().addAll(variables);
+			this.sendBedrockPacket(packet);
 		}
 
 		protected final void sendJavaPacket(@NotNull MinecraftPacket packet) {
