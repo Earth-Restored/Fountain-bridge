@@ -89,7 +89,7 @@
         <dependency>
             <groupId>org.cloudburstmc.protocol</groupId>
             <artifactId>bedrock-connection</artifactId>
-            <version>3.0.1.Genoa-SNAPSHOT</version>
+            <version>3.1.0.Genoa-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
 
