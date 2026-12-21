@@ -13,6 +13,7 @@ import org.cloudburstmc.protocol.bedrock.packet.GenoaInventoryDataPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaItemPickupPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaNetworkTransformPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaOpenInventoryPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaPersonaMobRequestPacket;
 import org.cloudburstmc.protocol.bedrock.packet.InventoryTransactionPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MobEquipmentPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MovePlayerPacket;
@@ -122,6 +123,12 @@ public final class ClientPacketHandler implements BedrockPacketHandler {
 	@Override
 	public PacketSignal handle(GenoaDisconnectRequestPacket packet) {
 		this.playerSession.onDisconnectRequest();
+		return PacketSignal.HANDLED;
+	}
+
+	@Override
+	public PacketSignal handle(GenoaPersonaMobRequestPacket packet) {
+		this.playerSession.onGenoaPersonaMobRequest(packet);
 		return PacketSignal.HANDLED;
 	}
 

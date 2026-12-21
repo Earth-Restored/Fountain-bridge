@@ -54,6 +54,7 @@ import org.cloudburstmc.protocol.bedrock.BedrockSession;
 import org.cloudburstmc.protocol.bedrock.data.GamePublishSetting;
 import org.cloudburstmc.protocol.bedrock.data.GameRuleData;
 import org.cloudburstmc.protocol.bedrock.data.GameType;
+import org.cloudburstmc.protocol.bedrock.data.GenoaMolangVariable;
 import org.cloudburstmc.protocol.bedrock.data.PlayerPermission;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ItemData;
 import org.cloudburstmc.protocol.bedrock.data.inventory.transaction.InventoryTransactionType;
@@ -67,6 +68,7 @@ import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectStartPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaGameplaySettingsPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaInventoryDataPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaItemParticlePacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaPersonaMobRequestPacket;
 import org.cloudburstmc.protocol.bedrock.packet.InventoryTransactionPacket;
 import org.cloudburstmc.protocol.bedrock.packet.LevelChunkPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MobEquipmentPacket;
@@ -93,6 +95,7 @@ import micheal65536.fountain.utils.InventoryManager;
 import micheal65536.fountain.utils.ItemTranslator;
 import micheal65536.fountain.utils.entities.ItemJavaEntityInstance;
 import micheal65536.fountain.utils.entities.LocalPlayerJavaEntityInstance;
+import micheal65536.fountain.utils.entities.PersonaMobBedrockEntityInstance;
 import net.kyori.adventure.key.Key;
 
 import java.io.IOException;
@@ -874,6 +877,43 @@ public final class PlayerSession {
 		MinecraftCodecHelper minecraftCodecHelper = (MinecraftCodecHelper) this.java.getCodecHelper();
 		boolean success = buf.readBoolean();
 		this.inventoryManager.onSetHotbarResponse(success);
+	}
+
+	public void onGenoaPersonaMobRequest(@NotNull GenoaPersonaMobRequestPacket packet) {
+		EntityManager.BedrockEntityInstance entity = this.entityManager.getBedrockEntity(packet.getUniqueEntityId());
+		if (!(entity instanceof PersonaMobBedrockEntityInstance personaMob)) {
+			LogManager.getLogger().warn("GenoaPersonaMobRequestPacket for unknown or non-persona entity {}", packet.getUniqueEntityId());
+			return;
+		}
+
+		String skinId = packet.getSkinId() != null ? packet.getSkinId() : "";
+		String skinData = packet.getSkinData() != null ? packet.getSkinData() : "";
+
+		// Always clear selecting_skin animation state when client submits or cancels
+		personaMob.sendMolangVariables(List.of(new GenoaMolangVariable("variable.selecting_skin", 0.0f)));
+
+		if (skinId.isEmpty() && skinData.isEmpty()) {
+			return;
+		}
+
+		if (personaMob.javaEntityId < 0) {
+			return;
+		}
+
+		String ownerPlayfabId = this.playerConnectorPluginWrapper.getPlayerId();
+		ByteBuf byteBuf = ByteBufAllocator.DEFAULT.buffer();
+		try {
+			MinecraftCodecHelper minecraftCodecHelper = (MinecraftCodecHelper) this.java.getCodecHelper();
+			minecraftCodecHelper.writeVarInt(byteBuf, personaMob.javaEntityId);
+			minecraftCodecHelper.writeString(byteBuf, skinId);
+			minecraftCodecHelper.writeString(byteBuf, skinData);
+			minecraftCodecHelper.writeString(byteBuf, ownerPlayfabId);
+			byte[] data = new byte[byteBuf.readableBytes()];
+			byteBuf.readBytes(data);
+			this.sendJavaPacket(new ServerboundCustomPayloadPacket(Key.key("fountain", "persona_mob_skin"), data));
+		} finally {
+			byteBuf.release();
+		}
 	}
 
 	public void sendItemParticle(int bedrockItemId, int bedrockItemDataValue, @NotNull Vector3f fromPosition, long pickedUpByRuntimeEntityId) {

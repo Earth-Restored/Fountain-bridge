@@ -31,6 +31,8 @@ import micheal65536.fountain.utils.entities.MuddyPigBedrockEntityInstance;
 import micheal65536.fountain.utils.entities.MuddyPigJavaEntityInstance;
 import micheal65536.fountain.utils.entities.ParrotBedrockEntityInstance;
 import micheal65536.fountain.utils.entities.ParrotJavaEntityInstance;
+import micheal65536.fountain.utils.entities.PersonaMobBedrockEntityInstance;
+import micheal65536.fountain.utils.entities.PersonaMobJavaEntityInstance;
 import micheal65536.fountain.utils.entities.PigBedrockEntityInstance;
 import micheal65536.fountain.utils.entities.PigJavaEntityInstance;
 import micheal65536.fountain.utils.entities.PolarBearBedrockEntityInstance;
@@ -177,7 +179,7 @@ public class EntityTranslator {
 		case "genoa:lobber_zombie" -> new ZombieJavaEntityInstance<>("genoa:lobber_zombie", new ZombieBedrockEntityInstance());
 		case "genoa:viler_witch" -> new MobJavaEntityInstance<>("genoa:viler_witch", new MobBedrockEntityInstance());
 		case "genoa:oobe_skeleton" -> new MobJavaEntityInstance<>("genoa:oobe_skeleton", new MobBedrockEntityInstance());
-		case "fountain:persona_mob" -> new MobJavaEntityInstance<>("minecraft:persona_mob", new MobBedrockEntityInstance());
+		case "fountain:persona_mob" -> new PersonaMobJavaEntityInstance<>("minecraft:persona_mob", new PersonaMobBedrockEntityInstance());
 
 		case "genoa:melon_seed_projectile" -> new BaseJavaEntityInstanceWithSingleBedrockEntityInstance<>("genoa:melon_seed_projectile", new BaseBedrockEntityInstance());
 		case "genoa:bone_shard" -> new BaseJavaEntityInstanceWithSingleBedrockEntityInstance<>("genoa:bone_shard", new BaseBedrockEntityInstance());
