@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.core.config.Configurator;
+import org.cloudburstmc.nbt.NbtMap;
+import org.cloudburstmc.nbt.NbtType;
 
 import micheal65536.fountain.registry.BedrockBlocks;
 
@@ -108,14 +110,27 @@ public class PreviewGenerator {
 					.filter(blockEntity -> blockEntity.type() != -1)
 					.toArray(PreviewModel.BlockEntity[]::new);
 
-			// TODO: entities
+			LinkedList<PreviewModel.Entity> entities = new LinkedList<>();
+			for (int chunkX = -CHUNK_RADIUS; chunkX < CHUNK_RADIUS; chunkX++) {
+				for (int chunkZ = -CHUNK_RADIUS; chunkZ < CHUNK_RADIUS; chunkZ++) {
+					NbtMap entitiesChunkTag = serverDataZip.getEntitiesChunkNBT(chunkX, chunkZ);
+					if (entitiesChunkTag != null && entitiesChunkTag.containsKey("Entities", NbtType.LIST)) {
+						for (NbtMap entityTag : entitiesChunkTag.getList("Entities", NbtType.COMPOUND)) {
+							PreviewModel.Entity entity = PreviewEntityConverter.convert(entityTag);
+							if (entity != null) {
+								entities.add(entity);
+							}
+						}
+					}
+				}
+			}
 
 			PreviewModel previewModel = new PreviewModel(
 					1,
 					isNight,
 					subChunks,
 					blockEntities,
-					new PreviewModel.Entity[0]
+					entities.toArray(PreviewModel.Entity[]::new)
 			);
 
 			out.print(new Gson().newBuilder().serializeNulls().create().toJson(previewModel));

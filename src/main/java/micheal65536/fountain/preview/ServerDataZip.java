@@ -6,6 +6,7 @@ import org.cloudburstmc.nbt.NBTInputStream;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtUtils;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -43,23 +44,37 @@ class ServerDataZip {
 
 	@NotNull
 	public NbtMap getChunkNBT(int x, int z) throws IOException {
+		NbtMap nbtMap = this.getRegionChunkNBT("region", x, z);
+		if (nbtMap == null) {
+			throw new IOException("Chunk (%d, %d) not present in region file".formatted(x, z));
+		}
+		return nbtMap;
+	}
+
+	@Nullable
+	public NbtMap getEntitiesChunkNBT(int x, int z) throws IOException {
+		return this.getRegionChunkNBT("entities", x, z);
+	}
+
+	@Nullable
+	private NbtMap getRegionChunkNBT(@NotNull String folder, int x, int z) throws IOException {
 		int regionX = x >> 5;
 		int regionZ = z >> 5;
 		int chunkX = x & 31;
 		int chunkZ = z & 31;
 		int chunkIndex = (chunkZ << 5) | chunkX;
 
-		byte[] regionData = this.files.get("region/r.%d.%d.mca".formatted(regionX, regionZ));
-		if (regionData == null) {
-			throw new IOException("Region file region/r.%d.%d.mca not found".formatted(regionX, regionZ));
+		byte[] regionData = this.files.get("%s/r.%d.%d.mca".formatted(folder, regionX, regionZ));
+		if (regionData == null || regionData.length < 4096) {
+			return null;
 		}
 
 		ByteBuf byteBuf = Unpooled.wrappedBuffer(regionData);
 
 		byteBuf.skipBytes(chunkIndex * 4);
 		int offset = (int) (byteBuf.readUnsignedInt() >> 8);
-		if (offset == 0) {
-			throw new IOException("Chunk (%d, %d) not present in region file".formatted(x, z));
+		if (offset == 0 || offset * 4096 + 5 > regionData.length) {
+			return null;
 		}
 
 		byteBuf.resetReaderIndex();
