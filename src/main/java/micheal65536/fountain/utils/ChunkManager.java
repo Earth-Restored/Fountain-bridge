@@ -5,6 +5,7 @@ import org.geysermc.mcprotocollib.protocol.data.game.chunk.BitStorage;
 import org.geysermc.mcprotocollib.protocol.data.game.chunk.ChunkSection;
 import org.geysermc.mcprotocollib.protocol.data.game.chunk.palette.Palette;
 import org.geysermc.mcprotocollib.protocol.data.game.chunk.palette.SingletonPalette;
+import org.geysermc.mcprotocollib.protocol.data.game.entity.player.BlockBreakStage;
 import org.geysermc.mcprotocollib.protocol.data.game.level.block.BlockChangeEntry;
 import org.geysermc.mcprotocollib.protocol.data.game.level.block.BlockEntityInfo;
 import org.geysermc.mcprotocollib.protocol.data.game.level.block.value.BlockValue;
@@ -12,6 +13,7 @@ import org.geysermc.mcprotocollib.protocol.data.game.level.block.value.BlockValu
 import org.geysermc.mcprotocollib.protocol.data.game.level.block.value.NoteBlockValue;
 import org.geysermc.mcprotocollib.protocol.data.game.level.block.value.PistonValue;
 import org.geysermc.mcprotocollib.protocol.data.game.level.block.value.PistonValueType;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundBlockDestructionPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundBlockEntityDataPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundBlockEventPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.level.ClientboundLevelChunkWithLightPacket;
@@ -26,6 +28,7 @@ import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtUtils;
 import org.cloudburstmc.protocol.bedrock.packet.BlockEntityDataPacket;
 import org.cloudburstmc.protocol.bedrock.packet.BlockEventPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaUpdateBlockPacket;
 import org.cloudburstmc.protocol.bedrock.packet.LevelChunkPacket;
 import org.cloudburstmc.protocol.bedrock.packet.UpdateBlockPacket;
 import org.cloudburstmc.protocol.common.util.VarInts;
@@ -36,6 +39,7 @@ import micheal65536.fountain.Main;
 import micheal65536.fountain.PlayerSession;
 import micheal65536.fountain.registry.BedrockBiomes;
 import micheal65536.fountain.registry.BedrockBlocks;
+import micheal65536.fountain.registry.EarthItemCatalog;
 import micheal65536.fountain.registry.JavaBlocks;
 
 import java.io.IOException;
@@ -335,6 +339,36 @@ public class ChunkManager {
 				this.sendBlockEntity(position, chunk.getBlockEntity(blockX, blockY, blockZ));
 			}
 		}
+	}
+
+	public void onJavaBlockDestruction(@NotNull ClientboundBlockDestructionPacket packet) {
+		Vector3i position = packet.getPosition();
+		if (this.isOutOfBounds(position.getX(), position.getY(), position.getZ())) {
+			return;
+		}
+		Chunk chunk = this.getChunkForBlock(position.getX(), position.getZ());
+		int blockX = getChunkBlockOffset(position.getX());
+		int blockY = position.getY();
+		int blockZ = getChunkBlockOffset(position.getZ());
+		int blockId = chunk.getBlock(blockX, blockY, blockZ, 0);
+
+		BlockBreakStage stage = packet.getStage();
+		boolean isReset = stage == null || stage == BlockBreakStage.RESET;
+		String blockName = BedrockBlocks.getName(blockId);
+		int breakingHealth = blockName != null ? EarthItemCatalog.getBlockBreakingHealth(blockName) : 1;
+		float progress = isReset ? 0.0f : Math.min((stage.ordinal() + 1) / 10.0f, 0.95f);
+		float damage = progress * breakingHealth;
+		LogManager.getLogger().debug("Block destruction at {}: block={} breakingHealth={} stage={} damage={}", position, blockName, breakingHealth, stage, damage);
+
+		GenoaUpdateBlockPacket genoaUpdateBlockPacket = new GenoaUpdateBlockPacket();
+		genoaUpdateBlockPacket.setBlockPosition(position);
+		genoaUpdateBlockPacket.setRuntimeId(blockId);
+		genoaUpdateBlockPacket.setDataLayer(0);
+		genoaUpdateBlockPacket.getFlags().add(UpdateBlockPacket.Flag.NETWORK);
+		genoaUpdateBlockPacket.setHasBlockDamage(true);
+		genoaUpdateBlockPacket.setBlockDamage(damage);
+		genoaUpdateBlockPacket.setBlockDamageFlag(!isReset);
+		this.playerSession.sendBedrockPacket(genoaUpdateBlockPacket);
 	}
 
 	public void onJavaBlockEntityUpdate(@NotNull ClientboundBlockEntityDataPacket clientboundBlockEntityDataPacket) {

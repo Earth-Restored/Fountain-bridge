@@ -344,7 +344,8 @@ public final class GenoaInventoryHelper {
 
 			String instanceId = customData != null ? customData.getString("GenoaInstanceId", UUID.randomUUID().toString()) : UUID.randomUUID().toString();
 
-			int wear = components != null ? (Integer) components.get(DataComponentType.DAMAGE) : 0;
+			Integer damageComponent = components != null ? (Integer) components.get(DataComponentType.DAMAGE) : null;
+			int wear = damageComponent != null ? damageComponent : 0;
 
 			return new Item(uuid, instanceId, wear);
 		}

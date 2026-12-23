@@ -36,8 +36,10 @@ public class BedrockBlocks {
 					}
 				}
 				BlockNameAndState blockNameAndState = new BlockNameAndState(name, state);
-				if (stateToIdMap.put(blockNameAndState, id) != null) {
-					LogManager.getLogger().warn("Duplicate Bedrock block name/state {}", name);
+				
+				// keep the first (canonical, lowest mData/aux) runtime ID
+				if (stateToIdMap.putIfAbsent(blockNameAndState, id) != null) {
+					LogManager.getLogger().debug("Duplicate Bedrock block name/state {} (id={})", name, id);
 				}
 				if (idToStateMap.put(id, blockNameAndState) != null) {
 					LogManager.getLogger().warn("Duplicate Bedrock block ID {}", id);

@@ -5,7 +5,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "aeff4363-c442-2514-7baa-d45ada0e7f39",
@@ -13,7 +14,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "b32a9783-1983-0350-4269-d920cbad8d45",
@@ -21,7 +23,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "3a928308-c49c-20d6-2b76-9a236127c057",
@@ -29,7 +32,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "78c319d2-dcaf-6742-fffc-01a8e969a06a",
@@ -37,7 +41,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "7a97f4f8-21f5-4e65-1e8f-69c1251cf9d9",
@@ -45,7 +50,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 5
   },
   {
     "uuid": "7899b460-0037-98f0-6482-a8654e4c4e25",
@@ -53,7 +59,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "15c72a46-73b0-520d-8e2c-be88863fd7e7",
@@ -61,7 +68,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "b58688dd-1993-5aff-d5fc-8c0ec72af9ec",
@@ -69,7 +77,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "1d9f2540-bbc2-7207-87a5-097b6c48ac0e",
@@ -77,7 +86,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "legendary"
+    "rarity": "legendary",
+    "breakingHealth": 39
   },
   {
     "uuid": "05ca3f49-3229-b432-e250-8dc7772d2b65",
@@ -85,7 +95,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "d645771c-0f6c-e2fa-a874-210d9b1c05d6",
@@ -93,7 +104,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "4f16a053-4929-263a-c91a-29663e29df76",
@@ -181,7 +193,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "bd3db2c5-1dbd-8f99-9064-4547590523ef",
@@ -213,7 +226,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "24900438-40b2-1f26-e6d0-2a09bc7b14ee",
@@ -221,7 +235,8 @@
     "aux": 1,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "9b9bfff3-af2e-3aff-235a-9f8bebd4b702",
@@ -229,7 +244,8 @@
     "aux": 2,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "d263af88-75f6-87e6-4b47-32a41738e235",
@@ -237,7 +253,8 @@
     "aux": 3,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "4c73f0d8-4a07-c76d-952d-a32e4bb2f9f0",
@@ -245,7 +262,8 @@
     "aux": 4,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "cecf0051-6e2e-562a-da11-9249e30bb7f1",
@@ -253,7 +271,8 @@
     "aux": 5,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "3839fb66-3006-b9d2-aec7-068ff55f3540",
@@ -261,7 +280,8 @@
     "aux": 6,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "0a2bd807-3234-ba29-6c34-d4dab3ad0bc0",
@@ -269,7 +289,8 @@
     "aux": 7,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "534ce11d-684f-65ba-b6ce-4b1e2d321c4b",
@@ -277,7 +298,8 @@
     "aux": 8,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "18490ee1-567e-9f8f-8641-d43a6ec44ba2",
@@ -285,7 +307,8 @@
     "aux": 9,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "872588d9-3983-5753-66ea-6b2caca16e25",
@@ -293,7 +316,8 @@
     "aux": 10,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "01dd5bff-add8-1bc9-f483-61331473fd27",
@@ -301,7 +325,8 @@
     "aux": 11,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "dfc3092d-5618-f9b2-6dd4-7825841dbb47",
@@ -309,7 +334,8 @@
     "aux": 12,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "9a9c0962-fc78-940a-ae6a-c0f5c53230ee",
@@ -317,7 +343,8 @@
     "aux": 13,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "a129dd77-378f-dd63-41d5-ff238528663f",
@@ -325,7 +352,8 @@
     "aux": 14,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "c7561484-0fba-6fd1-6af6-a253f015b9ba",
@@ -333,7 +361,8 @@
     "aux": 15,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "62b2d26d-f7e7-7d5e-7de5-f2aab4773ec0",
@@ -381,7 +410,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "3f5cc89e-8f89-1440-d58f-2f6e05c054ac",
@@ -389,7 +419,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "8223c2af-4b77-18dd-c6d0-35a153b6bdf9",
@@ -397,7 +428,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "41fabdc3-ee72-026d-6ab9-dbe3fcf34087",
@@ -405,7 +437,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "c86a861d-50da-26a2-56cd-18f19abf63fc",
@@ -413,7 +446,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "88c5cfc1-722b-bff3-55dc-c090b34bff71",
@@ -421,7 +455,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "8130deac-949a-4016-f7f2-e5dad0df7018",
@@ -429,7 +464,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "86981f2f-0515-7a53-17e3-8daec5062489",
@@ -445,7 +481,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "16efd285-2ece-c1cf-9b31-632c8958e482",
@@ -461,7 +498,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 52
   },
   {
     "uuid": "8c88d2c8-e0e0-5798-5d0b-b828c96fdf63",
@@ -477,7 +515,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "8d5f13aa-e8e9-3d7c-f8b2-c920862419f6",
@@ -526,7 +565,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "e618ed4b-aae7-4bc8-3688-729bbc4edcef",
@@ -534,7 +574,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "595660a4-85b5-ac91-45be-ded273457fe4",
@@ -542,7 +583,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "88ffe819-aefb-e080-5ef5-e04244a387e1",
@@ -550,7 +592,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "a85a2dd3-daf0-3e6e-43b8-9130c1552012",
@@ -558,7 +601,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "a2b7ffac-a3f0-a89a-f17a-1fd838a2d09d",
@@ -566,7 +610,8 @@
     "aux": 10,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "4ae16d7b-a038-e186-1dc0-0125fec68d93",
@@ -574,7 +619,8 @@
     "aux": 15,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "4bc79724-545b-4c45-3092-c25cca657d16",
@@ -646,7 +692,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "051081b4-0e56-33c6-23db-1fab31aa7143",
@@ -654,7 +701,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 4
   },
   {
     "uuid": "1862859c-c4b4-2c3e-095d-9e10e7b3c406",
@@ -662,7 +710,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "85f55023-664a-dbf3-82f6-5f768b96622b",
@@ -670,7 +719,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "34928e15-8771-2a56-8995-6b9232ffb45d",
@@ -678,7 +728,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "d677b1aa-046e-a8e5-83ee-a0cee67f2677",
@@ -686,7 +737,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "fa456e0a-b16f-11a1-2dac-b2262c45d05d",
@@ -694,7 +746,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "0fba8fe3-5267-223b-522e-fbd1f0414655",
@@ -702,7 +755,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "8ed55d57-26a7-96df-3fd0-0c3172ba4cb7",
@@ -710,7 +764,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "5ec450ac-aaff-ae6a-4438-bd72fd70cbb1",
@@ -718,7 +773,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "0e834b3e-9392-c73e-1d6f-411ea8d34a73",
@@ -726,7 +782,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "7597aec9-2db4-78e7-e6f2-400ff5c40181",
@@ -734,7 +791,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "2d6f04f0-777e-4255-4178-127b19c4a4f0",
@@ -742,7 +800,8 @@
     "aux": 9,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "a3cbceb3-cbe9-54fb-00fc-b19bf9ddb166",
@@ -750,7 +809,8 @@
     "aux": 10,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "c67d9084-98aa-e213-c18b-7403bed8dcf2",
@@ -758,7 +818,8 @@
     "aux": 11,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "349c6f28-772b-05a4-a981-01766609d178",
@@ -766,7 +827,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "90ae270b-1739-69b6-578c-8eeeb15c86e8",
@@ -774,7 +836,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "c59e8a5b-ac42-db20-52cc-7d58923e713b",
@@ -782,7 +845,8 @@
     "aux": 14,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "6f6c46f7-073e-9a06-0ea1-d0e2830d0a62",
@@ -790,7 +854,8 @@
     "aux": 15,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 2
   },
   {
     "uuid": "c2fdbc1c-60ab-396c-22a8-d9a3df37555e",
@@ -806,7 +871,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 1
   },
   {
     "uuid": "e7bcc352-1ffe-04d5-7a77-0db16f30059c",
@@ -814,7 +880,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "13062bb3-f148-7ede-deee-f3e550e8c8b2",
@@ -822,7 +889,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 54
   },
   {
     "uuid": "f8a5d11e-b7b9-5a87-4683-b0fedf18c779",
@@ -846,7 +914,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "4165940c-458f-e81c-b694-9446460ef9f5",
@@ -886,7 +955,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "f99038c6-fa01-f99a-803e-45ff4c2bad53",
@@ -894,7 +964,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "eead8c3f-638b-91fa-6e0a-f99f6906dd56",
@@ -902,7 +973,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "f09d2d4d-b28c-dead-dc81-9f76c3897b5a",
@@ -910,7 +982,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "06ad9ae4-ae75-9e75-8dbc-e1c2af6aa289",
@@ -918,7 +991,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "4a50ab39-c1b7-b32c-2003-489cece392a9",
@@ -926,7 +1000,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "93a999de-9ee5-28a1-49cd-3bbf40d817f0",
@@ -934,7 +1009,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "0b9f8e3b-3744-c616-92ed-6c1a931c6f03",
@@ -942,7 +1018,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "77bf8f66-f8b9-f3c2-7fc6-bc8b0346ef3b",
@@ -950,7 +1027,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "802762da-3170-af13-1f00-e1b6e55aa5cf",
@@ -958,7 +1036,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "1000b581-ed6f-70a4-61b6-00312066ad46",
@@ -966,7 +1045,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "3d03f898-7570-65f1-ea6e-3263f684ddad",
@@ -974,7 +1054,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "20564bb8-9463-dc71-6506-54728f0dde96",
@@ -982,7 +1063,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "c5dd0a7f-91e2-3052-9cbe-5f6afa91f4b7",
@@ -990,7 +1072,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "690b0867-9e56-2aa9-bac0-35ab258f2d86",
@@ -1022,7 +1105,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "cb955e69-7dcc-0b90-b152-896f2f61033e",
@@ -1030,7 +1114,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "51ee06be-49fc-3b27-906e-f6ed963ac01a",
@@ -1038,7 +1123,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "4a1b7071-fca3-0656-b185-44f0e7aea3d9",
@@ -1046,7 +1132,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "18fa98d6-2617-9c39-8c63-f82d6d637f7e",
@@ -1054,7 +1141,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "be047946-7661-9cbc-47cc-ab960ad96e76",
@@ -1062,7 +1150,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "ad21ea05-19cb-9eb6-9d80-422ea662bb46",
@@ -1070,7 +1159,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "e94e8de5-d5e8-280a-f6cf-b768a45a7aef",
@@ -1078,7 +1168,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "a4cb803b-958c-5221-eb99-de2aa2684817",
@@ -1086,7 +1177,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "a31146c3-8f70-7529-c848-12578148dfa1",
@@ -1094,7 +1186,8 @@
     "aux": 9,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "943873b0-c2f0-9b2c-6353-a71dc803fcf0",
@@ -1102,7 +1195,8 @@
     "aux": 10,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "15842ebc-0527-e624-3b95-f3ba01914c25",
@@ -1110,7 +1204,8 @@
     "aux": 11,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "dc9f6f51-d0d2-02ef-ade6-1b8b6a8831c6",
@@ -1118,7 +1213,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "1c27c294-e800-0c6e-3759-bb11bc3a99eb",
@@ -1126,7 +1222,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "3eb3a55c-65b3-a090-3fb9-3fe26a05f3a5",
@@ -1134,7 +1231,8 @@
     "aux": 14,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "f1abca17-8719-d8f5-3094-9773c820af3e",
@@ -1142,7 +1240,8 @@
     "aux": 15,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "b7a49e8d-0a23-5155-bcd7-b9aa91f9edb0",
@@ -1150,7 +1249,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "d1cd3ad5-8120-0459-f0ce-8d302737c246",
@@ -1158,7 +1258,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "630ef166-4f55-4a80-98fe-d7d6580872ab",
@@ -1166,7 +1267,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "ed7a1dd1-9bac-f5b3-3c83-d4126fcd9947",
@@ -1174,7 +1276,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "efa974a7-4426-ab7b-ac64-e54e17ba3316",
@@ -1182,7 +1285,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "08a47382-9b17-0335-e000-bd944a43c5e2",
@@ -1190,7 +1294,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "b1eebbc3-4061-a062-cceb-25f98c015f1b",
@@ -1198,7 +1303,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "462f5e1b-18d0-c5b1-1aff-e1abb2ac2885",
@@ -1206,7 +1312,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "0343bf9b-f027-a692-299a-f8d204fb55cd",
@@ -1214,7 +1321,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "996a853b-f473-befa-fcc0-e74fa362b3a7",
@@ -1222,7 +1330,8 @@
     "aux": 9,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "36bc293d-4305-dea0-2396-207fdbf0dcd8",
@@ -1230,7 +1339,8 @@
     "aux": 10,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "2aa782f3-e6c6-b1f4-336b-e098a8bfc736",
@@ -1238,7 +1348,8 @@
     "aux": 11,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "dedf353e-d722-162f-ea26-6d1a5478bd45",
@@ -1246,7 +1357,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "caa7d569-4796-9e79-4a3e-df764a3ae008",
@@ -1254,7 +1366,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "f4278e45-b1d8-faa7-e247-c3bc54c83d4c",
@@ -1262,7 +1375,8 @@
     "aux": 14,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "8ee13e37-9b80-083e-dce5-0ac3e4491143",
@@ -1270,7 +1384,8 @@
     "aux": 15,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "cd621b71-a549-6751-24a1-41d60618e759",
@@ -1358,7 +1473,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "310675c9-bdec-f765-dfbe-b1c0abf2cae3",
@@ -1366,7 +1482,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "c95df2a4-3ad4-4797-8af1-cf7fa0f492fc",
@@ -1374,7 +1491,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "76f0fa63-b21d-30ef-b1d6-bddb7f782931",
@@ -1382,7 +1500,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "807cdc50-9e28-bd97-7fe9-a6717bb57441",
@@ -1390,7 +1509,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "4683be1e-ffa7-1c79-63cf-b41b796e8996",
@@ -1398,7 +1518,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "f8b65fa9-61e6-e002-eb6e-8d9ddad156bb",
@@ -1406,7 +1527,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "a5d006fa-1864-31b3-d223-a7fe1047402d",
@@ -1414,7 +1536,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "5a4a89e3-ef12-4af9-bf1f-9058499827ed",
@@ -1446,7 +1569,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 5
   },
   {
     "uuid": "408bb17b-da92-0cea-7496-ee01c6a542d7",
@@ -1471,7 +1595,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "legendary"
+    "rarity": "legendary",
+    "breakingHealth": 128
   },
   {
     "uuid": "fb867518-05b7-497f-afbc-5b88a490469b",
@@ -1488,7 +1613,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 76
   },
   {
     "uuid": "081a1c01-f504-40b4-b7d0-59d9f8c4d918",
@@ -1523,7 +1649,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "f0617d6a-c35a-5177-fcf2-95f67d79196d",
@@ -1531,7 +1658,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "360fd82d-9faa-7481-23f3-b335f00e8309",
@@ -1539,7 +1667,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "3eb631f9-fd37-705c-bd86-dec6aaf44702",
@@ -1547,7 +1676,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "bbc34ef7-a633-af59-9128-31415f411623",
@@ -1555,7 +1685,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "dbde8418-ef1f-3ba4-22f1-0d7d8175cf8c",
@@ -1563,7 +1694,8 @@
     "aux": 3,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "727fd3d2-5792-fc72-ae23-11f216ca90a7",
@@ -1571,7 +1703,8 @@
     "aux": 4,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "c93556a1-95d6-1a27-fe8c-6625c4146d71",
@@ -1579,7 +1712,8 @@
     "aux": 5,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "9e6346d0-a9bd-2099-c657-83912f5465dc",
@@ -1587,7 +1721,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "177874d7-1c3f-ebce-bc59-1d10078996b8",
@@ -1595,7 +1730,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "4804696c-8532-ef40-be8a-cc0d723db893",
@@ -1603,7 +1739,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "fcfc23e7-69e4-320e-681e-4573d954e226",
@@ -1611,7 +1748,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "a285cd5b-e21f-c719-0ff8-6807d5dd3010",
@@ -1619,7 +1757,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "3699cce0-ab7c-a221-36fe-a03548432c35",
@@ -1827,7 +1966,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 5
   },
   {
     "uuid": "d78d2bdc-766f-e977-f0fb-15edc49d01e9",
@@ -1843,7 +1983,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "bff279b6-4aa6-dd42-1d46-981bfdc68481",
@@ -1851,7 +1992,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "2c74b35f-d4b2-bc33-27be-4d148405966b",
@@ -1859,7 +2001,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "7b950caa-83bb-fbb1-3d6c-8ca19b5cec95",
@@ -1867,7 +2010,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "cb046087-016c-f306-a567-06d7756433e4",
@@ -1875,7 +2019,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "a5fa94c9-0796-de33-ae1a-91d9e2bd88a4",
@@ -1883,7 +2028,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "29d15352-7a57-2c12-1885-3a783649737e",
@@ -1891,7 +2037,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "fd754516-1997-8a07-cc0a-41a1667e7cc2",
@@ -1940,7 +2087,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "dc7d81d0-0ca0-8d0e-818d-4f4d0d72a971",
@@ -1948,7 +2096,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 1
   },
   {
     "uuid": "11d65db9-e365-121c-4fc2-9f558d5a6e54",
@@ -1996,7 +2145,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "3096d57f-28a8-59de-53d1-c61a769e80db",
@@ -2004,7 +2154,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "a1c6f586-c60c-929c-276d-bf24f0e174d1",
@@ -2012,7 +2163,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "18f14347-4294-ec5a-9d47-62b8791084ac",
@@ -2028,7 +2180,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 128
   },
   {
     "uuid": "1c548de0-92d4-3ba2-84d1-fc2671d388cb",
@@ -2052,7 +2205,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 76
   },
   {
     "uuid": "5383ea79-1e8e-7809-a612-67157b86830c",
@@ -2103,7 +2257,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 5
   },
   {
     "uuid": "837f079f-1257-486a-9ef1-b910da677981",
@@ -2129,7 +2284,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "39529999-1856-ea49-6942-aabe9e6a8fdb",
@@ -2137,7 +2293,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "d66adbaa-b7b9-1dce-beae-b432c8325424",
@@ -2145,7 +2302,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "ff796546-f5f5-2c99-1118-0bb41e70d48c",
@@ -2153,7 +2311,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "f00bc1de-33b7-9420-6638-8c6753f71643",
@@ -2161,7 +2320,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "706e6a56-816f-5b91-d7f9-efbf17455cb9",
@@ -2169,7 +2329,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "fabec585-3c93-49c4-0ec5-4184cb24cbc7",
@@ -2185,7 +2346,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "01185eb1-74b1-afc9-8840-eaf22d4b3863",
@@ -2193,7 +2355,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 5
   },
   {
     "uuid": "bef8b1c2-54c6-4f69-a6c9-f1aa1ee18119",
@@ -2233,7 +2396,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "867bf0b7-e594-5aa7-4d8b-94f5bf8d598b",
@@ -2266,7 +2430,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 54
   },
   {
     "uuid": "19177297-160a-0b9d-4b51-5ff0d927e44e",
@@ -2274,7 +2439,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 80
   },
   {
     "uuid": "0848f115-99c3-7d96-6eed-8021ab6bb3ce",
@@ -2282,7 +2448,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 54
   },
   {
     "uuid": "adbdd36c-4e8c-43b9-99c5-be17c1a56761",
@@ -2315,7 +2482,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 76
   },
   {
     "uuid": "6ced55c4-601a-43a7-a7db-cc5cc354d406",
@@ -2350,7 +2518,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 54
   },
   {
     "uuid": "5d788e04-8c5e-495f-81d1-69caa4001dbc",
@@ -2382,7 +2551,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "e3a8362b-cd36-31fb-3c67-87b8cf0232b8",
@@ -2390,7 +2560,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "5fb72674-9bce-865a-b571-aa4405e03902",
@@ -2398,7 +2569,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "3fbfb008-0beb-20f2-1274-cab3ac6e36c7",
@@ -2406,7 +2578,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "5292dd4e-70be-658f-1535-a496be707ffb",
@@ -2414,7 +2587,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "07315cb3-a3dd-9717-7cc5-74b802e81671",
@@ -2422,7 +2596,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "7864f33c-abfe-4eb2-2f06-035de2db853e",
@@ -2430,7 +2605,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "2f493be1-b5d5-547a-b991-cf30a9f1e99a",
@@ -2438,7 +2614,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 80
   },
   {
     "uuid": "968353d6-ad78-afaa-e91f-ea01fe837d03",
@@ -2446,7 +2623,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 76
   },
   {
     "uuid": "f83c44b7-80e3-e4ce-d588-ee5ce2aff42e",
@@ -2462,7 +2640,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 54
   },
   {
     "uuid": "c1b685da-0e59-9877-0834-dddf39c46a26",
@@ -2478,7 +2657,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 4
   },
   {
     "uuid": "f131a017-3bae-e0b1-acfc-c4445ac67e23",
@@ -2486,7 +2666,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 4
   },
   {
     "uuid": "a4783b9c-8352-d57b-bb25-1a30d0216aae",
@@ -2494,7 +2675,8 @@
     "aux": 2,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 4
   },
   {
     "uuid": "750da0d7-2948-8a25-4ce8-24965d56b96f",
@@ -2502,7 +2684,8 @@
     "aux": 3,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 4
   },
   {
     "uuid": "c6f24530-3cf7-e4ec-98e1-93d03b31f577",
@@ -2518,7 +2701,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 4
   },
   {
     "uuid": "7ce55883-65c3-faa7-cbb8-9f2d872146a7",
@@ -2526,7 +2710,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "32932f8e-56cb-9a0d-8c52-6c91b254068a",
@@ -2534,7 +2719,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "b6c38658-3dd1-5e14-1ffd-956c4bb4348b",
@@ -2542,7 +2728,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "73956a98-f8ad-f9ab-5f5d-235357994127",
@@ -2550,7 +2737,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "2d22fa5c-5350-afa8-710d-815a8efb3c5d",
@@ -2558,7 +2746,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 8
   },
   {
     "uuid": "c3313b7e-c71e-35ec-8648-7a191f9e0de7",
@@ -2566,7 +2755,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 76
   },
   {
     "uuid": "a1bf49f9-1f1f-2a4d-5f7b-c0c5ba833068",
@@ -2574,7 +2764,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "9efdd49a-5bda-1191-34eb-747cf02406c0",
@@ -2582,7 +2773,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "fb9b0570-4918-76ab-4052-792af8f611d4",
@@ -2590,7 +2782,8 @@
     "aux": 2,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "bd180e14-28f9-c3b9-ea5c-66a44949b29a",
@@ -2598,7 +2791,8 @@
     "aux": 3,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "7280762e-1051-f81e-18e9-1054b6216fd3",
@@ -2606,7 +2800,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "0a5b19d6-4a96-fbdd-d742-d4876b435fa6",
@@ -2614,7 +2809,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "aa27137d-eb9f-473b-290e-2b8467add1c4",
@@ -2622,7 +2818,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "0014bea1-1588-fed5-16e1-9ae3a6983e5c",
@@ -2670,7 +2867,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 7
   },
   {
     "uuid": "21959c50-9406-299c-f8ad-5300052eb31b",
@@ -2734,7 +2932,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "e6a9915d-5c78-78e3-86cb-664d70888ab4",
@@ -2742,7 +2941,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "6c58670c-c0ec-1eb6-bd95-197a7f645c64",
@@ -2750,7 +2950,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "6c882b13-0cce-1ccd-d956-728675a17ef7",
@@ -2798,7 +2999,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 5
   },
   {
     "uuid": "7ff04f07-1b58-1e3c-5f78-5b8e251e4293",
@@ -2814,7 +3016,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "bfa1ceb6-2ec2-24b0-f664-2b34bdf923bb",
@@ -2822,7 +3025,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "c1f26b54-0ba4-ad64-a263-69d03d043f59",
@@ -2830,7 +3034,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "7411f28b-5ea9-ce1e-46d4-e1f31ec4b0fe",
@@ -2838,7 +3043,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "390a4efa-6409-53dd-a613-093cb1f5ed92",
@@ -2846,7 +3052,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "98d448b8-4f4c-7470-db01-e5f8b1e065e5",
@@ -2862,7 +3069,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "9a95f0ef-3009-5c99-c1ee-d9dae9320f9e",
@@ -2870,7 +3078,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 37
   },
   {
     "uuid": "51d2edb2-00ee-f2d9-e64c-f9ecf3508935",
@@ -2878,7 +3087,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "legendary"
+    "rarity": "legendary",
+    "breakingHealth": 37
   },
   {
     "uuid": "f6d0fc06-4f55-5503-3c29-7471bc113c4d",
@@ -2886,7 +3096,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "legendary"
+    "rarity": "legendary",
+    "breakingHealth": 37
   },
   {
     "uuid": "ab844b9a-055f-55c2-a708-40245a6d81cb",
@@ -2894,7 +3105,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "cd69e613-bdc7-3451-6c72-4f539e42a236",
@@ -2902,7 +3114,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "8d9b5797-3c36-3219-b1e2-55343d111097",
@@ -2910,7 +3123,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "c7dc9e6e-f7c6-93f7-b60d-9c65129138c8",
@@ -2918,7 +3132,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "b1bae897-bbe3-226e-b28f-6f94fcbda4db",
@@ -2926,7 +3141,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "912d22ac-d74f-1e68-2c66-93eaa4156696",
@@ -2934,7 +3150,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "b13ff23c-7c39-c14e-c04f-61f43fe55570",
@@ -2942,7 +3159,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "09d5e6ff-3d69-d7b9-d74b-6ca796881c74",
@@ -2950,7 +3168,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "12c4d89a-1d8f-664e-3918-4331a63a39ec",
@@ -2958,7 +3177,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "4790d989-80ae-e654-e0b3-05081cf6e026",
@@ -2998,7 +3218,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 1
   },
   {
     "uuid": "2aa3d77b-9dc8-2879-a8f5-b7d9f5c40a65",
@@ -3006,7 +3227,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 7
   },
   {
     "uuid": "3c524e6b-7510-8c5d-5b1d-4c3d3a6a5eb2",
@@ -3038,7 +3260,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "bc7973d3-488f-54a0-3f59-93285b2fda7f",
@@ -3054,7 +3277,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "07e88c0d-1bc5-dc66-9121-8be6f437ec30",
@@ -3062,7 +3286,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "d2c78ab3-e0bc-7e8c-c0ec-dc478ba559e4",
@@ -3070,7 +3295,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "7d5dd2a0-c2ba-d663-de2f-14843c88b383",
@@ -3078,7 +3304,8 @@
     "aux": 3,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "919b4dc3-a421-f83d-b1c2-e0d405b9493f",
@@ -3086,7 +3313,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "76e41f1b-afa5-7e1f-0540-ade5a819b018",
@@ -3126,7 +3354,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 5
   },
   {
     "uuid": "47ebf127-240d-bcb3-d5cb-efaabab4441b",
@@ -3134,7 +3363,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 2
   },
   {
     "uuid": "d6936841-d8d4-dc29-23cc-4c045371778c",
@@ -3142,7 +3372,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 2
   },
   {
     "uuid": "ba80858b-9aa5-09db-10df-8341d4099487",
@@ -3150,7 +3381,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 8
   },
   {
     "uuid": "7739e1ec-1ba2-82be-af9e-26e445fd0b5b",
@@ -3158,7 +3390,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "18b4399f-8619-2dc6-cfc6-fffdf1f6d04d",
@@ -3166,7 +3399,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "ed7493f2-a4ce-5716-0fcb-7489b6ff38e6",
@@ -3174,7 +3408,8 @@
     "aux": 2,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "1cebb83b-a28a-c37f-8902-7e5d5bc6ab3b",
@@ -3182,7 +3417,8 @@
     "aux": 3,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "3d0969b4-e8c8-0a23-73d4-0c6128bfb84c",
@@ -3190,7 +3426,8 @@
     "aux": 4,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "6c5210db-3c17-6731-5abe-1853bced8b3b",
@@ -3198,7 +3435,8 @@
     "aux": 5,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "b055e527-98c9-cb6d-8ee6-08d851948cef",
@@ -3206,7 +3444,8 @@
     "aux": 6,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "400d2c38-b129-ef8d-8983-2579040fd855",
@@ -3214,7 +3453,8 @@
     "aux": 7,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "9740784f-7047-0b4b-f936-8b6f8f9a1a15",
@@ -3222,7 +3462,8 @@
     "aux": 8,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "e239bcbb-2f6f-0561-47fb-21c447fc6e80",
@@ -3230,7 +3471,8 @@
     "aux": 9,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "4dca75c4-6cc4-4216-5142-73fd677f90c5",
@@ -3238,7 +3480,8 @@
     "aux": 10,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "e6e669cd-4fb6-dd0f-8eee-1644b53c3eaf",
@@ -3246,7 +3489,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "a0d0fd70-2a95-6b6e-9fa5-49866a8c6098",
@@ -3254,7 +3498,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "89df7a46-b166-fd7f-8483-090523c2c3fa",
@@ -3262,7 +3507,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "729ef929-ba69-d65c-e4a4-6d3f4dca100d",
@@ -3270,7 +3516,8 @@
     "aux": 14,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "d3165763-3ea0-7817-3370-049ba0cc545a",
@@ -3278,7 +3525,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "49fc1bb5-a8d1-5b13-4a0f-c0fbd502e6d0",
@@ -3286,7 +3534,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "edf69136-78e7-94d0-3381-73149caceefe",
@@ -3294,7 +3543,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "e2649e63-4327-f5b5-82a5-e065a8bef601",
@@ -3302,7 +3552,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "e590f86c-87a9-2e4a-9401-53f734c513e4",
@@ -3310,7 +3561,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "45a12ea7-aee9-e377-3d1e-f7fb27c8cbcc",
@@ -3318,7 +3570,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "42431c81-8c9e-87c5-6a3d-47344931df53",
@@ -3326,7 +3579,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 54
   },
   {
     "uuid": "613f036b-44d1-3107-8d47-de63bb796f8b",
@@ -3334,7 +3588,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 8
   },
   {
     "uuid": "48f04aef-9c2c-e21d-e445-a2dac470db8f",
@@ -3342,7 +3597,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 76
   },
   {
     "uuid": "8fe42e43-3af9-5d9e-941e-0b5d4d6b0741",
@@ -3350,7 +3606,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 1
   },
   {
     "uuid": "d448815f-27b9-8055-d6e7-cf034d6ae060",
@@ -3358,7 +3615,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "c290939b-a19f-c3c6-d310-b34fee81bd56",
@@ -3366,7 +3624,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 1
   },
   {
     "uuid": "db79d00e-4d38-645e-a015-5da494b50156",
@@ -3374,7 +3633,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 1
   },
   {
     "uuid": "1ea12c57-f200-a78e-25da-ee35da0461a5",
@@ -3430,7 +3690,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "37fd2847-31d3-37f4-2bbc-d29752ef5405",
@@ -3438,7 +3699,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "9232119c-c87c-6aa1-507d-5c71b84d5231",
@@ -3446,7 +3708,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "02b3f8c9-3dcb-dafd-6bdf-2817562805a3",
@@ -3454,7 +3717,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "52ec4242-1632-9597-0592-304942927f60",
@@ -3462,7 +3726,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "7cbf2e64-0dd7-2151-13e3-e22d0123fe29",
@@ -3470,7 +3735,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "21302513-a8dc-6e94-482e-0163d29b4613",
@@ -3478,7 +3744,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "8e15a09c-0eb3-a84d-781e-b9b14ab71f9e",
@@ -3486,7 +3753,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "c0284797-233c-64c5-13b5-b821922ae84a",
@@ -3494,7 +3762,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 1
   },
   {
     "uuid": "09e4c882-2cfa-0c0f-9662-e02b381be6e7",
@@ -3502,7 +3771,8 @@
     "aux": 2,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "6e9fb3fa-5204-03d4-d976-64d9ee38564f",
@@ -3510,7 +3780,8 @@
     "aux": 3,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "00bfd028-2e17-a777-19bf-e17fdf216c53",
@@ -3518,7 +3789,8 @@
     "aux": 4,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 1
   },
   {
     "uuid": "8864e97c-36a6-b66b-63c6-5b247cdd1aaa",
@@ -3526,7 +3798,8 @@
     "aux": 5,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "0dcb11b1-f725-7a04-f77a-eb2fef0c7e12",
@@ -3534,7 +3807,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "d08fb88b-e670-2a8d-3b83-8edb363e7ba4",
@@ -3551,7 +3825,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "b584305e-7ff3-54b9-af7d-7e9c07c890d1",
@@ -3559,7 +3834,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "c3a5c83b-9c0f-275a-b101-bc0ae6d32e1e",
@@ -3599,7 +3875,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "be35be3c-4947-8f6f-6dbf-f9737c2d6627",
@@ -3607,7 +3884,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "9c79f0b2-2061-4c28-fbec-205cae5c3098",
@@ -3623,7 +3901,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "a3be4f81-d501-ba71-a343-925a8106316e",
@@ -3631,7 +3910,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 5
   },
   {
     "uuid": "74b80b10-4980-b079-5b4f-5f5051477cce",
@@ -4247,7 +4527,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "359ee792-7301-18f8-0c83-9e270c715148",
@@ -4255,7 +4536,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "1f07d984-2637-b343-4753-4dd6ef9bff49",
@@ -4263,7 +4545,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "443bb56e-392d-7887-c412-dd6b6b168635",
@@ -4271,7 +4554,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "b913bc17-f3c1-0577-be95-8a059f3112c2",
@@ -4279,7 +4563,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "6fd8700c-5da4-6693-d317-74fb2d0d75f7",
@@ -4287,7 +4572,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "8b104370-7ad7-71fd-8b29-ffd8fcce6277",
@@ -4295,7 +4581,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "928597d9-b3d0-ed7d-1887-5e1edf892811",
@@ -4303,7 +4590,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "a98a76eb-ff8e-de41-12db-1e6096ba3c6a",
@@ -4311,7 +4599,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "edf565b5-bf02-7001-2519-4a6500e77da3",
@@ -4319,7 +4608,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "3bf5f9d4-73dc-bbe9-1f7c-0e1804556d89",
@@ -4327,7 +4617,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "47e51213-3266-b252-3a22-9b2b52d97be9",
@@ -4335,7 +4626,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "50983073-d929-2348-58ed-f5a2eea95352",
@@ -4343,7 +4635,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "bffa3af2-74db-c24a-21f9-288056c51df5",
@@ -4351,7 +4644,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "803aa7f4-e518-fa27-7b39-7ae5cdcf4534",
@@ -4359,7 +4653,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "4f4ae305-4897-f324-dbe1-d36062fbf0fc",
@@ -4367,7 +4662,8 @@
     "aux": 9,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "c9afbac2-6046-53bc-2471-812a9e0fe4c5",
@@ -4375,7 +4671,8 @@
     "aux": 10,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "717844fc-e234-7b0f-845a-2ef969032e7a",
@@ -4383,7 +4680,8 @@
     "aux": 11,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "d969bf6d-e299-473b-819a-470a5e9d8657",
@@ -4391,7 +4689,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "f41b80f2-1ed4-486c-97fb-391fc9470168",
@@ -4399,7 +4698,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "b4e35144-4868-8115-8ac2-79116f0cb94a",
@@ -4407,7 +4707,8 @@
     "aux": 14,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "8c18c5f7-dd65-eb60-b248-aa51e75f3b9f",
@@ -4415,7 +4716,8 @@
     "aux": 15,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "a5bb5618-c8e4-c08a-d052-3b33e9fcfffe",
@@ -4423,7 +4725,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "332122d6-b40a-7fbb-4f5c-38018a225188",
@@ -4431,7 +4734,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "085daf34-4d4b-af81-64a8-ce4ba18fe1f1",
@@ -4439,7 +4743,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "2b64ce36-b74b-3eba-3cbd-d4e6d7a9f8c1",
@@ -4447,7 +4752,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "077d8d84-e950-49ee-8908-7abf9a86f22a",
@@ -4455,7 +4761,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "ba3af7de-2238-c7b3-3740-528d961f45d6",
@@ -4463,7 +4770,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "cccbfd54-0a4f-43a7-3730-ba57ebfdff0f",
@@ -4471,7 +4779,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "34b76b31-6595-4a27-25be-22e9982face7",
@@ -4479,7 +4788,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "a3139bc5-64dd-b385-220d-5a66faafa95d",
@@ -4487,7 +4797,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "9515bd48-07be-f8eb-63da-58133a0accf0",
@@ -4495,7 +4806,8 @@
     "aux": 9,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "622fe40e-2fbd-89de-25c5-b0a288a6ac21",
@@ -4503,7 +4815,8 @@
     "aux": 10,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "229b51eb-027a-bff5-61d8-16b756daac35",
@@ -4511,7 +4824,8 @@
     "aux": 11,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "1b52fddd-ba17-bf06-501a-508e49a89688",
@@ -4519,7 +4833,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "ba8ffbb8-4db6-c036-ab8f-2f7bdffbf9bb",
@@ -4527,7 +4842,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "bf40226a-0d15-7a58-18d9-0407404ffcde",
@@ -4535,7 +4851,8 @@
     "aux": 14,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "50ade172-13af-a5a1-d5f4-dca06fcf2fed",
@@ -4543,7 +4860,8 @@
     "aux": 15,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "a06bf8c7-f350-1a55-ee58-f50dac614b34",
@@ -4551,7 +4869,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "13a8341a-ef9e-ecdb-5400-27eaddd85c37",
@@ -4559,7 +4878,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "b1ec391b-2f3c-dd99-cfff-4bee68b01146",
@@ -4567,7 +4887,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "881dc57f-051e-e292-7b18-59a6bf9c1107",
@@ -4575,7 +4896,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "1c237665-1c0f-6216-c25f-6ebaa7a52af6",
@@ -4583,7 +4905,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "2ac19db3-1394-f4a2-6d47-8102ff4b73e9",
@@ -4591,7 +4914,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "6040742d-0d46-8fd9-062c-b36470ba2030",
@@ -4599,7 +4923,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "a0b5b0cb-a71f-2889-c3f4-e4558ffaf30c",
@@ -4607,7 +4932,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "bd180107-9041-75ce-54ee-4489bd84d07f",
@@ -4615,7 +4941,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "5d64119b-e9ae-6666-62d6-c6772ea41531",
@@ -4623,7 +4950,8 @@
     "aux": 9,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "8fc68864-b1fa-eb75-662a-6f698c642dfc",
@@ -4631,7 +4959,8 @@
     "aux": 10,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "14a85d17-620d-907c-e76e-303c0ed719be",
@@ -4639,7 +4968,8 @@
     "aux": 11,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "a8a7d0e5-e606-648d-32cc-4387faa63f70",
@@ -4647,7 +4977,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "5f0ada46-8ea4-d3da-efde-bacee07f98c7",
@@ -4655,7 +4986,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "c55740e4-2c67-ddd1-a9bc-ee4aef35602c",
@@ -4663,7 +4995,8 @@
     "aux": 14,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "65e4db5b-ec63-0fa1-318b-ae1c5e604c22",
@@ -4671,7 +5004,8 @@
     "aux": 15,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "a278b35c-297d-f144-8625-be5fe5d46143",
@@ -4687,7 +5021,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 37
   },
   {
     "uuid": "6765082b-2c8a-a0e1-2943-516cb1567638",
@@ -4695,7 +5030,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "5fa4c9bd-e618-a2e4-96e6-639f7cffc4e4",
@@ -4703,7 +5039,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "9a0b3501-a1db-0d8c-b04a-f82a9d9d8c72",
@@ -4711,7 +5048,8 @@
     "aux": 2,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "fc593f6c-c5a9-c608-d0aa-c89a42b6703d",
@@ -4719,7 +5057,8 @@
     "aux": 3,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "713ddf6c-1163-3ac3-9ab3-315dc18fb9ca",
@@ -4727,7 +5066,8 @@
     "aux": 4,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "663f3282-95c6-6d22-ebf5-f1f923964d77",
@@ -4735,7 +5075,8 @@
     "aux": 5,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "d129857c-2182-ed2e-a42e-5857d527f456",
@@ -4743,7 +5084,8 @@
     "aux": 6,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "332466c8-2358-4fca-b0b2-9949b63ca5fb",
@@ -4760,7 +5102,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "fe93408f-81ef-4e2a-8e44-959fb3ca1b38",
@@ -4768,7 +5111,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "4116dc9b-47b4-4497-a3c7-7b69685b350c",
@@ -4794,7 +5138,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "a3435b17-e552-4390-8853-908b24dbba6c",
@@ -4811,7 +5156,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "2c64c8fb-7343-f24c-d2fd-3d14fdacf330",
@@ -4819,7 +5165,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "2003a48e-3015-7616-aa4c-2d5219113640",
@@ -4827,7 +5174,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "8c751b37-3d8d-9fc8-5b0a-763bddc94955",
@@ -4835,7 +5183,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "bd23ba7f-7ea9-e26c-70f6-cedd4c15b789",
@@ -4843,7 +5192,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "8ff7a568-8076-fe01-ac69-169319040cdc",
@@ -4851,7 +5201,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "beec6156-f623-bdc5-c73c-b769be2a331f",
@@ -4859,7 +5210,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "c4fe1361-2067-09cb-dcdc-cdbeb1ccb42d",
@@ -4867,7 +5219,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "67b66e2d-8538-4259-877a-5703fc18a94b",
@@ -4875,7 +5228,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "41d9e40d-d528-6c12-6ed6-650221ffa934",
@@ -4883,7 +5237,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "950c6bb0-eb0d-cb50-a579-f0916dd30ac4",
@@ -4891,7 +5246,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "6a5a3bf8-f621-8e42-ed34-7b2bd24fe148",
@@ -4899,7 +5255,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "c02ebac8-5045-3817-d8f6-091848914c2f",
@@ -4907,7 +5264,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "5f1a3136-2f8b-e960-2dbe-62b292b4b8c2",
@@ -4915,7 +5273,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "159e2226-e182-5c0d-b512-f67207611201",
@@ -4923,7 +5282,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "a3ffe4bd-2a20-3f4e-cbae-64883ee7bfd3",
@@ -4931,7 +5291,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 39
   },
   {
     "uuid": "e88ca309-5c8a-d950-f2b2-205c77ef32e3",
@@ -4939,7 +5300,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "53486076-3d38-0728-adea-4da83ebffa28",
@@ -4947,7 +5309,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "03479613-9ae2-af6c-80da-931d6d9070ce",
@@ -4955,7 +5318,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "b3a5e528-5b9a-d9d6-ad7c-23d694b0aa38",
@@ -4963,7 +5327,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "26fb2175-87db-8964-f519-788ca2a6442c",
@@ -4971,7 +5336,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "62194c5b-b8d2-0388-4d10-0f135d731e2d",
@@ -4979,7 +5345,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 39
   },
   {
     "uuid": "285b1cdb-23bc-4cc0-83e2-361f90ac3dd7",
@@ -4996,7 +5363,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "c5c7e2ae-3246-7a44-8ab5-e6b2589c0f43",
@@ -5004,7 +5372,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "5f814252-8f07-457a-6ff7-cf11454af8b8",
@@ -5012,7 +5381,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "39ebc6ca-6529-6fdb-39ee-82f13b3317f1",
@@ -5020,7 +5390,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 39
   },
   {
     "uuid": "b6bd9483-b995-413c-b9ba-447e4daf8e69",
@@ -5060,7 +5431,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "97d6efd6-2c47-a1d3-f062-361f25bb5a98",
@@ -5068,7 +5440,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "4651cb81-22de-a7d6-34c4-5e47f20ce22f",
@@ -5076,7 +5449,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "4ea340b3-4fdb-00c5-a858-f3d55dba5eb9",
@@ -5084,7 +5458,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "f4a2ff14-d55b-3b77-437e-d2d293b84afd",
@@ -5092,7 +5467,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "9100ec7e-ab96-4647-fd29-0bce50b93d00",
@@ -5100,7 +5476,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "3c493c84-649d-2f92-cd8a-06df872288ef",
@@ -5116,7 +5493,8 @@
     "aux": 1,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "24179638-b219-2bc3-5dc3-94be3a569da0",
@@ -5124,7 +5502,8 @@
     "aux": 2,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "234432db-03c6-46f3-85c6-289cc710ca90",
@@ -5156,7 +5535,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "c2fead8a-3539-da39-047c-4c156c4438fe",
@@ -5164,7 +5544,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 1
   },
   {
     "uuid": "e92ffb35-71a8-18c9-78ef-e0931801d164",
@@ -5172,7 +5553,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "e2a1516b-07c1-4cab-bf13-976688e558d2",
@@ -5180,7 +5562,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "80b5508b-1dc6-2e0a-a5b2-07a15879d933",
@@ -5188,7 +5571,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "91b5bc0c-d963-ff75-ac0f-0a8041037675",
@@ -5196,7 +5580,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 1
   },
   {
     "uuid": "4c6779d1-4677-1675-daba-6d24a7ea9c9d",
@@ -5212,7 +5597,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 1
   },
   {
     "uuid": "000c355c-3b9a-4313-bbe3-fbcaa7e97871",
@@ -5220,7 +5606,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 4
   },
   {
     "uuid": "4f7abf80-d89b-2b30-d6c5-24516fc90bca",
@@ -5236,7 +5623,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "fdd548ff-b1ae-9a91-6c54-19a64358195b",
@@ -5244,7 +5632,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 114
   },
   {
     "uuid": "ab7b4993-c7f9-bfd9-9ada-7f60b1953466",
@@ -5252,7 +5641,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 1
   },
   {
     "uuid": "e5a9653f-62bf-1782-cc4c-4deafd4ab098",
@@ -5268,7 +5658,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   },
   {
     "uuid": "7f99f866-55e9-8c16-463d-33ec18ccf535",
@@ -5285,7 +5676,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "1faa8c67-10ec-6f43-8002-08fe61df6add",
@@ -5293,7 +5685,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "f9a704a1-853d-4afd-92f5-285fb2aa2039",
@@ -5319,7 +5712,8 @@
     "aux": 0,
     "stackable": true,
     "category": "items",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "b6dd1cb9-cd05-4a90-ba32-7b18246dd5f1",
@@ -5336,7 +5730,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "531af72c-84e9-7e42-fea9-534a420896a9",
@@ -5344,7 +5739,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "2600f934-765b-3325-803e-e6cf0c485974",
@@ -5352,7 +5748,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 15
   },
   {
     "uuid": "b499bae9-9d02-baf6-1828-08a90133f5b3",
@@ -5360,7 +5757,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "fd6f815d-9a18-e8c7-5c81-853b3087307e",
@@ -5368,7 +5766,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "uncommon"
+    "rarity": "uncommon",
+    "breakingHealth": 15
   },
   {
     "uuid": "393d90c3-4968-72ab-22c9-dff5d0ec3861",
@@ -5376,7 +5775,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "rare"
+    "rarity": "rare",
+    "breakingHealth": 15
   },
   {
     "uuid": "cd132152-9966-4050-904e-6ae6ffb885bb",
@@ -5393,7 +5793,8 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "f3e30b84-ebc9-298c-719d-acea0c0765f2",
@@ -5401,7 +5802,8 @@
     "aux": 1,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "848dc6b9-2a79-753e-959e-707ddd6e05b7",
@@ -5409,7 +5811,8 @@
     "aux": 2,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "bbda2d50-b0c9-ac2f-be13-33e620f40c36",
@@ -5417,7 +5820,8 @@
     "aux": 3,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "0781532f-b3bc-ad53-b057-64f8166c5b76",
@@ -5425,7 +5829,8 @@
     "aux": 4,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "ea138f37-7220-a5c8-8e07-7ba7ae3694ec",
@@ -5433,7 +5838,8 @@
     "aux": 5,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "f02ea140-d657-cbbe-e1a3-fca59f9a8a29",
@@ -5441,7 +5847,8 @@
     "aux": 6,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "e54e76d7-d7a7-b16f-de7a-5b158b29db70",
@@ -5449,7 +5856,8 @@
     "aux": 7,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "2cb7a700-f2cf-ae06-7cd8-f3c8afbaf130",
@@ -5457,7 +5865,8 @@
     "aux": 8,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "0c5902e8-5cdc-900a-5026-d968e454a888",
@@ -5465,7 +5874,8 @@
     "aux": 9,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "fb3151e7-85d1-5751-2ed7-decd4654498a",
@@ -5473,7 +5883,8 @@
     "aux": 10,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "6f6ed314-7f7d-d045-d574-737827cc564a",
@@ -5481,7 +5892,8 @@
     "aux": 11,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "804cdae8-3af6-71fb-e773-a02c422d73fc",
@@ -5489,7 +5901,8 @@
     "aux": 12,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "735b3ca0-467a-3d93-f91b-fb698f74c230",
@@ -5497,7 +5910,8 @@
     "aux": 13,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "414165d7-2350-a714-df99-04bd2add7ec8",
@@ -5505,7 +5919,8 @@
     "aux": 14,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "e8c95c6f-a9d1-449e-1592-edd14f0cd1d4",
@@ -5513,7 +5928,8 @@
     "aux": 15,
     "stackable": true,
     "category": "construction",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 8
   },
   {
     "uuid": "240c8671-3490-620f-34e4-858956d31805",
@@ -5521,7 +5937,8 @@
     "aux": 0,
     "stackable": true,
     "category": "nature",
-    "rarity": "common"
+    "rarity": "common",
+    "breakingHealth": 1
   },
   {
     "uuid": "33ed746f-7115-d1b5-1a47-056422800c5d",
@@ -5529,6 +5946,7 @@
     "aux": 0,
     "stackable": true,
     "category": "construction",
-    "rarity": "epic"
+    "rarity": "epic",
+    "breakingHealth": 39
   }
 ]

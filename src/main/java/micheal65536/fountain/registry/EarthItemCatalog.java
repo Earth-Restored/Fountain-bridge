@@ -14,6 +14,7 @@ public class EarthItemCatalog {
 	private static final HashMap<String, ItemInfo> itemInfoMap = new HashMap<>();
 	private static final HashMap<NameAndAux, String> itemUUIDMap = new HashMap<>();
 	private static final HashMap<String, NameAndAux> itemNameMap = new HashMap<>();
+	private static final HashMap<String, Integer> blockBreakingHealthMap = new HashMap<>();
 
 	static {
 		DataFile.load("registry/items_catalog.json", root -> {
@@ -30,6 +31,12 @@ public class EarthItemCatalog {
 				itemInfoMap.put(uuid, new ItemInfo(stackable, maxWear, category, rarity));
 				itemUUIDMap.put(new NameAndAux(name, aux), uuid);
 				itemNameMap.put(uuid, new NameAndAux(name, aux));
+				if (object.has("breakingHealth")) {
+					int breakingHealth = object.get("breakingHealth").getAsInt();
+					if (breakingHealth > 0) {
+						blockBreakingHealthMap.putIfAbsent(name, breakingHealth);
+					}
+				}
 			}
 		});
 	}
@@ -42,6 +49,10 @@ public class EarthItemCatalog {
 	@Nullable
 	public static NameAndAux getNameAndAux(@NotNull String uuid) {
 		return itemNameMap.getOrDefault(uuid, null);
+	}
+
+	public static int getBlockBreakingHealth(@NotNull String bedrockBlockName) {
+		return blockBreakingHealthMap.getOrDefault(bedrockBlockName, 1);
 	}
 
 	@NotNull
