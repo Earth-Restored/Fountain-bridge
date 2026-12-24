@@ -55,7 +55,11 @@ import org.cloudburstmc.protocol.bedrock.BedrockSession;
 import org.cloudburstmc.protocol.bedrock.data.GamePublishSetting;
 import org.cloudburstmc.protocol.bedrock.data.GameRuleData;
 import org.cloudburstmc.protocol.bedrock.data.GameType;
+import org.cloudburstmc.protocol.bedrock.data.GenoaBlockDropReward;
+import org.cloudburstmc.protocol.bedrock.data.GenoaItemAwardedNotification;
 import org.cloudburstmc.protocol.bedrock.data.GenoaMolangVariable;
+import org.cloudburstmc.protocol.bedrock.data.GenoaRewardSummaryItem;
+import org.cloudburstmc.protocol.bedrock.data.GenoaRewardedItem;
 import org.cloudburstmc.protocol.bedrock.data.PlayerPermission;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ItemData;
 import org.cloudburstmc.protocol.bedrock.data.inventory.transaction.InventoryTransactionType;
@@ -64,10 +68,12 @@ import org.cloudburstmc.protocol.bedrock.packet.AvailableEntityIdentifiersPacket
 import org.cloudburstmc.protocol.bedrock.packet.BedrockPacket;
 import org.cloudburstmc.protocol.bedrock.packet.ChunkRadiusUpdatedPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GameRulesChangedPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaBannerMessagePacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectIdPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectStartPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaGameplaySettingsPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaInventoryDataPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaItemAwardedNotificationPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaItemParticlePacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaPersonaMobRequestPacket;
 import org.cloudburstmc.protocol.bedrock.packet.InventoryTransactionPacket;
@@ -135,6 +141,7 @@ public final class PlayerSession {
 	private final Consumer<PlayerSession> disconnectCallback;
 	private boolean disconnected = false;
 	private boolean disconnecting = false;
+	private boolean connectorDisconnected = false;
 
 	public boolean isDisconnecting() {
 		return this.disconnecting || this.disconnected;
@@ -190,26 +197,16 @@ public final class PlayerSession {
 			}
 		}
 
-		DisconnectResponse disconnectResponse;
-		try {
-			disconnectResponse = this.playerConnectorPluginWrapper.onPlayerDisconnected(this.javaPlayerEntityInstance != null ? this.javaPlayerEntityInstance.getHealth() : 0.0f);
-		} catch (ConnectorPlugin.ConnectorPluginException exception) {
-			LogManager.getLogger().error("Connector plugin threw exception when handling player disconnect", exception);
-			disconnectResponse = null;
-		}
+		boolean hasDied = this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.getHealth() <= 0.0f;
+		DisconnectResponse disconnectResponse = this.callConnectorDisconnectedOnce();
 
 		if (this.bedrock.isConnected() && !this.disconnecting) {
+			this.disconnecting = true;
 			GenoaDisconnectStartPacket genoaDisconnectStartPacket = new GenoaDisconnectStartPacket();
-			genoaDisconnectStartPacket.setDisconnectReason((byte) (fromServer ? 0 : 3));
+			genoaDisconnectStartPacket.setDisconnectReason((byte) (hasDied ? 2 : (fromServer ? 0 : 3)));
 			this.sendBedrockPacketImmediately(genoaDisconnectStartPacket);
 
-			GenoaDisconnectIdPacket genoaDisconnectIdPacket = new GenoaDisconnectIdPacket();
-			if (this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.bedrockEntityInstance != null) {
-				genoaDisconnectIdPacket.setPlayerRuntimeId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
-			}
-			genoaDisconnectIdPacket.setSInt1(6);
-			genoaDisconnectIdPacket.setHasDied(this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.getHealth() <= 0.0f);
-			this.sendBedrockPacketImmediately(genoaDisconnectIdPacket);
+			this.sendBedrockPacketImmediately(this.buildDisconnectIdPacket(disconnectResponse, hasDied));
 		}
 
 		this.java.disconnect("");
@@ -222,60 +219,174 @@ public final class PlayerSession {
 			this.mutex.lock();
 
 			LogManager.getLogger().info("Client disconnect request");
-			if (this.disconnecting || this.disconnected) {
-				return;
-			}
-			this.disconnecting = true;
-
-			this.sendDisconnectHandshake((byte) 3, false);
+			this.initiateDisconnect((byte) 3, false);
 		} finally {
 			this.mutex.unlock();
 		}
 	}
 
-	private void sendDisconnectHandshake(byte reason, boolean hasDied) {
-		if (!this.bedrock.isConnected()) {
+	private void initiateDisconnect(byte reason, boolean hasDied) {
+		if (this.disconnecting || this.disconnected) {
 			return;
 		}
+		this.disconnecting = true;
 
-		GenoaDisconnectStartPacket genoaDisconnectStartPacket = new GenoaDisconnectStartPacket();
-		genoaDisconnectStartPacket.setDisconnectReason(reason);
-		this.sendBedrockPacketImmediately(genoaDisconnectStartPacket);
+		this.tickThread.interrupt();
 
-		try {
-			this.bedrock.getPeer().getChannel().eventLoop().schedule(() -> {
-				try {
-					this.mutex.lock();
-					if (this.disconnected || !this.bedrock.isConnected()) {
-						return;
-					}
+		if (this.bedrock.isConnected()) {
+			GenoaDisconnectStartPacket genoaDisconnectStartPacket = new GenoaDisconnectStartPacket();
+			genoaDisconnectStartPacket.setDisconnectReason(reason);
+			this.sendBedrockPacketImmediately(genoaDisconnectStartPacket);
+		}
 
-					GenoaDisconnectIdPacket genoaDisconnectIdPacket = new GenoaDisconnectIdPacket();
-					if (this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.bedrockEntityInstance != null) {
-						genoaDisconnectIdPacket.setPlayerRuntimeId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
-					}
-					genoaDisconnectIdPacket.setSInt1(6);
-					genoaDisconnectIdPacket.setHasDied(hasDied);
-					this.sendBedrockPacketImmediately(genoaDisconnectIdPacket);
+		DisconnectResponse disconnectResponse = this.callConnectorDisconnectedOnce();
 
-					this.bedrock.getPeer().getChannel().eventLoop().schedule(() -> {
-						try {
-							this.mutex.lock();
-							if (!this.disconnected) {
-								LogManager.getLogger().warn("Client did not disconnect within timeout after GenoaDisconnectIdPacket; forcing disconnect");
-								this.disconnect(false);
-							}
-						} finally {
-							this.mutex.unlock();
+		if (this.bedrock.isConnected()) {
+			this.sendBedrockPacketImmediately(this.buildDisconnectIdPacket(disconnectResponse, hasDied || (disconnectResponse != null && disconnectResponse.hasDied)));
+
+			try {
+				this.bedrock.getPeer().getChannel().eventLoop().schedule(() -> {
+					try {
+						this.mutex.lock();
+						if (!this.disconnected) {
+							LogManager.getLogger().warn("Client did not disconnect within timeout after GenoaDisconnectIdPacket; forcing disconnect");
+							this.disconnect(false);
 						}
-					}, 10, TimeUnit.SECONDS);
-				} finally {
-					this.mutex.unlock();
-				}
-			}, 5, TimeUnit.SECONDS);
-		} catch (Exception exception) {
-			LogManager.getLogger().warn("Failed to schedule disconnect packet on event loop", exception);
-			this.disconnect(false);
+					} finally {
+						this.mutex.unlock();
+					}
+				}, 10, TimeUnit.SECONDS);
+			} catch (Exception exception) {
+				LogManager.getLogger().warn("Failed to schedule disconnect timeout on event loop", exception);
+				this.disconnect(false);
+			}
+		} else {
+			this.disconnect(reason != 3);
+		}
+	}
+
+	@Nullable
+	private DisconnectResponse callConnectorDisconnectedOnce() {
+		if (this.connectorDisconnected) {
+			return null;
+		}
+		this.connectorDisconnected = true;
+		try {
+			return this.playerConnectorPluginWrapper.onPlayerDisconnected(this.javaPlayerEntityInstance != null ? this.javaPlayerEntityInstance.getHealth() : 0.0f);
+		} catch (ConnectorPlugin.ConnectorPluginException exception) {
+			LogManager.getLogger().error("Connector plugin threw exception when handling player disconnect", exception);
+			return null;
+		}
+	}
+
+	@NotNull
+	private GenoaDisconnectIdPacket buildDisconnectIdPacket(@Nullable DisconnectResponse response, boolean hasDied) {
+		GenoaDisconnectIdPacket packet = new GenoaDisconnectIdPacket();
+		if (response != null) {
+			if (response.buildplatesStreamVersion != null) {
+				packet.setBuildplatesStreamVersion(response.buildplatesStreamVersion);
+			}
+			if (response.challengesStreamVersion != null) {
+				packet.setChallengesStreamVersion(response.challengesStreamVersion);
+			}
+			if (response.profilesStreamVersion != null) {
+				packet.setProfilesStreamVersion(response.profilesStreamVersion);
+			}
+			if (response.craftingStreamVersion != null) {
+				packet.setCraftingStreamVersion(response.craftingStreamVersion);
+			}
+			if (response.inventoryStreamVersion != null) {
+				packet.setInventoryStreamVersion(response.inventoryStreamVersion);
+			}
+			if (response.smeltingStreamVersion != null) {
+				packet.setSmeltingStreamVersion(response.smeltingStreamVersion);
+			}
+			if (response.tokensStreamVersion != null) {
+				packet.setTokensStreamVersion(response.tokensStreamVersion);
+			}
+			for (DisconnectResponse.RewardSummaryItem item : response.rewardSummary) {
+				packet.getRewardSummary().add(new GenoaRewardSummaryItem(item.type(), item.amount(), item.itemUuid()));
+			}
+			response.collectedItems.forEach((uuid, count) -> packet.getRewardedItems().add(new GenoaRewardedItem(uuid, count)));
+			for (DisconnectResponse.ChestRewardItem chestItem : response.adventureChestRewards) {
+				packet.getBlockDropRewards().add(new GenoaBlockDropReward(chestItem.itemUuid(), chestItem.count()));
+			}
+			packet.setSInt1(response.adventureChestRarity);
+			packet.getRewardedTokens().addAll(response.rewardedTokens);
+			packet.getBrokenBlocks().addAll(response.brokenBlocks);
+			packet.setHasDied(hasDied || response.hasDied);
+		} else {
+			packet.setSInt1(6);
+			packet.setHasDied(hasDied);
+		}
+		packet.setPlayerRuntimeId(0);
+		packet.setUInt2(0);
+		return packet;
+	}
+
+	public void onJavaItemAwarded(byte[] data) {
+		ByteBuf buf = Unpooled.wrappedBuffer(data);
+		try {
+			MinecraftCodecHelper helper = (MinecraftCodecHelper) this.java.getCodecHelper();
+			GenoaItemAwardedNotificationPacket packet = new GenoaItemAwardedNotificationPacket();
+			packet.setTitle(helper.readString(buf));
+			packet.setIconPath(helper.readString(buf));
+			packet.setSoundEvent(helper.readString(buf));
+			int count = helper.readVarInt(buf);
+			for (int i = 0; i < count; i++) {
+				int rewardType = helper.readVarInt(buf);
+				int amount = buf.readInt();
+				long msb = buf.readLong();
+				long lsb = buf.readLong();
+				packet.getRewards().add(new GenoaItemAwardedNotification(rewardType, amount, new java.util.UUID(msb, lsb)));
+			}
+			this.sendBedrockPacket(packet);
+		} catch (Exception e) {
+			LogManager.getLogger().warn("Failed to decode solace:item_awarded payload", e);
+		} finally {
+			buf.release();
+		}
+	}
+
+	public void onJavaBannerMessage(byte[] data) {
+		ByteBuf buf = Unpooled.wrappedBuffer(data);
+		try {
+			MinecraftCodecHelper helper = (MinecraftCodecHelper) this.java.getCodecHelper();
+			GenoaBannerMessagePacket packet = new GenoaBannerMessagePacket();
+			packet.setMessage(helper.readString(buf));
+			int paramCount = helper.readVarInt(buf);
+			for (int i = 0; i < paramCount; i++) {
+				packet.getParameters().add(helper.readString(buf));
+			}
+			int uiStateCount = helper.readVarInt(buf);
+			for (int i = 0; i < uiStateCount; i++) {
+				packet.getUiStates().add(buf.readInt());
+			}
+			packet.setBannerType(buf.readInt());
+			packet.setBannerPriority(buf.readInt());
+			packet.setBannerStyle(buf.readInt());
+			packet.setDuration(buf.readFloat());
+			this.sendBedrockPacket(packet);
+		} catch (Exception e) {
+			LogManager.getLogger().warn("Failed to decode solace:banner_message payload", e);
+		} finally {
+			buf.release();
+		}
+	}
+
+	public void onJavaMultiplayerUpdate(byte[] data) {
+		ByteBuf buf = Unpooled.wrappedBuffer(data);
+		try {
+			boolean multiplePlayersOnline = buf.readBoolean();
+			long ownerRuntimeId = multiplePlayersOnline ? buf.readLong() : (this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.bedrockEntityInstance != null ? this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId() : 0L);
+			GenoaGameplaySettingsPacket packet = new GenoaGameplaySettingsPacket();
+			packet.setMultiplePlayersOnline(multiplePlayersOnline);
+			packet.setOwnerRuntimeId(ownerRuntimeId);
+			this.sendBedrockPacket(packet);
+		} catch (Exception e) {
+			LogManager.getLogger().warn("Failed to decode solace:multiplayer_update payload", e);
+		} finally {
+			buf.release();
 		}
 	}
 
@@ -713,7 +824,7 @@ public final class PlayerSession {
 			// TODO: immediately move the player back to the last client-sent position
 			// rather than waiting for the client to send the next position update
 		} else {
-			this.disconnect(true);
+			this.initiateDisconnect((byte) 2, true);
 		}
 	}
 

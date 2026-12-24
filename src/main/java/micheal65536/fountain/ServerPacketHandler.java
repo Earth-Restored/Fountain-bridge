@@ -157,6 +157,12 @@ public final class ServerPacketHandler extends SessionAdapter {
 				this.playerSession.onJavaSetCarriedItem(((ClientboundSetCarriedItemPacket) packet).getSlot());
 			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("fountain", "item_particle"))) {
 				this.playerSession.onJavaItemPickupParticle(((ClientboundCustomPayloadPacket) packet).getData());
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("solace", "item_awarded"))) {
+				this.playerSession.onJavaItemAwarded(((ClientboundCustomPayloadPacket) packet).getData());
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("solace", "banner_message"))) {
+				this.playerSession.onJavaBannerMessage(((ClientboundCustomPayloadPacket) packet).getData());
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("solace", "multiplayer_update"))) {
+				this.playerSession.onJavaMultiplayerUpdate(((ClientboundCustomPayloadPacket) packet).getData());
 			}
 
 			else if (packet instanceof ClientboundLevelEventPacket) {
