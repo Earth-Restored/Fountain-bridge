@@ -236,6 +236,23 @@ public final class PlayerSession {
 		}
 	}
 
+	public void onServerDisconnected() {
+		try {
+			this.mutex.lock();
+
+			if (this.disconnecting || this.disconnected) {
+				this.disconnect(true);
+				return;
+			}
+
+			boolean hasDied = this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.getHealth() <= 0.0f;
+			LogManager.getLogger().info("Server-initiated disconnect (hasDied={})", hasDied);
+			this.initiateDisconnect((byte) (hasDied ? 2 : 0), hasDied);
+		} finally {
+			this.mutex.unlock();
+		}
+	}
+
 	private void initiateDisconnect(byte reason, boolean hasDied) {
 		if (this.disconnecting || this.disconnected) {
 			return;
