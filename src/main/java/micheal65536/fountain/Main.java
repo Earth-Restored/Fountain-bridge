@@ -130,7 +130,7 @@ public class Main {
 			port = commandLine.hasOption("port") ? (int) (long) commandLine.getParsedOptionValue("port") : 19132;
 			serverAddress = commandLine.hasOption("serverAddress") ? commandLine.getOptionValue("serverAddress") : "127.0.0.1";
 			serverPort = commandLine.hasOption("serverPort") ? (int) (long) commandLine.getParsedOptionValue("serverPort") : 25565;
-			connectorPluginJarFilename = commandLine.getOptionValue("connectorPluginJar", null);
+			connectorPluginJarFilename = commandLine.getOptionValue("connectorPluginJar");
 			connectorPluginClassName = commandLine.getOptionValue("connectorPluginClass", DefaultConnectorPlugin.class.getCanonicalName());
 			connectorPluginArg = commandLine.getOptionValue("connectorPluginArg", "");
 			useUUIDAsUsername = commandLine.hasOption("useUUIDAsUsername");
