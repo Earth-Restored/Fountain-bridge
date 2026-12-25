@@ -9,6 +9,7 @@ import org.cloudburstmc.protocol.bedrock.packet.AnimatePacket;
 import org.cloudburstmc.protocol.bedrock.packet.BedrockPacket;
 import org.cloudburstmc.protocol.bedrock.packet.BedrockPacketHandler;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectRequestPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaGuestPlayerJoinResponsePacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaInventoryDataPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaItemPickupPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaNetworkTransformPacket;
@@ -129,6 +130,12 @@ public final class ClientPacketHandler implements BedrockPacketHandler {
 	@Override
 	public PacketSignal handle(GenoaPersonaMobRequestPacket packet) {
 		this.playerSession.onGenoaPersonaMobRequest(packet);
+		return PacketSignal.HANDLED;
+	}
+
+	@Override
+	public PacketSignal handle(GenoaGuestPlayerJoinResponsePacket packet) {
+		this.playerSession.onGenoaGuestJoinResponse(packet);
 		return PacketSignal.HANDLED;
 	}
 

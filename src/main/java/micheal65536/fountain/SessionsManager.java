@@ -47,10 +47,18 @@ import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class SessionsManager {
+	private static final ConcurrentHashMap<String, LoginUtils.LoginInfo> ACTIVE_LOGIN_INFOS = new ConcurrentHashMap<>();
+
+	@org.jetbrains.annotations.Nullable
+	public static LoginUtils.LoginInfo getActiveLoginInfo(@NotNull String key) {
+		return ACTIVE_LOGIN_INFOS.get(key.toLowerCase(Locale.ROOT));
+	}
 	private static final PacketCodec MINECRAFT_CODEC_WITH_CUSTOM_ENTITY_SUPPORT = createCustomCodec();
 
 	private final String serverAddress;
@@ -131,7 +139,9 @@ public class SessionsManager {
 		TcpClientSession tcpClientSession = new TcpClientSession(this.serverAddress, this.serverPort, javaProtocol);
 
 		PlayerSession playerSession = new PlayerSession(loginBedrockPacketHandler.bedrockServerSession, tcpClientSession, new PlayerConnectorPluginWrapper(this.connectorPlugin, loginInfo.uuid), this::onSessionClosed);
-		this.activeSessions.add(new ActiveSession(loginInfo.uuid, playerSession, loginBedrockPacketHandler.bedrockServerSession));
+		ACTIVE_LOGIN_INFOS.put(loginInfo.uuid.toLowerCase(Locale.ROOT), loginInfo);
+		ACTIVE_LOGIN_INFOS.put(loginInfo.username.toLowerCase(Locale.ROOT), loginInfo);
+		this.activeSessions.add(new ActiveSession(loginInfo.uuid, loginInfo.username, playerSession, loginBedrockPacketHandler.bedrockServerSession));
 
 		playerSession.mutex.lock();
 		loginBedrockPacketHandler.bedrockServerSession.setPacketHandler(new ClientPacketHandler(playerSession));
@@ -147,6 +157,8 @@ public class SessionsManager {
 		ActiveSession activeSession = this.activeSessions.stream().filter(activeSession1 -> activeSession1.playerSession == playerSession).findAny().orElse(null);
 		if (activeSession != null) {
 			this.activeSessions.remove(activeSession);
+			ACTIVE_LOGIN_INFOS.remove(activeSession.uuid.toLowerCase(Locale.ROOT));
+			ACTIVE_LOGIN_INFOS.remove(activeSession.username.toLowerCase(Locale.ROOT));
 
 			if (activeSession.bedrockServerSession.isConnected()) {
 				ClosedSessionBedrockPacketHandler closedSessionBedrockPacketHandler = new ClosedSessionBedrockPacketHandler(activeSession.bedrockServerSession);
@@ -248,11 +260,13 @@ public class SessionsManager {
 
 	private class ActiveSession {
 		private final String uuid;
+		private final String username;
 		private final PlayerSession playerSession;
 		private final BedrockServerSession bedrockServerSession;
 
-		public ActiveSession(String uuid, PlayerSession playerSession, BedrockServerSession bedrockServerSession) {
+		public ActiveSession(String uuid, String username, PlayerSession playerSession, BedrockServerSession bedrockServerSession) {
 			this.uuid = uuid;
+			this.username = username;
 			this.playerSession = playerSession;
 			this.bedrockServerSession = bedrockServerSession;
 		}

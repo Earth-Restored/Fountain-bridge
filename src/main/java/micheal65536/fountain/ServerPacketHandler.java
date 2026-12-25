@@ -11,6 +11,8 @@ import org.geysermc.mcprotocollib.protocol.packet.configuration.clientbound.Clie
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundChangeDifficultyPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundDelimiterPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundLoginPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoRemovePacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoUpdatePacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.entity.ClientboundAnimatePacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.entity.ClientboundDamageEventPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.entity.ClientboundEntityEventPacket;
@@ -163,6 +165,12 @@ public final class ServerPacketHandler extends SessionAdapter {
 				this.playerSession.onJavaBannerMessage(((ClientboundCustomPayloadPacket) packet).getData());
 			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("solace", "multiplayer_update"))) {
 				this.playerSession.onJavaMultiplayerUpdate(((ClientboundCustomPayloadPacket) packet).getData());
+			} else if (packet instanceof ClientboundCustomPayloadPacket && ((ClientboundCustomPayloadPacket) packet).getChannel().equals(Key.key("solace", "guest_join_request"))) {
+				this.playerSession.onJavaGuestJoinRequest(((ClientboundCustomPayloadPacket) packet).getData());
+			} else if (packet instanceof ClientboundPlayerInfoUpdatePacket) {
+				this.playerSession.onJavaPlayerInfoUpdate((ClientboundPlayerInfoUpdatePacket) packet);
+			} else if (packet instanceof ClientboundPlayerInfoRemovePacket) {
+				this.playerSession.onJavaPlayerInfoRemove((ClientboundPlayerInfoRemovePacket) packet);
 			}
 
 			else if (packet instanceof ClientboundLevelEventPacket) {

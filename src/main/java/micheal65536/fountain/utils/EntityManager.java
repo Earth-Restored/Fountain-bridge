@@ -11,6 +11,8 @@ import org.cloudburstmc.protocol.bedrock.data.entity.EntityFlag;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ItemData;
 import org.cloudburstmc.protocol.bedrock.packet.AddEntityPacket;
 import org.cloudburstmc.protocol.bedrock.packet.AddItemEntityPacket;
+import org.cloudburstmc.protocol.bedrock.packet.AddPlayerPacket;
+import org.cloudburstmc.protocol.bedrock.packet.AdventureSettingsPacket;
 import org.cloudburstmc.protocol.bedrock.packet.AnimatePacket;
 import org.cloudburstmc.protocol.bedrock.packet.BedrockPacket;
 import org.cloudburstmc.protocol.bedrock.packet.EntityEventPacket;
@@ -19,6 +21,7 @@ import org.cloudburstmc.protocol.bedrock.packet.MobArmorEquipmentPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MobEquipmentPacket;
 import org.cloudburstmc.protocol.bedrock.packet.MoveEntityAbsolutePacket;
 import org.cloudburstmc.protocol.bedrock.packet.MoveEntityDeltaPacket;
+import org.cloudburstmc.protocol.bedrock.packet.PlayerListPacket;
 import org.cloudburstmc.protocol.bedrock.packet.RemoveEntityPacket;
 import org.cloudburstmc.protocol.bedrock.packet.SetEntityDataPacket;
 import org.cloudburstmc.protocol.bedrock.packet.SetEntityMotionPacket;
@@ -40,6 +43,7 @@ import org.jetbrains.annotations.Nullable;
 
 import micheal65536.fountain.PlayerSession;
 import micheal65536.fountain.utils.entities.LocalPlayerJavaEntityInstance;
+import micheal65536.fountain.utils.entities.RemotePlayerBedrockEntityInstance;
 
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -125,6 +129,50 @@ public class EntityManager {
 		this.bedrockEntities.put(entityInstance.instanceId, entityInstance);
 	}
 
+	public void addBedrockPlayerEntity(@NotNull RemotePlayerBedrockEntityInstance entityInstance) {
+		BedrockEntityInstance base = entityInstance;
+		if (base.entityManager != null) {
+			throw new IllegalArgumentException("Bedrock player entity instance has already been added");
+		}
+
+		base.instanceId = this.getNewBedrockEntityId();
+
+		PlayerListPacket addListPacket = new PlayerListPacket();
+		addListPacket.setAction(PlayerListPacket.Action.ADD);
+		PlayerListPacket.Entry entry = new PlayerListPacket.Entry(entityInstance.playerUuid);
+		entry.setEntityId(base.instanceId);
+		entry.setName(entityInstance.username);
+		entry.setXuid(entityInstance.xuid);
+		entry.setPlatformChatId("");
+		entry.setSkin(entityInstance.skin);
+		addListPacket.getEntries().add(entry);
+		this.playerSession.sendBedrockPacket(addListPacket);
+
+		AddPlayerPacket addPlayerPacket = new AddPlayerPacket();
+		addPlayerPacket.setUuid(entityInstance.playerUuid);
+		addPlayerPacket.setUsername(entityInstance.username);
+		addPlayerPacket.setUniqueEntityId(base.instanceId);
+		addPlayerPacket.setRuntimeEntityId(base.instanceId);
+		addPlayerPacket.setPlatformChatId("");
+		addPlayerPacket.setPosition(base.getPos());
+		addPlayerPacket.setMotion(base.getVelocity());
+		addPlayerPacket.setRotation(Vector3f.from(base.getPitch(), base.getYaw(), base.getHeadYaw()));
+		addPlayerPacket.setHand(base.getHandMain());
+		addPlayerPacket.setDeviceId("");
+		addPlayerPacket.getAdventureSettings().setUniqueEntityId(base.instanceId);
+		HashMap<EntityDataType<?>, ?> bedrockEntityData = new HashMap<>();
+		base.getEntityData(bedrockEntityData);
+		addPlayerPacket.getMetadata().putAll(bedrockEntityData);
+		EnumSet<EntityFlag> bedrockEntityFlags = EnumSet.noneOf(EntityFlag.class);
+		base.getEntityFlags(bedrockEntityFlags);
+		addPlayerPacket.getMetadata().putFlags(bedrockEntityFlags);
+		this.playerSession.sendBedrockPacket(addPlayerPacket);
+		LogManager.getLogger().trace("Added Bedrock player entity {} with ID {}", entityInstance.username, base.instanceId);
+
+		base.entityManager = this;
+		this.bedrockEntities.put(base.instanceId, base);
+	}
+
 	public void addBedrockItemEntity(@NotNull BedrockEntityInstance entityInstance, @NotNull ItemData item) {
 		if (entityInstance.entityManager != null) {
 			throw new IllegalArgumentException("Bedrock entity instance has already been added");
@@ -180,6 +228,12 @@ public class EntityManager {
 		RemoveEntityPacket removeEntityPacket = new RemoveEntityPacket();
 		removeEntityPacket.setUniqueEntityId(entityInstance.instanceId);
 		this.playerSession.sendBedrockPacket(removeEntityPacket);
+		if (entityInstance instanceof RemotePlayerBedrockEntityInstance remotePlayer) {
+			PlayerListPacket removeListPacket = new PlayerListPacket();
+			removeListPacket.setAction(PlayerListPacket.Action.REMOVE);
+			removeListPacket.getEntries().add(new PlayerListPacket.Entry(remotePlayer.playerUuid));
+			this.playerSession.sendBedrockPacket(removeListPacket);
+		}
 		LogManager.getLogger().trace("Removed Bedrock entity with ID {}", entityInstance.instanceId);
 	}
 
@@ -477,6 +531,10 @@ public class EntityManager {
 
 		protected final void addBedrockItemEntity(@NotNull BedrockEntityInstance bedrockEntityInstance, @NotNull ItemData item) {
 			this.requireEntityManager().addBedrockItemEntity(bedrockEntityInstance, item);
+		}
+
+		protected final void addBedrockPlayerEntity(@NotNull RemotePlayerBedrockEntityInstance bedrockEntityInstance) {
+			this.requireEntityManager().addBedrockPlayerEntity(bedrockEntityInstance);
 		}
 
 		protected final void sendJavaPacket(@NotNull MinecraftPacket packet) {

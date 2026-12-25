@@ -147,7 +147,8 @@ public class JavaBlocks {
 				blockEntity = new BedrockMapping.FlowerPotBlockEntity(type, contents);
 			}
 				break;
-			case "moving_block": {
+			case "moving_block":
+			case "adventure_chest": {
 				blockEntity = new BedrockMapping.BlockEntity(type);
 			}
 				break;

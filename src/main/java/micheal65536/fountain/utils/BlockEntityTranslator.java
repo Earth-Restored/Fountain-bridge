@@ -14,6 +14,11 @@ public class BlockEntityTranslator {
 	@Nullable
 	public static NbtMap translateBlockEntity(@NotNull JavaBlocks.BedrockMapping.BlockEntity blockEntityMapping, @Nullable BlockEntityInfo javaBlockEntityInfo) {
 		switch (blockEntityMapping.type) {
+		case "adventure_chest": {
+			NbtMapBuilder builder = NbtMap.builder();
+			builder.putString("id", "AdventureChest");
+			return builder.build();
+		}
 		case "bed": {
 			NbtMapBuilder builder = NbtMap.builder();
 			builder.putString("id", "Bed");

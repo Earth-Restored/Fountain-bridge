@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 
 public class MuddyPigBedrockEntityInstance extends PigBedrockEntityInstance {
-	public boolean muddy = false;
+	public boolean muddy = true;
 
 	@Override
 	protected void getEntityData(@NotNull Map<EntityDataType<?>, ?> entityData) {

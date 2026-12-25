@@ -26,6 +26,10 @@ import org.geysermc.mcprotocollib.protocol.data.game.setting.SkinPart;
 import org.geysermc.mcprotocollib.protocol.packet.common.serverbound.ServerboundClientInformationPacket;
 import org.geysermc.mcprotocollib.protocol.packet.common.serverbound.ServerboundCustomPayloadPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundLoginPacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoRemovePacket;
+import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundPlayerInfoUpdatePacket;
+import org.geysermc.mcprotocollib.protocol.data.game.PlayerListEntry;
+import org.geysermc.mcprotocollib.protocol.data.game.entity.type.EntityType;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.entity.ClientboundTakeItemEntityPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.inventory.ClientboundContainerSetContentPacket;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.inventory.ClientboundContainerSetSlotPacket;
@@ -72,6 +76,8 @@ import org.cloudburstmc.protocol.bedrock.packet.GenoaBannerMessagePacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectIdPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectStartPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaGameplaySettingsPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaGuestPlayerJoinRequestPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaGuestPlayerJoinResponsePacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaInventoryDataPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaItemAwardedNotificationPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaItemParticlePacket;
@@ -103,12 +109,16 @@ import micheal65536.fountain.utils.ItemTranslator;
 import micheal65536.fountain.utils.entities.ItemJavaEntityInstance;
 import micheal65536.fountain.utils.entities.LocalPlayerJavaEntityInstance;
 import micheal65536.fountain.utils.entities.PersonaMobBedrockEntityInstance;
+import micheal65536.fountain.utils.entities.RemotePlayerBedrockEntityInstance;
+import micheal65536.fountain.utils.entities.RemotePlayerJavaEntityInstance;
+import micheal65536.fountain.utils.LoginUtils;
 import net.kyori.adventure.key.Key;
 
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Consumer;
@@ -135,6 +145,7 @@ public final class PlayerSession {
 
 	private final TcpClientSession java;
 	private final HashMap<Integer, String> javaBiomes = new HashMap<>();
+	private final HashMap<java.util.UUID, String> remotePlayerNames = new HashMap<>();
 	private LocalPlayerJavaEntityInstance javaPlayerEntityInstance;
 
 	private final PlayerConnectorPluginWrapper playerConnectorPluginWrapper;
@@ -311,16 +322,18 @@ public final class PlayerSession {
 			for (DisconnectResponse.ChestRewardItem chestItem : response.adventureChestRewards) {
 				packet.getBlockDropRewards().add(new GenoaBlockDropReward(chestItem.itemUuid(), chestItem.count()));
 			}
-			packet.setSInt1(response.adventureChestRarity);
+			packet.setAdventureChestRarity(response.adventureChestRarity);
 			packet.getRewardedTokens().addAll(response.rewardedTokens);
 			packet.getBrokenBlocks().addAll(response.brokenBlocks);
 			packet.setHasDied(hasDied || response.hasDied);
+			packet.setMobsKilledXp(response.mobsKilledXp);
+			packet.setBoostBonusXp(response.boostBonusXp);
 		} else {
-			packet.setSInt1(6);
+			packet.setAdventureChestRarity(6);
 			packet.setHasDied(hasDied);
+			packet.setMobsKilledXp(0);
+			packet.setBoostBonusXp(0);
 		}
-		packet.setPlayerRuntimeId(0);
-		packet.setUInt2(0);
 		return packet;
 	}
 
@@ -378,7 +391,23 @@ public final class PlayerSession {
 		ByteBuf buf = Unpooled.wrappedBuffer(data);
 		try {
 			boolean multiplePlayersOnline = buf.readBoolean();
-			long ownerRuntimeId = multiplePlayersOnline ? buf.readLong() : (this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.bedrockEntityInstance != null ? this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId() : 0L);
+			long localBedrockId = this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.bedrockEntityInstance != null
+					? this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId()
+					: 0L;
+			long ownerRuntimeId = localBedrockId;
+			if (multiplePlayersOnline) {
+				long javaOwnerId = buf.readLong();
+				if (this.javaPlayerEntityInstance != null && this.javaPlayerEntityInstance.getInstanceId() == (int) javaOwnerId) {
+					ownerRuntimeId = localBedrockId;
+				} else {
+					EntityManager.JavaEntityInstance ownerEntity = this.entityManager.getJavaEntity((int) javaOwnerId);
+					if (ownerEntity instanceof micheal65536.fountain.utils.entities.BaseJavaEntityInstanceWithSingleBedrockEntityInstance<?> single && single.getBedrockEntityInstance() != null) {
+						ownerRuntimeId = single.getBedrockEntityInstance().getInstanceId();
+					} else {
+						ownerRuntimeId = localBedrockId;
+					}
+				}
+			}
 			GenoaGameplaySettingsPacket packet = new GenoaGameplaySettingsPacket();
 			packet.setMultiplePlayersOnline(multiplePlayersOnline);
 			packet.setOwnerRuntimeId(ownerRuntimeId);
@@ -387,6 +416,64 @@ public final class PlayerSession {
 			LogManager.getLogger().warn("Failed to decode solace:multiplayer_update payload", e);
 		} finally {
 			buf.release();
+		}
+	}
+
+	public void onJavaGuestJoinRequest(byte[] data) {
+		ByteBuf buf = Unpooled.wrappedBuffer(data);
+		try {
+			MinecraftCodecHelper helper = (MinecraftCodecHelper) this.java.getCodecHelper();
+			String guestPlayerId = helper.readString(buf);
+			String guestName = helper.readString(buf);
+			LoginUtils.LoginInfo info = SessionsManager.getActiveLoginInfo(guestPlayerId);
+			if (info != null) {
+				guestName = info.username;
+			}
+			GenoaGuestPlayerJoinRequestPacket packet = new GenoaGuestPlayerJoinRequestPacket();
+			packet.setGuestPlayerId(guestPlayerId);
+			packet.setHasGuestName(guestName != null && !guestName.isEmpty());
+			packet.setGuestName(guestName != null ? guestName : "");
+			this.sendBedrockPacket(packet);
+		} catch (Exception e) {
+			LogManager.getLogger().warn("Failed to decode solace:guest_join_request payload", e);
+		} finally {
+			buf.release();
+		}
+	}
+
+	public void onGenoaGuestJoinResponse(@NotNull GenoaGuestPlayerJoinResponsePacket packet) {
+		String guestPlayerId = packet.getGuestPlayerId() != null ? packet.getGuestPlayerId() : "";
+		boolean allowed = packet.isAllowed();
+		ByteBuf byteBuf = ByteBufAllocator.DEFAULT.buffer();
+		try {
+			MinecraftCodecHelper helper = (MinecraftCodecHelper) this.java.getCodecHelper();
+			helper.writeString(byteBuf, guestPlayerId);
+			byteBuf.writeBoolean(allowed);
+			byte[] data = new byte[byteBuf.readableBytes()];
+			byteBuf.readBytes(data);
+			this.sendJavaPacket(new ServerboundCustomPayloadPacket(Key.key("solace", "guest_join_response"), data));
+		} finally {
+			byteBuf.release();
+		}
+	}
+
+	public void onJavaPlayerInfoUpdate(@NotNull ClientboundPlayerInfoUpdatePacket packet) {
+		if (packet.getEntries() == null) {
+			return;
+		}
+		for (PlayerListEntry entry : packet.getEntries()) {
+			if (entry != null && entry.getProfileId() != null && entry.getProfile() != null && entry.getProfile().getName() != null) {
+				this.remotePlayerNames.put(entry.getProfileId(), entry.getProfile().getName());
+			}
+		}
+	}
+
+	public void onJavaPlayerInfoRemove(@NotNull ClientboundPlayerInfoRemovePacket packet) {
+		if (packet.getProfileIds() == null) {
+			return;
+		}
+		for (java.util.UUID id : packet.getProfileIds()) {
+			this.remotePlayerNames.remove(id);
 		}
 	}
 
@@ -406,8 +493,7 @@ public final class PlayerSession {
 		this.sendBedrockPacket(playStatusPacket);
 
 		StartGamePacket startGamePacket = new StartGamePacket();
-		// startGamePacket.getGamerules().add(new GameRuleData<>("dodaylightcycle",
-		// false));
+		startGamePacket.getGamerules().add(new GameRuleData<>("dodaylightcycle", false));
 		startGamePacket.setUniqueEntityId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
 		startGamePacket.setRuntimeEntityId(this.javaPlayerEntityInstance.bedrockEntityInstance.getInstanceId());
 		startGamePacket.setPlayerGameType(GameType.valueOf(clientboundLoginPacket.getCommonPlayerSpawnInfo().getGameMode().name()));
@@ -420,9 +506,7 @@ public final class PlayerSession {
 		startGamePacket.setDifficulty(1);
 		startGamePacket.setDefaultSpawn(Vector3i.ZERO);
 		startGamePacket.setAchievementsDisabled(true);
-		// startGamePacket.setDayCycleStopTime(6000); // TODO: set according to
-		// buildplate day/night mode
-		startGamePacket.setDayCycleStopTime(0);
+		startGamePacket.setDayCycleStopTime(6000);
 		startGamePacket.setEduEditionOffers(0);
 		startGamePacket.setEduFeaturesEnabled(false);
 		startGamePacket.setRainLevel(0.0f);
@@ -573,7 +657,25 @@ public final class PlayerSession {
 
 	public void onJavaEntityAdd(@NotNull ClientboundAddEntityCustomPacket clientboundAddEntityPacket) {
 		EntityManager.JavaEntityInstance entityInstance;
-		if (clientboundAddEntityPacket.getType() != null) {
+		if (clientboundAddEntityPacket.getType() == EntityType.PLAYER) {
+			if (this.javaPlayerEntityInstance != null && clientboundAddEntityPacket.getEntityId() == this.javaPlayerEntityInstance.getInstanceId()) {
+				return;
+			}
+			UUID playerUuid = clientboundAddEntityPacket.getUuid();
+			String javaName = playerUuid != null ? this.remotePlayerNames.get(playerUuid) : null;
+			LoginUtils.LoginInfo info = null;
+			if (javaName != null) {
+				info = SessionsManager.getActiveLoginInfo(javaName);
+			}
+			if (info == null && playerUuid != null) {
+				info = SessionsManager.getActiveLoginInfo(playerUuid.toString());
+			}
+			UUID bedrockUuid = playerUuid != null ? playerUuid : UUID.randomUUID();
+			String username = info != null ? info.username : (javaName != null ? javaName : "Player");
+			String xuid = info != null ? info.xuid : "";
+			org.cloudburstmc.protocol.bedrock.data.skin.SerializedSkin skin = info != null ? info.skin : LoginUtils.createDefaultSkin();
+			entityInstance = new RemotePlayerJavaEntityInstance(new RemotePlayerBedrockEntityInstance(bedrockUuid, username, xuid, skin));
+		} else if (clientboundAddEntityPacket.getType() != null) {
 			entityInstance = EntityTranslator.createEntityInstance(clientboundAddEntityPacket.getType(), clientboundAddEntityPacket.getData(), this.fabricRegistryManager);
 			if (entityInstance == null) {
 				LogManager.getLogger().warn("Ignoring Java entity with type {}", clientboundAddEntityPacket.getType().name());

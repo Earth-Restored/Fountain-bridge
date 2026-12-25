@@ -499,6 +499,9 @@
           "name": "minecraft:adventure_chest",
           "state": {
             "facing_direction": 2
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -508,6 +511,9 @@
           "name": "minecraft:adventure_chest",
           "state": {
             "facing_direction": 3
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -517,6 +523,9 @@
           "name": "minecraft:adventure_chest",
           "state": {
             "facing_direction": 4
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -526,6 +535,9 @@
           "name": "minecraft:adventure_chest",
           "state": {
             "facing_direction": 5
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       }
@@ -540,6 +552,9 @@
           "name": "minecraft:adventure_chest_common",
           "state": {
             "facing_direction": 2
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -549,6 +564,9 @@
           "name": "minecraft:adventure_chest_common",
           "state": {
             "facing_direction": 3
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -558,6 +576,9 @@
           "name": "minecraft:adventure_chest_common",
           "state": {
             "facing_direction": 4
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -567,6 +588,9 @@
           "name": "minecraft:adventure_chest_common",
           "state": {
             "facing_direction": 5
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       }
@@ -581,6 +605,9 @@
           "name": "minecraft:adventure_chest_uncommon",
           "state": {
             "facing_direction": 2
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -590,6 +617,9 @@
           "name": "minecraft:adventure_chest_uncommon",
           "state": {
             "facing_direction": 3
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -599,6 +629,9 @@
           "name": "minecraft:adventure_chest_uncommon",
           "state": {
             "facing_direction": 4
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -608,6 +641,9 @@
           "name": "minecraft:adventure_chest_uncommon",
           "state": {
             "facing_direction": 5
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       }
@@ -622,6 +658,9 @@
           "name": "minecraft:adventure_chest_rare",
           "state": {
             "facing_direction": 2
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -631,6 +670,9 @@
           "name": "minecraft:adventure_chest_rare",
           "state": {
             "facing_direction": 3
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -640,6 +682,9 @@
           "name": "minecraft:adventure_chest_rare",
           "state": {
             "facing_direction": 4
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -649,6 +694,9 @@
           "name": "minecraft:adventure_chest_rare",
           "state": {
             "facing_direction": 5
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       }
@@ -663,6 +711,9 @@
           "name": "minecraft:adventure_chest_epic",
           "state": {
             "facing_direction": 2
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -672,6 +723,9 @@
           "name": "minecraft:adventure_chest_epic",
           "state": {
             "facing_direction": 3
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -681,6 +735,9 @@
           "name": "minecraft:adventure_chest_epic",
           "state": {
             "facing_direction": 4
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -690,6 +747,9 @@
           "name": "minecraft:adventure_chest_epic",
           "state": {
             "facing_direction": 5
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       }
@@ -704,6 +764,9 @@
           "name": "minecraft:adventure_chest_legendary",
           "state": {
             "facing_direction": 2
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -713,6 +776,9 @@
           "name": "minecraft:adventure_chest_legendary",
           "state": {
             "facing_direction": 3
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -722,6 +788,9 @@
           "name": "minecraft:adventure_chest_legendary",
           "state": {
             "facing_direction": 4
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       },
@@ -731,6 +800,9 @@
           "name": "minecraft:adventure_chest_legendary",
           "state": {
             "facing_direction": 5
+          },
+          "block_entity": {
+            "type": "adventure_chest"
           }
         }
       }
