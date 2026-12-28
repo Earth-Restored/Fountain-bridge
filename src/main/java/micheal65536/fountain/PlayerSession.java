@@ -75,6 +75,7 @@ import org.cloudburstmc.protocol.bedrock.packet.GameRulesChangedPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaBannerMessagePacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectIdPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaDisconnectStartPacket;
+import org.cloudburstmc.protocol.bedrock.packet.GenoaEventFlatbufferPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaGameplaySettingsPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaGuestPlayerJoinRequestPacket;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaGuestPlayerJoinResponsePacket;
@@ -115,6 +116,9 @@ import micheal65536.fountain.utils.LoginUtils;
 import net.kyori.adventure.key.Key;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -270,7 +274,8 @@ public final class PlayerSession {
 		DisconnectResponse disconnectResponse = this.callConnectorDisconnectedOnce();
 
 		if (this.bedrock.isConnected()) {
-			this.sendBedrockPacketImmediately(this.buildDisconnectIdPacket(disconnectResponse, hasDied || (disconnectResponse != null && disconnectResponse.hasDied)));
+			GenoaDisconnectIdPacket disconnectIdPacket = this.buildDisconnectIdPacket(disconnectResponse, hasDied || (disconnectResponse != null && disconnectResponse.hasDied));
+			this.sendBedrockPacketImmediately(disconnectIdPacket);
 
 			try {
 				this.bedrock.getPeer().getChannel().eventLoop().schedule(() -> {
@@ -342,12 +347,13 @@ public final class PlayerSession {
 			packet.setAdventureChestRarity(response.adventureChestRarity);
 			packet.getRewardedTokens().addAll(response.rewardedTokens);
 			packet.getBrokenBlocks().addAll(response.brokenBlocks);
-			packet.setHasDied(hasDied || response.hasDied);
+			// true = exited cleanly / completed, false = premature exit or died.
+			packet.setHasDied(!(hasDied || response.hasDied));
 			packet.setMobsKilledXp(response.mobsKilledXp);
 			packet.setBoostBonusXp(response.boostBonusXp);
 		} else {
 			packet.setAdventureChestRarity(6);
-			packet.setHasDied(hasDied);
+			packet.setHasDied(!hasDied);
 			packet.setMobsKilledXp(0);
 			packet.setBoostBonusXp(0);
 		}
@@ -827,7 +833,56 @@ public final class PlayerSession {
 		}
 	}
 
+	@NotNull
+	public static GenoaEventFlatbufferPacket buildCatalogEventPacket(int eventType, @NotNull String catalogUuid) {
+		byte[] uuidBytes = catalogUuid.getBytes(StandardCharsets.UTF_8);
+		int payloadLen = 44 + uuidBytes.length + 1;
+		ByteBuffer buf = ByteBuffer.allocate(13 + payloadLen).order(ByteOrder.LITTLE_ENDIAN);
+		// GenoaEventFlatbuffer frame header (13 bytes)
+		buf.put((byte) 0);        // magic
+		buf.putInt(eventType);    // 0 = BlockDestroyed, 2 = ItemConsumed, 8 = MobKilled
+		buf.putInt(payloadLen);   // flatbuffer payload length
+		buf.putShort((short) 1);  // versionMajor = 1
+		buf.putShort((short) 0);  // versionMinor = 0
+		// FlatBuffer payload (p = 0)
+		buf.putInt(16);           // p+0: root table offset -> p+16
+		// vtable_root at p+4 (12 bytes incl. 2-byte alignment pad)
+		buf.putShort((short) 10); // p+4: vtable_size
+		buf.putShort((short) 8);  // p+6: table_size
+		buf.putShort((short) 0);  // p+8: field 0 absent
+		buf.putShort((short) 0);  // p+10: field 1 absent
+		buf.putShort((short) 4);  // p+12: field 2 at root+4
+		buf.putShort((short) 0);  // p+14: alignment padding
+		// root_table at p+16 (8 bytes)
+		buf.putInt(12);           // p+16: soffset to vtable_root (16 - 12 = 4)
+		buf.putInt(12);           // p+20: uoffset to sub_table (20 + 12 = 32)
+		// vtable_sub at p+24 (8 bytes)
+		buf.putShort((short) 8);  // p+24: vtable_size
+		buf.putShort((short) 8);  // p+26: table_size
+		buf.putShort((short) 0);  // p+28: field 0 absent
+		buf.putShort((short) 4);  // p+30: field 1 (catalog UUID string) at sub+4
+		// sub_table at p+32 (8 bytes)
+		buf.putInt(8);            // p+32: soffset to vtable_sub (32 - 8 = 24)
+		buf.putInt(4);            // p+36: uoffset to string (36 + 4 = 40)
+		// FlatBuffer string at p+40
+		buf.putInt(uuidBytes.length);
+		buf.put(uuidBytes);
+		buf.put((byte) 0);
+
+		GenoaEventFlatbufferPacket eventPacket = new GenoaEventFlatbufferPacket();
+		eventPacket.setData(buf.array());
+		return eventPacket;
+	}
+
 	public void onJavaEntityEvent(int javaEntityInstanceId, @NotNull EntityEvent entityEvent) {
+		if (javaEntityInstanceId == this.javaPlayerEntityInstance.getInstanceId() && entityEvent == EntityEvent.PLAYER_FINISH_USING_ITEM) {
+			String itemUuid = this.inventoryManager.getHotbarItemUuid(this.bedrockSelectedHotbarSlot);
+			if (itemUuid != null) {
+				this.sendBedrockPacket(buildCatalogEventPacket(2, itemUuid));
+				LogManager.getLogger().debug("Sent ItemConsumedEvent flatbuffer for {}", itemUuid);
+			}
+			return;
+		}
 		EntityManager.JavaEntityInstance entityInstance = this.entityManager.getJavaEntity(javaEntityInstanceId);
 		if (entityInstance != null) {
 			if (!entityInstance.handleEvent(entityEvent)) {
@@ -959,6 +1014,7 @@ public final class PlayerSession {
 				this.sendJavaPacket(serverboundUseItemPacket);
 			} else if (packet.getActionType() == 2) // dig
 			{
+				this.chunkManager.onPlayerStartBreaking(packet.getBlockPosition());
 				ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(PlayerAction.START_DIGGING, packet.getBlockPosition(), Direction.VALUES[packet.getBlockFace()], 0);
 				this.sendJavaPacket(serverboundPlayerActionPacket);
 			}
@@ -979,6 +1035,7 @@ public final class PlayerSession {
 	}
 
 	public void playerBreakBlock(@NotNull Vector3i position, int face) {
+		this.chunkManager.onPlayerStartBreaking(position);
 		ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(PlayerAction.START_DIGGING, position, Direction.VALUES[face], 0);
 		this.sendJavaPacket(serverboundPlayerActionPacket);
 	}

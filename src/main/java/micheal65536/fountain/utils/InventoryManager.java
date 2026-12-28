@@ -9,6 +9,7 @@ import org.apache.logging.log4j.LogManager;
 import org.cloudburstmc.protocol.bedrock.packet.GenoaInventoryDataPacket;
 import org.cloudburstmc.protocol.bedrock.packet.InventoryContentPacket;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import micheal65536.fountain.PlayerSession;
 import micheal65536.fountain.connector.PlayerConnectorPluginWrapper;
@@ -57,6 +58,15 @@ public class InventoryManager {
 			GenoaInventoryHelper.Inventory inventory = this.genoaInventoryHelper.getInventoryFromConnectorPlugin();
 			this.sendInitialSetHotbarRequest(inventory.hotbar);
 		}
+	}
+
+	@Nullable
+	public String getHotbarItemUuid(int slot) {
+		if (slot < 0 || slot >= this.currentServerHotbar.length) {
+			return null;
+		}
+		GenoaInventoryHelper.Item item = this.currentServerHotbar[slot];
+		return item != null ? item.uuid : null;
 	}
 
 	public void syncInventoryFromServer() {

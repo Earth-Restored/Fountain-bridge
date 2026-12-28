@@ -1,5 +1,6 @@
 package micheal65536.fountain.utils.entities;
 
+import org.apache.logging.log4j.LogManager;
 import org.cloudburstmc.protocol.bedrock.data.entity.EntityEventType;
 import org.cloudburstmc.protocol.bedrock.packet.AnimatePacket;
 import org.geysermc.mcprotocollib.protocol.data.game.entity.EntityEvent;
@@ -9,6 +10,10 @@ import org.geysermc.mcprotocollib.protocol.data.game.entity.metadata.EntityMetad
 import org.geysermc.mcprotocollib.protocol.data.game.entity.metadata.MetadataType;
 import org.geysermc.mcprotocollib.protocol.data.game.entity.player.Animation;
 import org.jetbrains.annotations.NotNull;
+
+import micheal65536.fountain.PlayerSession;
+import micheal65536.fountain.registry.EarthEntitiesRegistry;
+import micheal65536.fountain.registry.EarthItemCatalog;
 
 public class LivingJavaEntityInstance<T extends LivingBedrockEntityInstance> extends BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T> {
 	public LivingJavaEntityInstance(@NotNull String bedrockEntityIdentifier, @NotNull T bedrockEntityInstance) {
@@ -52,6 +57,15 @@ public class LivingJavaEntityInstance<T extends LivingBedrockEntityInstance> ext
 		switch (entityEvent) {
 		case LIVING_DEATH -> {
 			this.bedrockEntityInstance.sendEvent(EntityEventType.DEATH);
+			String entityId = this.getBedrockEntityIdentifier();
+			Integer rid = EarthEntitiesRegistry.getRid(entityId);
+			if (rid != null) {
+				String catalogUuid = EarthItemCatalog.getUUID("minecraft:spawn_egg", rid);
+				if (catalogUuid != null) {
+					this.sendBedrockPacket(PlayerSession.buildCatalogEventPacket(8, catalogUuid));
+					LogManager.getLogger().debug("Sent MobKilledEvent flatbuffer for {} (rid={}, uuid={})", entityId, rid, catalogUuid);
+				}
+			}
 			return true;
 		}
 		case MAKE_POOF_PARTICLES -> {

@@ -3,13 +3,16 @@ package micheal65536.fountain.registry;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import micheal65536.fountain.DataFile;
 
+import java.util.HashMap;
 import java.util.LinkedList;
 
 public class EarthEntitiesRegistry {
 	private static final LinkedList<EntityInfo> entities = new LinkedList<>();
+	private static final HashMap<String, Integer> idToRidMap = new HashMap<>();
 
 	static {
 		DataFile.load("registry/entities.json", root -> {
@@ -17,6 +20,7 @@ public class EarthEntitiesRegistry {
 				JsonObject object = element.getAsJsonObject();
 				EntityInfo entityInfo = new EntityInfo(object.get("id").getAsString(), object.get("bid").getAsString(), object.get("rid").getAsInt(), object.get("summonable").getAsBoolean(), object.get("hasSpawnEgg").getAsBoolean());
 				entities.add(entityInfo);
+				idToRidMap.put(entityInfo.id, entityInfo.rid);
 			}
 		});
 	}
@@ -24,6 +28,11 @@ public class EarthEntitiesRegistry {
 	@NotNull
 	public static EntityInfo[] getEntities() {
 		return entities.toArray(EntityInfo[]::new);
+	}
+
+	@Nullable
+	public static Integer getRid(@NotNull String id) {
+		return idToRidMap.get(id);
 	}
 
 	public static final class EntityInfo {

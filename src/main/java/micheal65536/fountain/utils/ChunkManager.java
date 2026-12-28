@@ -59,6 +59,8 @@ public class ChunkManager {
 
 	private final int chunkRadius;
 	private final Chunk[][] chunks;
+	@Nullable
+	private Vector3i lastBreakingBlockPosition = null;
 
 	public ChunkManager(int chunkRadius, @NotNull PlayerSession playerSession, @NotNull FabricRegistryManager fabricRegistryManager) {
 		this.playerSession = playerSession;
@@ -301,6 +303,10 @@ public class ChunkManager {
 		this.sendFullChunk(chunkX, chunkZ);
 	}
 
+	public void onPlayerStartBreaking(@NotNull Vector3i position) {
+		this.lastBreakingBlockPosition = position;
+	}
+
 	public void onJavaBlockUpdate(@NotNull BlockChangeEntry blockChangeEntry) {
 		Vector3i position = blockChangeEntry.getPosition();
 		if (this.isOutOfBounds(position.getX(), position.getY(), position.getZ())) {
@@ -318,10 +324,16 @@ public class ChunkManager {
 			LogManager.getLogger().warn("Block update contained block with no mapping {}", JavaBlocks.getName(blockChangeEntry.getBlock(), this.fabricRegistryManager));
 		}
 
+		int oldBlockId = chunk.getBlock(blockX, blockY, blockZ, 0);
+		int newBlockId = bedrockMapping != null ? bedrockMapping.id : REPLACEMENT_BLOCK;
 		boolean bedrockChanged = false;
-		if (chunk.setBlock(blockX, blockY, blockZ, 0, bedrockMapping != null ? bedrockMapping.id : REPLACEMENT_BLOCK)) {
+		if (chunk.setBlock(blockX, blockY, blockZ, 0, newBlockId)) {
 			bedrockChanged = true;
 			this.sendBlockUpdate(position, 0, chunk.getBlock(blockX, blockY, blockZ, 0));
+			if (oldBlockId != BedrockBlocks.AIR && newBlockId == BedrockBlocks.AIR && position.equals(this.lastBreakingBlockPosition)) {
+				this.lastBreakingBlockPosition = null;
+				this.sendBlockDestroyedEvent(oldBlockId);
+			}
 		}
 
 		if (chunk.setBlock(blockX, blockY, blockZ, 1, bedrockMapping != null && bedrockMapping.waterlogged ? BedrockBlocks.WATER : BedrockBlocks.AIR)) {
@@ -354,6 +366,9 @@ public class ChunkManager {
 
 		BlockBreakStage stage = packet.getStage();
 		boolean isReset = stage == null || stage == BlockBreakStage.RESET;
+		if (!isReset) {
+			this.lastBreakingBlockPosition = position;
+		}
 		String blockName = BedrockBlocks.getName(blockId);
 		int breakingHealth = blockName != null ? EarthItemCatalog.getBlockBreakingHealth(blockName) : 1;
 		float progress = isReset ? 0.0f : Math.min((stage.ordinal() + 1) / 10.0f, 0.95f);
@@ -369,6 +384,21 @@ public class ChunkManager {
 		genoaUpdateBlockPacket.setBlockDamage(damage);
 		genoaUpdateBlockPacket.setBlockDamageFlag(!isReset);
 		this.playerSession.sendBedrockPacket(genoaUpdateBlockPacket);
+	}
+
+	private void sendBlockDestroyedEvent(int oldBlockId) {
+		String blockName = BedrockBlocks.getName(oldBlockId);
+		if (blockName == null) {
+			return;
+		}
+		String catalogUuid = EarthItemCatalog.getUUID(blockName, 0);
+		if (catalogUuid == null) {
+			LogManager.getLogger().debug("No catalog UUID for destroyed block {}", blockName);
+			return;
+		}
+
+		this.playerSession.sendBedrockPacket(PlayerSession.buildCatalogEventPacket(0, catalogUuid));
+		LogManager.getLogger().debug("Sent BlockDestroyedEvent flatbuffer for {} ({})", blockName, catalogUuid);
 	}
 
 	public void onJavaBlockEntityUpdate(@NotNull ClientboundBlockEntityDataPacket clientboundBlockEntityDataPacket) {

@@ -18,6 +18,11 @@ public class BaseJavaEntityInstanceWithSingleBedrockEntityInstance<T extends Bas
 	protected final T bedrockEntityInstance;
 
 	@NotNull
+	public String getBedrockEntityIdentifier() {
+		return this.bedrockEntityIdentifier;
+	}
+
+	@NotNull
 	public T getBedrockEntityInstance() {
 		return this.bedrockEntityInstance;
 	}
