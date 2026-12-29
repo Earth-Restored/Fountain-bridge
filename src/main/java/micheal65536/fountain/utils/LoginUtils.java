@@ -25,6 +25,7 @@ public class LoginUtils {
 		String uuid = null;
 		String username = null;
 		String xuid = "";
+		String joinCode = "";
 		SerializedSkin skin = createDefaultSkin();
 
 		String extra = loginPacket.getExtra();
@@ -47,6 +48,10 @@ public class LoginUtils {
 
 			uuid = obj.get("PlatformOnlineId").getAsString().toLowerCase(Locale.ROOT);
 			username = obj.get("ThirdPartyName").getAsString();
+			if (obj.has("GenoaConnectionData") && obj.get("GenoaConnectionData").isJsonObject()) {
+				JsonObject genoaConnectionData = obj.getAsJsonObject("GenoaConnectionData");
+				joinCode = getStringOr(genoaConnectionData, "session_id", "");
+			}
 			skin = parseSkin(obj);
 		} catch (JsonParseException | UnsupportedOperationException | IllegalStateException | NullPointerException exception) {
 			return null;
@@ -76,7 +81,7 @@ public class LoginUtils {
 			// keep empty xuid
 		}
 
-		return new LoginInfo(uuid, username, xuid, skin);
+		return new LoginInfo(uuid, username, xuid, joinCode, skin);
 	}
 
 	@NotNull
@@ -193,12 +198,15 @@ public class LoginUtils {
 		@NotNull
 		public final String xuid;
 		@NotNull
+		public final String joinCode;
+		@NotNull
 		public final SerializedSkin skin;
 
-		private LoginInfo(@NotNull String uuid, @NotNull String username, @NotNull String xuid, @NotNull SerializedSkin skin) {
+		private LoginInfo(@NotNull String uuid, @NotNull String username, @NotNull String xuid, @NotNull String joinCode, @NotNull SerializedSkin skin) {
 			this.uuid = uuid;
 			this.username = username;
 			this.xuid = xuid;
+			this.joinCode = joinCode;
 			this.skin = skin;
 		}
 	}

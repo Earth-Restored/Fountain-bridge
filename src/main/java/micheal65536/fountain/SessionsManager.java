@@ -119,7 +119,7 @@ public class SessionsManager {
 			return;
 		}
 		try {
-			boolean accepted = this.connectorPlugin.onPlayerConnected(new PlayerLoginInfo(loginInfo.uuid));
+			boolean accepted = this.connectorPlugin.onPlayerConnected(new PlayerLoginInfo(loginInfo.uuid, loginInfo.joinCode));
 			if (!accepted) {
 				LogManager.getLogger().warn("Connector plugin rejected player login for {} {}", loginInfo.username, loginInfo.uuid);
 				this.disconnectPending(loginBedrockPacketHandler);
