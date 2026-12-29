@@ -25,9 +25,13 @@ import org.cloudburstmc.protocol.bedrock.BedrockServerSession;
 import org.cloudburstmc.protocol.bedrock.codec.v425_genoa.Bedrock_v425_Genoa;
 import org.cloudburstmc.protocol.bedrock.packet.BedrockPacket;
 import org.cloudburstmc.protocol.bedrock.packet.BedrockPacketHandler;
+import org.cloudburstmc.protocol.bedrock.packet.ClientToServerHandshakePacket;
 import org.cloudburstmc.protocol.bedrock.packet.LoginPacket;
+import org.cloudburstmc.protocol.bedrock.packet.ServerToClientHandshakePacket;
+import org.cloudburstmc.protocol.bedrock.util.EncryptionUtils;
 import org.cloudburstmc.protocol.common.PacketSignal;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import io.netty.buffer.ByteBuf;
 
@@ -41,7 +45,10 @@ import java.io.UncheckedIOException;
 import java.lang.reflect.Field;
 import java.security.GeneralSecurityException;
 import java.security.KeyFactory;
+import java.security.KeyPair;
+import java.security.interfaces.ECPublicKey;
 import java.security.spec.X509EncodedKeySpec;
+import javax.crypto.SecretKey;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -65,6 +72,8 @@ public class SessionsManager {
 	private final int serverPort;
 	private final ConnectorPlugin connectorPlugin;
 	private final boolean useUUIDAsUsername;
+	@Nullable
+	private final ECPublicKey authPublicKey;
 
 	private final ReentrantLock lock = new ReentrantLock(true);
 
@@ -74,10 +83,15 @@ public class SessionsManager {
 	private final HashSet<ClosedSessionBedrockPacketHandler> closedSessions = new HashSet<>();
 
 	public SessionsManager(@NotNull String serverAddress, int serverPort, @NotNull ConnectorPlugin connectorPlugin, boolean useUUIDAsUsername) {
+		this(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername, null);
+	}
+
+	public SessionsManager(@NotNull String serverAddress, int serverPort, @NotNull ConnectorPlugin connectorPlugin, boolean useUUIDAsUsername, @Nullable ECPublicKey authPublicKey) {
 		this.serverAddress = serverAddress;
 		this.serverPort = serverPort;
 		this.connectorPlugin = connectorPlugin;
 		this.useUUIDAsUsername = useUUIDAsUsername;
+		this.authPublicKey = authPublicKey;
 	}
 
 	public void newClientConnection(@NotNull BedrockServerSession bedrockServerSession) {
@@ -105,17 +119,62 @@ public class SessionsManager {
 	private void handleLogin(@NotNull LoginBedrockPacketHandler loginBedrockPacketHandler, @NotNull LoginPacket loginPacket) {
 		this.lock.lock();
 
-		LoginUtils.LoginInfo loginInfo = LoginUtils.getLoginInfo(loginPacket);
+		LoginUtils.LoginInfo loginInfo = LoginUtils.getLoginInfo(loginPacket, this.authPublicKey);
 		if (loginInfo == null) {
-			LogManager.getLogger().warn("Could not get login info from login packet");
+			LogManager.getLogger().warn("Could not verify login info from login packet");
 			this.disconnectPending(loginBedrockPacketHandler);
 			this.lock.unlock();
 			return;
 		}
+		if (this.authPublicKey != null) {
+			if (loginInfo.clientPublicKey == null) {
+				LogManager.getLogger().warn("Verified login info missing client public key");
+				this.disconnectPending(loginBedrockPacketHandler);
+				this.lock.unlock();
+				return;
+			}
+			try {
+				KeyPair serverKeyPair = EncryptionUtils.createKeyPair();
+				byte[] salt = EncryptionUtils.generateRandomToken();
+				SecretKey secretKey = EncryptionUtils.getSecretKey(serverKeyPair.getPrivate(), loginInfo.clientPublicKey, salt);
+				String handshakeJwt = EncryptionUtils.createHandshakeJwt(serverKeyPair, salt);
+
+				loginBedrockPacketHandler.pendingLoginInfo = loginInfo;
+
+				ServerToClientHandshakePacket handshakePacket = new ServerToClientHandshakePacket();
+				handshakePacket.setJwt(handshakeJwt);
+				loginBedrockPacketHandler.bedrockServerSession.sendPacketImmediately(handshakePacket);
+				loginBedrockPacketHandler.bedrockServerSession.enableEncryption(secretKey);
+			} catch (Exception exception) {
+				LogManager.getLogger().warn("Failed to initiate Bedrock encryption handshake for {} {}", loginInfo.username, loginInfo.uuid, exception);
+				this.disconnectPending(loginBedrockPacketHandler);
+			}
+			this.lock.unlock();
+			return;
+		}
+
+		this.completeLoginLocked(loginBedrockPacketHandler, loginInfo);
+		this.lock.unlock();
+	}
+
+	private void handleClientHandshake(@NotNull LoginBedrockPacketHandler loginBedrockPacketHandler) {
+		this.lock.lock();
+		LoginUtils.LoginInfo loginInfo = loginBedrockPacketHandler.pendingLoginInfo;
+		if (loginInfo == null) {
+			LogManager.getLogger().warn("Received ClientToServerHandshakePacket before LoginPacket");
+			this.disconnectPending(loginBedrockPacketHandler);
+			this.lock.unlock();
+			return;
+		}
+		loginBedrockPacketHandler.pendingLoginInfo = null;
+		this.completeLoginLocked(loginBedrockPacketHandler, loginInfo);
+		this.lock.unlock();
+	}
+
+	private void completeLoginLocked(@NotNull LoginBedrockPacketHandler loginBedrockPacketHandler, @NotNull LoginUtils.LoginInfo loginInfo) {
 		if (this.activeSessions.stream().anyMatch(activeSession -> activeSession.uuid.equals(loginInfo.uuid))) {
 			LogManager.getLogger().warn("Multiple player logins with the same UUID {} {}", loginInfo.username, loginInfo.uuid);
 			this.disconnectPending(loginBedrockPacketHandler);
-			this.lock.unlock();
 			return;
 		}
 		try {
@@ -123,13 +182,11 @@ public class SessionsManager {
 			if (!accepted) {
 				LogManager.getLogger().warn("Connector plugin rejected player login for {} {}", loginInfo.username, loginInfo.uuid);
 				this.disconnectPending(loginBedrockPacketHandler);
-				this.lock.unlock();
 				return;
 			}
 		} catch (ConnectorPlugin.ConnectorPluginException exception) {
 			LogManager.getLogger().warn("Connector plugin threw exception when handling player login for {} {}", loginInfo.username, loginInfo.uuid, exception);
 			this.disconnectPending(loginBedrockPacketHandler);
-			this.lock.unlock();
 			return;
 		}
 		this.pendingSessions.remove(loginBedrockPacketHandler);
@@ -148,8 +205,6 @@ public class SessionsManager {
 		tcpClientSession.addListener(new ServerPacketHandler(playerSession));
 		tcpClientSession.connect(true);
 		playerSession.mutex.unlock();
-
-		this.lock.unlock();
 	}
 
 	private void onSessionClosed(PlayerSession playerSession) {
@@ -274,6 +329,8 @@ public class SessionsManager {
 
 	private class LoginBedrockPacketHandler implements BedrockPacketHandler {
 		private final BedrockServerSession bedrockServerSession;
+		@Nullable
+		private LoginUtils.LoginInfo pendingLoginInfo;
 
 		public LoginBedrockPacketHandler(BedrockServerSession bedrockServerSession) {
 			this.bedrockServerSession = bedrockServerSession;
@@ -283,7 +340,14 @@ public class SessionsManager {
 		public PacketSignal handlePacket(BedrockPacket packet) {
 			LogManager.getLogger().debug("[Bedrock -> Bridge (login)] {}", packet.getClass().getSimpleName());
 			if (packet instanceof LoginPacket) {
-				SessionsManager.this.handleLogin(this, (LoginPacket) packet);
+				if (this.pendingLoginInfo != null) {
+					LogManager.getLogger().warn("Received duplicate LoginPacket during handshake");
+					SessionsManager.this.disconnectPending(this);
+				} else {
+					SessionsManager.this.handleLogin(this, (LoginPacket) packet);
+				}
+			} else if (packet instanceof ClientToServerHandshakePacket) {
+				SessionsManager.this.handleClientHandshake(this);
 			} else {
 				LogManager.getLogger().warn("Received non-login packet during login phase");
 				SessionsManager.this.disconnectPending(this);

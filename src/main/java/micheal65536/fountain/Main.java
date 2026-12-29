@@ -34,6 +34,7 @@ import micheal65536.fountain.registry.EarthEntitiesRegistry;
 import micheal65536.fountain.registry.EarthItemCatalog;
 import micheal65536.fountain.registry.JavaBlocks;
 import micheal65536.fountain.registry.JavaItems;
+import micheal65536.fountain.utils.LoginUtils;
 
 import java.io.File;
 import java.lang.reflect.Constructor;
@@ -41,6 +42,8 @@ import java.net.InetSocketAddress;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.security.GeneralSecurityException;
+import java.security.interfaces.ECPublicKey;
 import java.util.HashMap;
 import java.util.function.IntFunction;
 
@@ -116,6 +119,7 @@ public class Main {
 		options.addOption(Option.builder().option("connectorPluginClass").hasArg().argName("name").desc("Class name of the connector plugin").build());
 		options.addOption(Option.builder().option("connectorPluginArg").hasArg().argName("arg").desc("Argument for the connector plugin").build());
 		options.addOption(Option.builder().option("useUUIDAsUsername").hasArg(false).desc("Use the player UUID as the username for the Java server").build());
+		options.addOption(Option.builder().option("authPublicKey").hasArg().argName("base64").desc("Base64 SPKI ECDSA P-384 public key used to verify Bedrock login chains").build());
 		options.addOption(Option.builder().option("logLevel").hasArg().argName("level").desc("Logging level (e.g. DEBUG, INFO, WARN, ERROR)").build());
 		CommandLine commandLine;
 		int port;
@@ -125,6 +129,7 @@ public class Main {
 		String connectorPluginClassName;
 		String connectorPluginArg;
 		boolean useUUIDAsUsername;
+		ECPublicKey authPublicKey = null;
 		try {
 			commandLine = new DefaultParser().parse(options, args);
 			port = commandLine.hasOption("port") ? (int) (long) commandLine.getParsedOptionValue("port") : 19132;
@@ -134,14 +139,19 @@ public class Main {
 			connectorPluginClassName = commandLine.getOptionValue("connectorPluginClass", DefaultConnectorPlugin.class.getCanonicalName());
 			connectorPluginArg = commandLine.getOptionValue("connectorPluginArg", "");
 			useUUIDAsUsername = commandLine.hasOption("useUUIDAsUsername");
-		} catch (ParseException exception) {
+			String authPublicKeyBase64 = commandLine.getOptionValue("authPublicKey");
+			if (authPublicKeyBase64 != null && !authPublicKeyBase64.isBlank()) {
+				authPublicKey = LoginUtils.parsePublicKey(authPublicKeyBase64.trim());
+				LogManager.getLogger().info("Bedrock ECDSA P-384 chain verification and ECDH encryption enabled");
+			}
+		} catch (ParseException | GeneralSecurityException exception) {
 			LogManager.getLogger().fatal(exception);
 			System.exit(1);
 			return;
 		}
 
 		ConnectorPlugin connectorPlugin = loadConnectorPlugin(connectorPluginJarFilename, connectorPluginClassName, connectorPluginArg);
-		SessionsManager sessionsManager = new SessionsManager(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername);
+		SessionsManager sessionsManager = new SessionsManager(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername, authPublicKey);
 		Runtime.getRuntime().addShutdownHook(new Thread(() -> {
 			sessionsManager.shutdown();
 

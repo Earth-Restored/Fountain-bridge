@@ -7,21 +7,41 @@ import com.google.gson.JsonParser;
 import org.cloudburstmc.protocol.bedrock.data.skin.ImageData;
 import org.cloudburstmc.protocol.bedrock.data.skin.SerializedSkin;
 import org.cloudburstmc.protocol.bedrock.packet.LoginPacket;
+import org.cloudburstmc.protocol.bedrock.util.EncryptionUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
+import java.security.Signature;
+import java.security.interfaces.ECPublicKey;
+import java.time.Instant;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
 public class LoginUtils {
 	private static final String DEFAULT_SKIN_RESOURCE_PATCH = "{\"geometry\":{\"default\":\"geometry.humanoid.custom\"}}";
 
+	@NotNull
+	public static ECPublicKey parsePublicKey(@NotNull String base64Spki) throws GeneralSecurityException {
+		return EncryptionUtils.parseKey(base64Spki);
+	}
+
 	@Nullable
 	public static LoginInfo getLoginInfo(@NotNull LoginPacket loginPacket) {
+		return getLoginInfo(loginPacket, null);
+	}
+
+	@Nullable
+	public static LoginInfo getLoginInfo(@NotNull LoginPacket loginPacket, @Nullable ECPublicKey trustedAuthPublicKey) {
+		if (trustedAuthPublicKey != null) {
+			return getVerifiedLoginInfo(loginPacket, trustedAuthPublicKey);
+		}
+
 		String uuid = null;
 		String username = null;
 		String xuid = "";
@@ -81,7 +101,128 @@ public class LoginUtils {
 			// keep empty xuid
 		}
 
-		return new LoginInfo(uuid, username, xuid, joinCode, skin);
+		return new LoginInfo(uuid, username, xuid, joinCode, skin, null);
+	}
+
+	@Nullable
+	private static LoginInfo getVerifiedLoginInfo(@NotNull LoginPacket loginPacket, @NotNull ECPublicKey trustedAuthPublicKey) {
+		List<String> chain = loginPacket.getChain();
+		if (chain == null || chain.isEmpty()) {
+			return null;
+		}
+
+		long nowSeconds = Instant.now().getEpochSecond();
+		boolean rootTrusted = false;
+		ECPublicKey expectedKey = null;
+		String verifiedUuid = null;
+		String verifiedUsername = null;
+		String verifiedXuid = "";
+
+		try {
+			for (String chainEntry : chain) {
+				String[] parts = chainEntry.split("\\.");
+				if (parts.length != 3) {
+					return null;
+				}
+
+				JsonObject header = JsonParser.parseReader(new StringReader(new String(Base64.getUrlDecoder().decode(parts[0]), StandardCharsets.UTF_8))).getAsJsonObject();
+				JsonObject payload = JsonParser.parseReader(new StringReader(new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8))).getAsJsonObject();
+
+				if (!"ES384".equals(getStringOr(header, "alg", ""))) {
+					return null;
+				}
+
+				String x5u = getStringOr(header, "x5u", "");
+				if (x5u.isEmpty()) {
+					return null;
+				}
+				ECPublicKey headerKey = parsePublicKey(x5u);
+
+				if (expectedKey == null) {
+					if (headerKey.equals(trustedAuthPublicKey)) {
+						expectedKey = trustedAuthPublicKey;
+						rootTrusted = true;
+					} else {
+						expectedKey = headerKey;
+					}
+				} else {
+					if (!headerKey.equals(expectedKey)) {
+						return null;
+					}
+					if (headerKey.equals(trustedAuthPublicKey)) {
+						rootTrusted = true;
+					}
+				}
+
+				if (!verifyEs384Signature(parts[0] + "." + parts[1], parts[2], expectedKey)) {
+					return null;
+				}
+
+				if (payload.has("nbf") && !payload.get("nbf").isJsonNull() && nowSeconds + 60 < payload.get("nbf").getAsLong()) {
+					return null;
+				}
+				if (payload.has("exp") && !payload.get("exp").isJsonNull() && nowSeconds - 60 > payload.get("exp").getAsLong()) {
+					return null;
+				}
+
+				if (rootTrusted && payload.has("extraData") && payload.get("extraData").isJsonObject()) {
+					JsonObject extraData = payload.getAsJsonObject("extraData");
+					String identity = getStringOr(extraData, "identity", "");
+					String displayName = getStringOr(extraData, "displayName", "");
+					if (!identity.isEmpty()) {
+						verifiedUuid = identity.toLowerCase(Locale.ROOT);
+					}
+					if (!displayName.isEmpty()) {
+						verifiedUsername = displayName;
+					}
+					verifiedXuid = getStringOr(extraData, "XUID", "");
+				}
+
+				String nextKeyBase64 = getStringOr(payload, "identityPublicKey", "");
+				if (!nextKeyBase64.isEmpty()) {
+					expectedKey = parsePublicKey(nextKeyBase64);
+				}
+			}
+
+			if (!rootTrusted || expectedKey == null || verifiedUuid == null || verifiedUsername == null) {
+				return null;
+			}
+
+			String extra = loginPacket.getExtra();
+			String[] extraParts = extra.split("\\.");
+			if (extraParts.length != 3) {
+				return null;
+			}
+			JsonObject extraHeader = JsonParser.parseReader(new StringReader(new String(Base64.getUrlDecoder().decode(extraParts[0]), StandardCharsets.UTF_8))).getAsJsonObject();
+			if (!"ES384".equals(getStringOr(extraHeader, "alg", ""))) {
+				return null;
+			}
+			if (!verifyEs384Signature(extraParts[0] + "." + extraParts[1], extraParts[2], expectedKey)) {
+				return null;
+			}
+
+			JsonObject extraObj = JsonParser.parseReader(new StringReader(new String(Base64.getUrlDecoder().decode(extraParts[1]), StandardCharsets.UTF_8))).getAsJsonObject();
+			String joinCode = "";
+			if (extraObj.has("GenoaConnectionData") && extraObj.get("GenoaConnectionData").isJsonObject()) {
+				joinCode = getStringOr(extraObj.getAsJsonObject("GenoaConnectionData"), "session_id", "");
+			}
+			SerializedSkin skin = parseSkin(extraObj);
+			return new LoginInfo(verifiedUuid, verifiedUsername, verifiedXuid, joinCode, skin, expectedKey);
+		} catch (Exception exception) {
+			return null;
+		}
+	}
+
+	private static boolean verifyEs384Signature(@NotNull String signingInput, @NotNull String signatureBase64Url, @NotNull ECPublicKey publicKey) {
+		try {
+			byte[] signatureBytes = Base64.getUrlDecoder().decode(signatureBase64Url);
+			Signature verifier = Signature.getInstance("SHA384withECDSAinP1363Format");
+			verifier.initVerify(publicKey);
+			verifier.update(signingInput.getBytes(StandardCharsets.UTF_8));
+			return verifier.verify(signatureBytes);
+		} catch (Exception exception) {
+			return false;
+		}
 	}
 
 	@NotNull
@@ -201,13 +342,16 @@ public class LoginUtils {
 		public final String joinCode;
 		@NotNull
 		public final SerializedSkin skin;
+		@Nullable
+		public final ECPublicKey clientPublicKey;
 
-		private LoginInfo(@NotNull String uuid, @NotNull String username, @NotNull String xuid, @NotNull String joinCode, @NotNull SerializedSkin skin) {
+		private LoginInfo(@NotNull String uuid, @NotNull String username, @NotNull String xuid, @NotNull String joinCode, @NotNull SerializedSkin skin, @Nullable ECPublicKey clientPublicKey) {
 			this.uuid = uuid;
 			this.username = username;
 			this.xuid = xuid;
 			this.joinCode = joinCode;
 			this.skin = skin;
+			this.clientPublicKey = clientPublicKey;
 		}
 	}
 }
