@@ -72,8 +72,9 @@ public class SessionsManager {
 	private final int serverPort;
 	private final ConnectorPlugin connectorPlugin;
 	private final boolean useUUIDAsUsername;
+	private final boolean requireChainAuth;
 	@Nullable
-	private final ECPublicKey authPublicKey;
+	private ECPublicKey authPublicKey;
 
 	private final ReentrantLock lock = new ReentrantLock(true);
 
@@ -83,15 +84,20 @@ public class SessionsManager {
 	private final HashSet<ClosedSessionBedrockPacketHandler> closedSessions = new HashSet<>();
 
 	public SessionsManager(@NotNull String serverAddress, int serverPort, @NotNull ConnectorPlugin connectorPlugin, boolean useUUIDAsUsername) {
-		this(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername, null);
+		this(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername, null, false);
 	}
 
 	public SessionsManager(@NotNull String serverAddress, int serverPort, @NotNull ConnectorPlugin connectorPlugin, boolean useUUIDAsUsername, @Nullable ECPublicKey authPublicKey) {
+		this(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername, authPublicKey, authPublicKey != null);
+	}
+
+	public SessionsManager(@NotNull String serverAddress, int serverPort, @NotNull ConnectorPlugin connectorPlugin, boolean useUUIDAsUsername, @Nullable ECPublicKey authPublicKey, boolean requireChainAuth) {
 		this.serverAddress = serverAddress;
 		this.serverPort = serverPort;
 		this.connectorPlugin = connectorPlugin;
 		this.useUUIDAsUsername = useUUIDAsUsername;
 		this.authPublicKey = authPublicKey;
+		this.requireChainAuth = requireChainAuth || authPublicKey != null;
 	}
 
 	public void newClientConnection(@NotNull BedrockServerSession bedrockServerSession) {
@@ -118,6 +124,25 @@ public class SessionsManager {
 
 	private void handleLogin(@NotNull LoginBedrockPacketHandler loginBedrockPacketHandler, @NotNull LoginPacket loginPacket) {
 		this.lock.lock();
+
+		if (this.requireChainAuth && this.authPublicKey == null) {
+			try {
+				String keyBase64 = this.connectorPlugin.getAuthPublicKey();
+				if (keyBase64 == null || keyBase64.isBlank()) {
+					LogManager.getLogger().warn("Chain auth required but connector plugin returned no auth public key");
+					this.disconnectPending(loginBedrockPacketHandler);
+					this.lock.unlock();
+					return;
+				}
+				this.authPublicKey = LoginUtils.parsePublicKey(keyBase64.trim());
+				LogManager.getLogger().info("Loaded Bedrock auth public key from connector plugin");
+			} catch (Exception exception) {
+				LogManager.getLogger().warn("Failed to load Bedrock auth public key from connector plugin", exception);
+				this.disconnectPending(loginBedrockPacketHandler);
+				this.lock.unlock();
+				return;
+			}
+		}
 
 		LoginUtils.LoginInfo loginInfo = LoginUtils.getLoginInfo(loginPacket, this.authPublicKey);
 		if (loginInfo == null) {

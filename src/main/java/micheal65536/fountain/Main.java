@@ -120,6 +120,7 @@ public class Main {
 		options.addOption(Option.builder().option("connectorPluginArg").hasArg().argName("arg").desc("Argument for the connector plugin").build());
 		options.addOption(Option.builder().option("useUUIDAsUsername").hasArg(false).desc("Use the player UUID as the username for the Java server").build());
 		options.addOption(Option.builder().option("authPublicKey").hasArg().argName("base64").desc("Base64 SPKI ECDSA P-384 public key used to verify Bedrock login chains").build());
+		options.addOption(Option.builder().option("requireChainAuth").hasArg(false).desc("Require Bedrock ECDSA P-384 chain verification, fetching the auth public key from the connector plugin if not provided via -authPublicKey").build());
 		options.addOption(Option.builder().option("logLevel").hasArg().argName("level").desc("Logging level (e.g. DEBUG, INFO, WARN, ERROR)").build());
 		CommandLine commandLine;
 		int port;
@@ -129,6 +130,7 @@ public class Main {
 		String connectorPluginClassName;
 		String connectorPluginArg;
 		boolean useUUIDAsUsername;
+		boolean requireChainAuth;
 		ECPublicKey authPublicKey = null;
 		try {
 			commandLine = new DefaultParser().parse(options, args);
@@ -139,10 +141,14 @@ public class Main {
 			connectorPluginClassName = commandLine.getOptionValue("connectorPluginClass", DefaultConnectorPlugin.class.getCanonicalName());
 			connectorPluginArg = commandLine.getOptionValue("connectorPluginArg", "");
 			useUUIDAsUsername = commandLine.hasOption("useUUIDAsUsername");
+			requireChainAuth = commandLine.hasOption("requireChainAuth");
 			String authPublicKeyBase64 = commandLine.getOptionValue("authPublicKey");
 			if (authPublicKeyBase64 != null && !authPublicKeyBase64.isBlank()) {
 				authPublicKey = LoginUtils.parsePublicKey(authPublicKeyBase64.trim());
+				requireChainAuth = true;
 				LogManager.getLogger().info("Bedrock ECDSA P-384 chain verification and ECDH encryption enabled");
+			} else if (requireChainAuth) {
+				LogManager.getLogger().info("Bedrock ECDSA P-384 chain verification and ECDH encryption enabled (lazy key lookup via connector plugin)");
 			}
 		} catch (ParseException | GeneralSecurityException exception) {
 			LogManager.getLogger().fatal(exception);
@@ -151,7 +157,7 @@ public class Main {
 		}
 
 		ConnectorPlugin connectorPlugin = loadConnectorPlugin(connectorPluginJarFilename, connectorPluginClassName, connectorPluginArg);
-		SessionsManager sessionsManager = new SessionsManager(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername, authPublicKey);
+		SessionsManager sessionsManager = new SessionsManager(serverAddress, serverPort, connectorPlugin, useUUIDAsUsername, authPublicKey, requireChainAuth);
 		Runtime.getRuntime().addShutdownHook(new Thread(() -> {
 			sessionsManager.shutdown();
 
