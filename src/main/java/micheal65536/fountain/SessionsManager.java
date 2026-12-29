@@ -78,6 +78,9 @@ public class SessionsManager {
 
 	private final ReentrantLock lock = new ReentrantLock(true);
 
+	private static final int MAX_PENDING_SESSIONS = 128;
+	private static final long LOGIN_TIMEOUT_MS = 15_000L;
+
 	private boolean acceptNewConnection = true;
 	private final HashSet<LoginBedrockPacketHandler> pendingSessions = new HashSet<>();
 	private final HashSet<ActiveSession> activeSessions = new HashSet<>();
@@ -111,6 +114,13 @@ public class SessionsManager {
 			return;
 		}
 
+		if (this.pendingSessions.size() >= MAX_PENDING_SESSIONS) {
+			LogManager.getLogger().warn("Rejecting connection from {} because pending session limit ({}) was reached", bedrockServerSession.getPeer().getSocketAddress(), MAX_PENDING_SESSIONS);
+			bedrockServerSession.disconnect();
+			this.lock.unlock();
+			return;
+		}
+
 		bedrockServerSession.setCodec(Bedrock_v425_Genoa.CODEC);
 		bedrockServerSession.getPeer().getCodecHelper().setBlockDefinitions(Main.BLOCK_DEFINITION_REGISTRY);
 		bedrockServerSession.getPeer().getCodecHelper().setItemDefinitions(Main.ITEM_DEFINITION_REGISTRY);
@@ -118,6 +128,23 @@ public class SessionsManager {
 		LoginBedrockPacketHandler loginBedrockPacketHandler = new LoginBedrockPacketHandler(bedrockServerSession);
 		this.pendingSessions.add(loginBedrockPacketHandler);
 		bedrockServerSession.setPacketHandler(loginBedrockPacketHandler);
+
+		Thread.ofVirtual().start(() -> {
+			try {
+				Thread.sleep(LOGIN_TIMEOUT_MS);
+			} catch (InterruptedException ignored) {
+				return;
+			}
+			this.lock.lock();
+			try {
+				if (this.pendingSessions.contains(loginBedrockPacketHandler)) {
+					LogManager.getLogger().warn("Pending session timed out during login");
+					this.disconnectPending(loginBedrockPacketHandler);
+				}
+			} finally {
+				this.lock.unlock();
+			}
+		});
 
 		this.lock.unlock();
 	}
@@ -222,7 +249,7 @@ public class SessionsManager {
 
 		PlayerSession playerSession = new PlayerSession(loginBedrockPacketHandler.bedrockServerSession, tcpClientSession, new PlayerConnectorPluginWrapper(this.connectorPlugin, loginInfo.uuid), this::onSessionClosed);
 		ACTIVE_LOGIN_INFOS.put(loginInfo.uuid.toLowerCase(Locale.ROOT), loginInfo);
-		ACTIVE_LOGIN_INFOS.put(loginInfo.username.toLowerCase(Locale.ROOT), loginInfo);
+		ACTIVE_LOGIN_INFOS.putIfAbsent(loginInfo.username.toLowerCase(Locale.ROOT), loginInfo);
 		this.activeSessions.add(new ActiveSession(loginInfo.uuid, loginInfo.username, playerSession, loginBedrockPacketHandler.bedrockServerSession));
 
 		playerSession.mutex.lock();
@@ -237,8 +264,10 @@ public class SessionsManager {
 		ActiveSession activeSession = this.activeSessions.stream().filter(activeSession1 -> activeSession1.playerSession == playerSession).findAny().orElse(null);
 		if (activeSession != null) {
 			this.activeSessions.remove(activeSession);
-			ACTIVE_LOGIN_INFOS.remove(activeSession.uuid.toLowerCase(Locale.ROOT));
-			ACTIVE_LOGIN_INFOS.remove(activeSession.username.toLowerCase(Locale.ROOT));
+			LoginUtils.LoginInfo removedInfo = ACTIVE_LOGIN_INFOS.remove(activeSession.uuid.toLowerCase(Locale.ROOT));
+			if (removedInfo != null) {
+				ACTIVE_LOGIN_INFOS.remove(activeSession.username.toLowerCase(Locale.ROOT), removedInfo);
+			}
 
 			if (activeSession.bedrockServerSession.isConnected()) {
 				ClosedSessionBedrockPacketHandler closedSessionBedrockPacketHandler = new ClosedSessionBedrockPacketHandler(activeSession.bedrockServerSession);

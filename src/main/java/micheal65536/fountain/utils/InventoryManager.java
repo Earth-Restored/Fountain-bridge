@@ -265,10 +265,15 @@ public class InventoryManager {
 	}
 
 	private void sendInventorySyncRequest(boolean clearHotbar) {
+		byte[] data;
 		ByteBuf byteBuf = ByteBufAllocator.DEFAULT.buffer();
-		byteBuf.writeBoolean(clearHotbar);
-		byte[] data = new byte[byteBuf.readableBytes()];
-		byteBuf.readBytes(data);
+		try {
+			byteBuf.writeBoolean(clearHotbar);
+			data = new byte[byteBuf.readableBytes()];
+			byteBuf.readBytes(data);
+		} finally {
+			byteBuf.release();
+		}
 		ServerboundCustomPayloadPacket serverboundCustomPayloadPacket = new ServerboundCustomPayloadPacket(Key.key("fountain", "inventory_sync_request"), data);
 		this.playerSession.sendJavaPacket(serverboundCustomPayloadPacket);
 
@@ -277,18 +282,23 @@ public class InventoryManager {
 	}
 
 	private void sendSetHotbarRequest(GenoaInventoryHelper.Item[] hotbar) {
+		byte[] data;
 		ByteBuf byteBuf = ByteBufAllocator.DEFAULT.buffer();
-		byteBuf.writeBoolean(false);
-		this.minecraftCodecHelper.writeVarInt(byteBuf, hotbar.length);
-		for (GenoaInventoryHelper.Item item : hotbar) {
-			try {
-				this.minecraftCodecHelper.writeItemStack(byteBuf, this.genoaInventoryHelper.toItemStack(item));
-			} catch (Exception exception) {
-				throw new AssertionError(exception);
+		try {
+			byteBuf.writeBoolean(false);
+			this.minecraftCodecHelper.writeVarInt(byteBuf, hotbar.length);
+			for (GenoaInventoryHelper.Item item : hotbar) {
+				try {
+					this.minecraftCodecHelper.writeItemStack(byteBuf, this.genoaInventoryHelper.toItemStack(item));
+				} catch (Exception exception) {
+					throw new AssertionError(exception);
+				}
 			}
+			data = new byte[byteBuf.readableBytes()];
+			byteBuf.readBytes(data);
+		} finally {
+			byteBuf.release();
 		}
-		byte[] data = new byte[byteBuf.readableBytes()];
-		byteBuf.readBytes(data);
 		ServerboundCustomPayloadPacket serverboundCustomPayloadPacket = new ServerboundCustomPayloadPacket(Key.key("fountain", "set_hotbar_request"), data);
 		this.playerSession.sendJavaPacket(serverboundCustomPayloadPacket);
 
@@ -297,18 +307,23 @@ public class InventoryManager {
 	}
 
 	private void sendInitialSetHotbarRequest(GenoaInventoryHelper.Item[] hotbar) {
+		byte[] data;
 		ByteBuf byteBuf = ByteBufAllocator.DEFAULT.buffer();
-		byteBuf.writeBoolean(true);
-		this.minecraftCodecHelper.writeVarInt(byteBuf, hotbar.length);
-		for (GenoaInventoryHelper.Item item : hotbar) {
-			try {
-				this.minecraftCodecHelper.writeItemStack(byteBuf, this.genoaInventoryHelper.toItemStack(item));
-			} catch (Exception exception) {
-				throw new AssertionError(exception);
+		try {
+			byteBuf.writeBoolean(true);
+			this.minecraftCodecHelper.writeVarInt(byteBuf, hotbar.length);
+			for (GenoaInventoryHelper.Item item : hotbar) {
+				try {
+					this.minecraftCodecHelper.writeItemStack(byteBuf, this.genoaInventoryHelper.toItemStack(item));
+				} catch (Exception exception) {
+					throw new AssertionError(exception);
+				}
 			}
+			data = new byte[byteBuf.readableBytes()];
+			byteBuf.readBytes(data);
+		} finally {
+			byteBuf.release();
 		}
-		byte[] data = new byte[byteBuf.readableBytes()];
-		byteBuf.readBytes(data);
 		ServerboundCustomPayloadPacket serverboundCustomPayloadPacket = new ServerboundCustomPayloadPacket(Key.key("fountain", "set_hotbar_request"), data);
 		this.playerSession.sendJavaPacket(serverboundCustomPayloadPacket);
 

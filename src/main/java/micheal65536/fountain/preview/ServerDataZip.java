@@ -25,9 +25,15 @@ class ServerDataZip {
 		return new ServerDataZip(inputStream);
 	}
 
+	private static final int MAX_ZIP_ENTRY_BYTES = 16 * 1024 * 1024;
+	private static final long MAX_ZIP_TOTAL_BYTES = 32L * 1024 * 1024;
+	private static final int MAX_CHUNK_NBT_BYTES = 16 * 1024 * 1024;
+
 	private final HashMap<String, byte[]> files = new HashMap<>();
 
 	private ServerDataZip(@NotNull InputStream inputStream) throws IOException {
+		long totalRead = 0;
+		byte[] buffer = new byte[8192];
 		try (ZipInputStream zipInputStream = new ZipInputStream(inputStream)) {
 			for (ZipEntry zipEntry = zipInputStream.getNextEntry(); zipEntry != null; zipEntry = zipInputStream.getNextEntry()) {
 				if (zipEntry.isDirectory()) {
@@ -35,8 +41,18 @@ class ServerDataZip {
 					continue;
 				}
 
-				byte[] data = zipInputStream.readAllBytes();
-				this.files.put(zipEntry.getName(), data);
+				ByteArrayOutputStream entryOut = new ByteArrayOutputStream();
+				int entryRead = 0;
+				int count;
+				while ((count = zipInputStream.read(buffer)) != -1) {
+					entryRead += count;
+					totalRead += count;
+					if (entryRead > MAX_ZIP_ENTRY_BYTES || totalRead > MAX_ZIP_TOTAL_BYTES) {
+						throw new IOException("Server data zip exceeds maximum allowed decompressed size");
+					}
+					entryOut.write(buffer, 0, count);
+				}
+				this.files.put(zipEntry.getName(), entryOut.toByteArray());
 				zipInputStream.closeEntry();
 			}
 		}
@@ -81,7 +97,7 @@ class ServerDataZip {
 		byteBuf.skipBytes(offset * 4096);
 
 		int length = (int) byteBuf.readUnsignedInt();
-		if (length < 1) {
+		if (length < 1 || length - 1 > byteBuf.readableBytes() - 1) {
 			throw new IOException("Invalid chunk length %d".formatted(length));
 		}
 
@@ -91,7 +107,18 @@ class ServerDataZip {
 		byte[] uncompressed = switch (compressionType) {
 		case 1 -> {
 			try (GZIPInputStream gzipInputStream = new GZIPInputStream(new ByteArrayInputStream(compressed))) {
-				yield gzipInputStream.readAllBytes();
+				ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+				byte[] buffer = new byte[8192];
+				int total = 0;
+				int count;
+				while ((count = gzipInputStream.read(buffer)) != -1) {
+					total += count;
+					if (total > MAX_CHUNK_NBT_BYTES) {
+						throw new IOException("Decompressed gzip chunk exceeds limit");
+					}
+					outputStream.write(buffer, 0, count);
+				}
+				yield outputStream.toByteArray();
 			}
 		}
 		case 2 -> {
@@ -100,6 +127,7 @@ class ServerDataZip {
 				inflater.setInput(compressed);
 				ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 				byte[] buffer = new byte[8192];
+				int total = 0;
 				while (!inflater.finished()) {
 					int count = inflater.inflate(buffer);
 					if (count == 0) {
@@ -107,6 +135,10 @@ class ServerDataZip {
 							break;
 						}
 					} else {
+						total += count;
+						if (total > MAX_CHUNK_NBT_BYTES) {
+							throw new IOException("Decompressed zlib chunk exceeds limit");
+						}
 						outputStream.write(buffer, 0, count);
 					}
 				}

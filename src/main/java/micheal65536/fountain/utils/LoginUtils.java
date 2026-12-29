@@ -265,6 +265,9 @@ public class LoginUtils {
 				"Standard_Custom");
 	}
 
+	private static final int MAX_SKIN_DIMENSION = 128;
+	private static final int MAX_SKIN_BLOB_BYTES = 65536;
+
 	@NotNull
 	private static SerializedSkin parseSkin(@NotNull JsonObject obj) {
 		try {
@@ -274,19 +277,28 @@ public class LoginUtils {
 			String skinDataB64 = getStringOr(obj, "SkinData", "");
 			int skinWidth = getIntOr(obj, "SkinImageWidth", 64);
 			int skinHeight = getIntOr(obj, "SkinImageHeight", 64);
-			if (skinDataB64.isEmpty()) {
+			if (skinDataB64.isEmpty() || skinDataB64.length() > MAX_SKIN_BLOB_BYTES * 2
+					|| skinWidth <= 0 || skinHeight <= 0 || skinWidth > MAX_SKIN_DIMENSION || skinHeight > MAX_SKIN_DIMENSION) {
 				return createDefaultSkin();
 			}
 			byte[] skinBytes = Base64.getDecoder().decode(skinDataB64);
+			if (skinBytes.length != skinWidth * skinHeight * 4) {
+				return createDefaultSkin();
+			}
 			ImageData skinImage = ImageData.of(skinWidth, skinHeight, skinBytes);
 
 			String capeId = getStringOr(obj, "CapeId", "");
 			String capeDataB64 = getStringOr(obj, "CapeData", "");
 			ImageData capeImage = ImageData.EMPTY;
-			if (!capeDataB64.isEmpty()) {
+			if (!capeDataB64.isEmpty() && capeDataB64.length() <= MAX_SKIN_BLOB_BYTES * 2) {
 				int capeWidth = getIntOr(obj, "CapeImageWidth", 64);
 				int capeHeight = getIntOr(obj, "CapeImageHeight", 32);
-				capeImage = ImageData.of(capeWidth, capeHeight, Base64.getDecoder().decode(capeDataB64));
+				if (capeWidth > 0 && capeHeight > 0 && capeWidth <= MAX_SKIN_DIMENSION && capeHeight <= MAX_SKIN_DIMENSION) {
+					byte[] capeBytes = Base64.getDecoder().decode(capeDataB64);
+					if (capeBytes.length == capeWidth * capeHeight * 4) {
+						capeImage = ImageData.of(capeWidth, capeHeight, capeBytes);
+					}
+				}
 			}
 
 			String geometryData = decodeBase64String(getStringOr(obj, "SkinGeometryData", ""), "");
@@ -336,11 +348,15 @@ public class LoginUtils {
 	}
 
 	private static String decodeBase64String(String b64, String fallback) {
-		if (b64 == null || b64.isEmpty()) {
+		if (b64 == null || b64.isEmpty() || b64.length() > MAX_SKIN_BLOB_BYTES * 2) {
 			return fallback;
 		}
 		try {
-			return new String(Base64.getDecoder().decode(b64), StandardCharsets.UTF_8);
+			byte[] decoded = Base64.getDecoder().decode(b64);
+			if (decoded.length > MAX_SKIN_BLOB_BYTES) {
+				return fallback;
+			}
+			return new String(decoded, StandardCharsets.UTF_8);
 		} catch (IllegalArgumentException e) {
 			return fallback;
 		}

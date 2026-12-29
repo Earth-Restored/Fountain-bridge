@@ -1006,7 +1006,11 @@ public final class PlayerSession {
 		if (packet.getTransactionType() == InventoryTransactionType.ITEM_USE) {
 			if (packet.getActionType() == 0) // place/use item on block
 			{
-				ServerboundUseItemOnPacket serverboundUseItemOnPacket = new ServerboundUseItemOnPacket(packet.getBlockPosition(), Direction.VALUES[packet.getBlockFace()], Hand.MAIN_HAND, packet.getClickPosition().getX(), packet.getClickPosition().getY(), packet.getClickPosition().getZ(), false, 0);
+				int blockFace = packet.getBlockFace();
+				if (blockFace < 0 || blockFace >= Direction.VALUES.length) {
+					return;
+				}
+				ServerboundUseItemOnPacket serverboundUseItemOnPacket = new ServerboundUseItemOnPacket(packet.getBlockPosition(), Direction.VALUES[blockFace], Hand.MAIN_HAND, packet.getClickPosition().getX(), packet.getClickPosition().getY(), packet.getClickPosition().getZ(), false, 0);
 				this.sendJavaPacket(serverboundUseItemOnPacket);
 			} else if (packet.getActionType() == 1) // use item
 			{
@@ -1014,8 +1018,12 @@ public final class PlayerSession {
 				this.sendJavaPacket(serverboundUseItemPacket);
 			} else if (packet.getActionType() == 2) // dig
 			{
+				int blockFace = packet.getBlockFace();
+				if (blockFace < 0 || blockFace >= Direction.VALUES.length) {
+					return;
+				}
 				this.chunkManager.onPlayerStartBreaking(packet.getBlockPosition());
-				ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(PlayerAction.START_DIGGING, packet.getBlockPosition(), Direction.VALUES[packet.getBlockFace()], 0);
+				ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(PlayerAction.START_DIGGING, packet.getBlockPosition(), Direction.VALUES[blockFace], 0);
 				this.sendJavaPacket(serverboundPlayerActionPacket);
 			}
 		} else if (packet.getTransactionType() == InventoryTransactionType.ITEM_USE_ON_ENTITY) {
@@ -1035,6 +1043,9 @@ public final class PlayerSession {
 	}
 
 	public void playerBreakBlock(@NotNull Vector3i position, int face) {
+		if (face < 0 || face >= Direction.VALUES.length) {
+			return;
+		}
 		this.chunkManager.onPlayerStartBreaking(position);
 		ServerboundPlayerActionPacket serverboundPlayerActionPacket = new ServerboundPlayerActionPacket(PlayerAction.START_DIGGING, position, Direction.VALUES[face], 0);
 		this.sendJavaPacket(serverboundPlayerActionPacket);
@@ -1060,7 +1071,11 @@ public final class PlayerSession {
 		}
 
 		if (mobEquipmentPacket.getContainerId() == 0) {
-			this.bedrockSelectedHotbarSlot = mobEquipmentPacket.getHotbarSlot();
+			int hotbarSlot = mobEquipmentPacket.getHotbarSlot();
+			if (hotbarSlot < 0 || hotbarSlot >= 7) {
+				return;
+			}
+			this.bedrockSelectedHotbarSlot = hotbarSlot;
 
 			ServerboundSetCarriedItemPacket serverboundSetCarriedItemPacket = new ServerboundSetCarriedItemPacket(this.bedrockSelectedHotbarSlot);
 			this.sendJavaPacket(serverboundSetCarriedItemPacket);
