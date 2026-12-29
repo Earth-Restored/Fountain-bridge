@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
+import org.apache.logging.log4j.LogManager;
 import org.cloudburstmc.protocol.bedrock.data.skin.ImageData;
 import org.cloudburstmc.protocol.bedrock.data.skin.SerializedSkin;
 import org.cloudburstmc.protocol.bedrock.packet.LoginPacket;
@@ -108,6 +109,7 @@ public class LoginUtils {
 	private static LoginInfo getVerifiedLoginInfo(@NotNull LoginPacket loginPacket, @NotNull ECPublicKey trustedAuthPublicKey) {
 		List<String> chain = loginPacket.getChain();
 		if (chain == null || chain.isEmpty()) {
+			LogManager.getLogger().warn("Chain auth failed: empty chain");
 			return null;
 		}
 
@@ -119,9 +121,11 @@ public class LoginUtils {
 		String verifiedXuid = "";
 
 		try {
-			for (String chainEntry : chain) {
+			for (int index = 0; index < chain.size(); index++) {
+				String chainEntry = chain.get(index);
 				String[] parts = chainEntry.split("\\.");
 				if (parts.length != 3) {
+					LogManager.getLogger().warn("Chain auth failed: link {} has {} JWT parts", index, parts.length);
 					return null;
 				}
 
@@ -129,11 +133,13 @@ public class LoginUtils {
 				JsonObject payload = JsonParser.parseReader(new StringReader(new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8))).getAsJsonObject();
 
 				if (!"ES384".equals(getStringOr(header, "alg", ""))) {
+					LogManager.getLogger().warn("Chain auth failed: link {} unexpected alg '{}'", index, getStringOr(header, "alg", ""));
 					return null;
 				}
 
 				String x5u = getStringOr(header, "x5u", "");
 				if (x5u.isEmpty()) {
+					LogManager.getLogger().warn("Chain auth failed: link {} missing x5u", index);
 					return null;
 				}
 				ECPublicKey headerKey = parsePublicKey(x5u);
@@ -147,6 +153,7 @@ public class LoginUtils {
 					}
 				} else {
 					if (!headerKey.equals(expectedKey)) {
+						LogManager.getLogger().warn("Chain auth failed: link {} x5u does not match previous identityPublicKey", index);
 						return null;
 					}
 					if (headerKey.equals(trustedAuthPublicKey)) {
@@ -155,13 +162,16 @@ public class LoginUtils {
 				}
 
 				if (!verifyEs384Signature(parts[0] + "." + parts[1], parts[2], expectedKey)) {
+					LogManager.getLogger().warn("Chain auth failed: link {} invalid ES384 signature", index);
 					return null;
 				}
 
 				if (payload.has("nbf") && !payload.get("nbf").isJsonNull() && nowSeconds + 60 < payload.get("nbf").getAsLong()) {
+					LogManager.getLogger().warn("Chain auth failed: link {} not yet valid (nbf)", index);
 					return null;
 				}
 				if (payload.has("exp") && !payload.get("exp").isJsonNull() && nowSeconds - 60 > payload.get("exp").getAsLong()) {
+					LogManager.getLogger().warn("Chain auth failed: link {} expired (exp)", index);
 					return null;
 				}
 
@@ -185,19 +195,23 @@ public class LoginUtils {
 			}
 
 			if (!rootTrusted || expectedKey == null || verifiedUuid == null || verifiedUsername == null) {
+				LogManager.getLogger().warn("Chain auth failed: chainSize={} rootTrusted={} hasKey={} hasUuid={} hasUsername={}", chain.size(), rootTrusted, expectedKey != null, verifiedUuid != null, verifiedUsername != null);
 				return null;
 			}
 
 			String extra = loginPacket.getExtra();
 			String[] extraParts = extra.split("\\.");
 			if (extraParts.length != 3) {
+				LogManager.getLogger().warn("Chain auth failed: extra has {} JWT parts", extraParts.length);
 				return null;
 			}
 			JsonObject extraHeader = JsonParser.parseReader(new StringReader(new String(Base64.getUrlDecoder().decode(extraParts[0]), StandardCharsets.UTF_8))).getAsJsonObject();
 			if (!"ES384".equals(getStringOr(extraHeader, "alg", ""))) {
+				LogManager.getLogger().warn("Chain auth failed: extra unexpected alg '{}'", getStringOr(extraHeader, "alg", ""));
 				return null;
 			}
 			if (!verifyEs384Signature(extraParts[0] + "." + extraParts[1], extraParts[2], expectedKey)) {
+				LogManager.getLogger().warn("Chain auth failed: extra invalid ES384 signature");
 				return null;
 			}
 
@@ -209,6 +223,7 @@ public class LoginUtils {
 			SerializedSkin skin = parseSkin(extraObj);
 			return new LoginInfo(verifiedUuid, verifiedUsername, verifiedXuid, joinCode, skin, expectedKey);
 		} catch (Exception exception) {
+			LogManager.getLogger().warn("Chain auth failed with exception", exception);
 			return null;
 		}
 	}
